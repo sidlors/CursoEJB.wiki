@@ -130,3 +130,5 @@ Localizamos el proyecto que en el paso anterior creamos con linea de comandos
 Vamos a Eliminar el modulo JPA Y Bootstrap ya que por el momento no lo vamos a utilizar
 
 ![](http://snag.gy/gTKe3.jpg)
+
+Ahora Eliminamos todos los packages ya que algunas dependencias ya no existen
