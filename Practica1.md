@@ -14,6 +14,7 @@
 * 3) Creamos nuestra cuenta [github](https://github.com)
 * 4) Creamos un repository git.
 * 5) 
+
 ##Creación del arquetipo
 
 Corremos en linea de comandos (les recomiendo [emu64](http://sourceforge.net/projects/conemu/)) la siguiente instrucción:
@@ -122,3 +123,7 @@ Abrimos eclipse, damos en file -> import...
 Localizamos el proyecto que en el paso anterior creamos con linea de comandos
 
 ![finally](http://snag.gy/8uWhZ.jpg)
+
+Vamos a Eliminar el modulo JPA Y Bootstrap ya que por el momento no lo vamos a utilizar
+
+![](http://snag.gy/gTKe3.jpg)
