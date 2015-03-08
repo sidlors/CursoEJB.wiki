@@ -2,7 +2,7 @@
 
 ##Temario
 
-* Historia de JAVA EE|Arquitectura
+* [[Historia de JAVA EE|#arquitectura]]
 * Arquitectura JAVA EE 6
 * ¿Qué es un EJB?
 * Cuando usar un EJB
@@ -13,7 +13,7 @@
 
 ![hist](http://snag.gy/hHK2C.jpg)
 
-###[Arquitectura] (#Temario)
+###Arquitectura
 
 ![arq](http://snag.gy/9bbNh.jpg)
 
