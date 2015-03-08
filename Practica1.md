@@ -9,16 +9,19 @@
 
 ##Pasos previos
 
-* 1) Setteamos las variables %JAVA_HOME%  %M2_HOME% %GIT_HOME% %GLASSFISH_HOME%
+* 1) Setteamos las variables > %JAVA_HOME%  %M2_HOME% %GIT_HOME% %GLASSFISH_HOME%> 
 * 2) Agregamos estas variables + \bin  al path del sistema 
 * 3) Creamos nuestra cuenta [github](https://github.com)
 * 4) Creamos un repository git.
-* 5) 
+* 5) clonamos en %USER_HOME%\git dicho proyecto
+
+    $ %USER_HOME%\git> git clone [url]
 
 ##Creación del arquetipo
 
 Corremos en linea de comandos (les recomiendo [emu64](http://sourceforge.net/projects/conemu/)) la siguiente instrucción:
 
+     cd %USER_HOME%\git
      mvn archetype:generate -Dfilter=de.akquinet.jbosscc:jbosscc-javaee6-modular-ear-archetype 
 
 Nos preguntara que arquetipo queremos, le damos 1
