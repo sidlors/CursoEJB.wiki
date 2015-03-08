@@ -1,8 +1,8 @@
 # CursoEJBMarzo2015
 
-## Temario:
+##Temario
 
-* [[Historia de JAVA EE|Arquitectura]]
+* Historia de JAVA EE|Arquitectura
 * Arquitectura JAVA EE 6
 * ¿Qué es un EJB?
 * Cuando usar un EJB
@@ -13,7 +13,7 @@
 
 ![hist](http://snag.gy/hHK2C.jpg)
 
-###[Arquitectura] (#anchors-in-markdown)
+###[Arquitectura] (#Temario)
 
 ![arq](http://snag.gy/9bbNh.jpg)
 
