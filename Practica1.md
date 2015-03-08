@@ -13,7 +13,7 @@ Corremos en linea de comandos (les recomiendo [emu64](http://sourceforge.net/pro
 
      mvn archetype:generate -Dfilter=de.akquinet.jbosscc:jbosscc-javaee6-modular-ear-archetype 
 
-nos preguntara que arquetipo queremos, le damos 1
+Nos preguntara que arquetipo queremos, le damos 1
 
     Choose archetype:
     1: remote -> de.akquinet.jbosscc:jbosscc-javaee6-modular-ear-archetype (Maven Archetype to generate a modular Java EE 6 based project skeleton.)
@@ -21,3 +21,7 @@ nos preguntara que arquetipo queremos, le damos 1
 Vamos a dar las cordenadas de nuestro proyecto
 
     Define value for property 'groupId': : com.certificatic.practicas
+    Define value for property 'artifactId': : practica1-ejb
+    Define value for property 'version':  1.0-SNAPSHOT: :
+
+Nos generara un proyecto jee
