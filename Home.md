@@ -2,11 +2,11 @@
 
 ##Temario
 
-* [Historia de JAVA EE](#arquitectura)
-* Arquitectura JAVA EE 6
-* ¿Qué es un EJB?
-* Cuando usar un EJB
-* Tipos de EJB’s
+* [Historia de JAVA EE](#historia)
+* [Arquitectura JAVA EE 6](#arquitectura)
+* [¿Qué es un EJB](#que-es-un-ejb)
+* [Cuando usar un EJB](#cuando-usar-un-ejb)
+* [Tipos de EJB’s](#tipos-de-ejb)
 
 
 ###Historia
@@ -17,3 +17,8 @@
 
 ![arq](http://snag.gy/9bbNh.jpg)
 
+###Que Es un EJB
+
+###Cuando Usar un EJB
+
+###Tipos de EJB
