@@ -20,8 +20,16 @@ Nos preguntara que arquetipo queremos, le damos 1
 
 Vamos a dar las cordenadas de nuestro proyecto
 
+    Choose a number or apply filter (format: [groupId:]artifactId, case sensitive contains): : 1
     Define value for property 'groupId': : com.certificatic.practicas
     Define value for property 'artifactId': : practica1-ejb
     Define value for property 'version':  1.0-SNAPSHOT: :
+    Define value for property 'package':  com.certificatic.practicas: :
+    Confirm properties configuration:
+    groupId: com.certificatic.practicas
+    artifactId: practica1-ejb
+    version: 1.0-SNAPSHOT
+    package: com.certificatic.practicas
+    Y: :
 
-Nos generara un proyecto jee
+Nos generara un proyecto jee :)
