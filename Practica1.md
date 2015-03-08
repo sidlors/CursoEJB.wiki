@@ -7,6 +7,13 @@
 * [Eclipse](https://www.eclipse.org/downloads/)
 * [Git](http://git-scm.com/download/win)
 
+##Pasos previos
+
+* 1) Setteamos las variables %JAVA_HOME%  %M2_HOME% %GIT_HOME% %GLASSFISH_HOME%
+* 2) Agregamos estas variables + \bin  al path del sistema 
+* 3) Creamos nuestra cuenta [github](https://github.com)
+* 4) Creamos un repository git.
+* 5) 
 ##Creación del arquetipo
 
 Corremos en linea de comandos (les recomiendo [emu64](http://sourceforge.net/projects/conemu/)) la siguiente instrucción:
@@ -110,4 +117,8 @@ Nos generara un proyecto jee :)
 
 Abrimos eclipse, damos en file -> import... 
 
-![](http://snag.gy/4GWlw.jpg)
+![import](http://snag.gy/4GWlw.jpg)
+
+Localizamos el proyecto que en el paso anterior creamos con linea de comandos
+
+![finally](http://snag.gy/8uWhZ.jpg)
