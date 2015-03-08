@@ -34,8 +34,7 @@ Vamos a dar las cordenadas de nuestro proyecto
 
 Nos generara un proyecto jee :)
 
-
-
+````
 ├───practica1-ejb-bootstrap
 │   └───src
 │       └───main
@@ -104,3 +103,11 @@ Nos generara un proyecto jee :)
                         └───practicas
                             ├───injectionprovider
                             └───security
+````
+
+
+##Importación del Arquetipo
+
+Abrimos eclipse, damos en file -> import... 
+
+![](http://snag.gy/4GWlw.jpg)
