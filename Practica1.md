@@ -33,3 +33,74 @@ Vamos a dar las cordenadas de nuestro proyecto
     Y: :
 
 Nos generara un proyecto jee :)
+
+
+
+├───practica1-ejb-bootstrap
+│   └───src
+│       └───main
+│           ├───java
+│           │   └───com
+│           │       └───certificatic
+│           │           └───practicas
+│           └───resources
+│               └───META-INF
+├───practica1-ejb-ear
+├───practica1-ejb-ejb
+│   └───src
+│       ├───main
+│       │   ├───java
+│       │   │   └───com
+│       │   │       └───certificatic
+│       │   │           └───practicas
+│       │   │               ├───dao
+│       │   │               │   └───common
+│       │   │               └───logging
+│       │   └───resources
+│       │       └───META-INF
+│       └───test
+│           └───java
+│               └───com
+│                   └───certificatic
+│                       └───practicas
+│                           └───dao
+├───practica1-ejb-jpa
+│   └───src
+│       ├───main
+│       │   ├───java
+│       │   │   └───com
+│       │   │       └───certificatic
+│       │   │           └───practicas
+│       │   │               └───common
+│       │   └───resources
+│       │       └───META-INF
+│       └───test
+│           ├───java
+│           │   └───com
+│           │       └───certificatic
+│           │           └───practicas
+│           │               └───testdata
+│           └───resources
+│               └───META-INF
+└───practica1-ejb-web
+    └───src
+        ├───main
+        │   ├───java
+        │   │   └───com
+        │   │       └───certificatic
+        │   │           └───practicas
+        │   │               ├───annotation
+        │   │               └───security
+        │   └───webapp
+        │       ├───resources
+        │       │   ├───css
+        │       │   └───images
+        │       └───WEB-INF
+        │           └───templates
+        └───test
+            └───java
+                └───com
+                    └───certificatic
+                        └───practicas
+                            ├───injectionprovider
+                            └───security
