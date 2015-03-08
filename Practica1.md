@@ -11,4 +11,13 @@
 
 Corremos en linea de comandos (les recomiendo [emu64](http://sourceforge.net/projects/conemu/)) la siguiente instrucción:
 
-     mvn
+     mvn archetype:generate -Dfilter=de.akquinet.jbosscc:jbosscc-javaee6-modular-ear-archetype 
+
+nos preguntara que arquetipo queremos, le damos 1
+
+    Choose archetype:
+    1: remote -> de.akquinet.jbosscc:jbosscc-javaee6-modular-ear-archetype (Maven Archetype to generate a modular Java EE 6 based project skeleton.)
+
+Vamos a dar las cordenadas de nuestro proyecto
+
+    Define value for property 'groupId': : com.certificatic.practicas
