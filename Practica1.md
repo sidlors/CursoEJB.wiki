@@ -189,5 +189,23 @@ Sobre el proyecto damos click derecho  run as->  maven build
 
 
 Vamos a correr el maven de eclipse con los siguiente
-    clean -X compile install 
+
+    clean -X compile install
+
 ![](http://snag.gy/NJQfy.jpg)
+
+En la salida de la consola de eclipse tendríamos que tener lo siguiente:
+
+    [INFO] 
+    [INFO] practica1-ejb Parent .............................. SUCCESS [  0.777 s]
+    [INFO] practica1-ejb EJB module .......................... SUCCESS [  3.033 s]
+    [INFO] practica1-ejb Web module .......................... SUCCESS [  1.035 s]
+    [INFO] practica1-ejb EAR module .......................... SUCCESS [  0.883 s]
+    [INFO] ------------------------------------------------------------------------
+    [INFO] BUILD SUCCESS
+    [INFO] ------------------------------------------------------------------------
+    [INFO] Total time: 6.338 s (Wall Clock)
+    [INFO] Finished at: 2015-03-08T18:06:56-06:00
+    [INFO] Final Memory: 17M/205M
+    [INFO] ------------------------------------------------------------------------
+
