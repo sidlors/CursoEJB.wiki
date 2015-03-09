@@ -17,7 +17,7 @@
 
     $ %USER_HOME%\git> git clone [url]
 
-##Creación del arquetipo
+##Creación del proyecto apartir de un arquetipo
 
 Corremos en linea de comandos (les recomiendo [emu64](http://sourceforge.net/projects/conemu/)) la siguiente instrucción:
 
@@ -33,7 +33,7 @@ Vamos a dar las coordenadas de nuestro proyecto
 
     Choose a number or apply filter (format: [groupId:]artifactId, case sensitive contains): : 1
     Define value for property 'groupId': : com.certificatic.practicas
-    Define value for property 'artifactId': : practica1-ejb
+    Define value for property 'artifactId': : practica-ejb
     Define value for property 'version':  1.0-SNAPSHOT: :
     Define value for property 'package':  com.certificatic.practicas: :
     Confirm properties configuration:
@@ -46,7 +46,7 @@ Vamos a dar las coordenadas de nuestro proyecto
 Nos generara un proyecto jee :)
 
 ````
-├───practica1-ejb-bootstrap
+├───practica-ejb-bootstrap
 │   └───src
 │       └───main
 │           ├───java
@@ -55,8 +55,8 @@ Nos generara un proyecto jee :)
 │           │           └───practicas
 │           └───resources
 │               └───META-INF
-├───practica1-ejb-ear
-├───practica1-ejb-ejb
+├───practica-ejb-ear
+├───practica-ejb-ejb
 │   └───src
 │       ├───main
 │       │   ├───java
@@ -74,7 +74,7 @@ Nos generara un proyecto jee :)
 │                   └───certificatic
 │                       └───practicas
 │                           └───dao
-├───practica1-ejb-jpa
+├───practica-ejb-jpa
 │   └───src
 │       ├───main
 │       │   ├───java
@@ -92,7 +92,7 @@ Nos generara un proyecto jee :)
 │           │               └───testdata
 │           └───resources
 │               └───META-INF
-└───practica1-ejb-web
+└───practica-ejb-web
     └───src
         ├───main
         │   ├───java
