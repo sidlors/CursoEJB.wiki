@@ -29,7 +29,7 @@ Nos preguntara que arquetipo queremos, le damos 1
     Choose archetype:
     1: remote -> de.akquinet.jbosscc:jbosscc-javaee6-modular-ear-archetype (Maven Archetype to generate a modular Java EE 6 based project skeleton.)
 
-Vamos a dar las cordenadas de nuestro proyecto
+Vamos a dar las coordenadas de nuestro proyecto
 
     Choose a number or apply filter (format: [groupId:]artifactId, case sensitive contains): : 1
     Define value for property 'groupId': : com.certificatic.practicas
@@ -234,7 +234,39 @@ si todo va bien en la consola vemos el log de GlassFish, damos click derecho sob
 
 Y en la consola debemos ver un mensaje mas o menos asi:
 
-    2015-03-08T22:06:27.663-0600|Información: EJB5181:Portable JNDI names for EJB SaludaEJB:  [java:global/practica1-ejb-ear/practica1-ejb-ejb-1.0-SNAPSHOT/SaludaEJB!com.certificatic.practica1.ejb.remote.SaludaEJBRemote, java:global/practica1-ejb-ear/practica1-ejb-ejb-1.0-SNAPSHOT/SaludaEJB!com.certificatic.practica1.ejb.SaludaEJB, java:global/practica1-ejb-ear/practica1-ejb-ejb-1.0-SNAPSHOT/SaludaEJB!com.certificatic.practica1.ejb.local.SaludaEJBLocal]
-    2015-03-08T22:06:27.866-0600|Información: Inicializando Mojarra 2.1.6 (SNAPSHOT 20111206) para el contexto '/practica1-ejb'
-    2015-03-08T22:06:28.272-0600|Información: WEB0671: Loading application [practica1-ejb-ear#practica1-ejb-web-1.0-SNAPSHOT.war] at [/practica1-ejb]
+    2015-03-08T22:06:27.663-0600|Información: EJB5181:Portable JNDI names for EJB SaludaEJB:         [java:global/practica1-ejb-ear/practica1-ejb-ejb-1.0-SNAPSHOT/SaludaEJB!com.certificatic.practica1.ejb.remote.SaludaEJBRemote, java:global/practica1-ejb-ear/practica1-ejb-ejb-1.0-    SNAPSHOT/SaludaEJB!com.certificatic.practica1.ejb.SaludaEJB, java:global/practica1-ejb-ear/practica1-ejb-ejb-    1.0-SNAPSHOT/SaludaEJB!com.certificatic.practica1.ejb.local.SaludaEJBLocal]
+    2015-03-08T22:06:27.866-0600|Información: Inicializando Mojarra 2.1.6 (SNAPSHOT 20111206) para el contexto   '/practica1-ejb'
+    2015-03-08T22:06:28.272-0600|Información: WEB0671: Loading application [practica1-ejb-ear#practica1-ejb- web-1.0-SNAPSHOT.war] at [/practica1-ejb]
     2015-03-08T22:06:28.518-0600|Información: practica1-ejb-ear was successfully deployed in 1,908 milliseconds.
+
+
+Eliminamos todos los archivos de webapp del modulo web
+
+![](http://snag.gy/u2EED.jpg)
+
+y Creamos un index.jsp con el wizard de eclipse
+
+index.jsp:
+
+    <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+    <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+    <html>
+    <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+    <title>Insert title here</title>
+    </head>
+    <body>
+	<form action="SaludaServlet">
+	Cual es tu nombre?	<input maxlength="50" name="nombre" size="50"> 
+	<input name="Saludame" type="submit">
+	</form>
+    </body>
+    </html>
+
+Creamos ahora un servlet llamado SaludaServlet:
+
+![](http://snag.gy/91S37.jpg)
+
+Con el siguiente codigo:
+
