@@ -1,12 +1,12 @@
-#Paracica 2
+#Practica 2
 
-##Definicion de un Arquetipo de Certificatic
+##Definición de un Arquetipo de Certificatic
 
 Sin lugar a dudas fue un tremendo esfuerzo lograr un arquetipo en la [practica1] lo que nos hace desear una forma de este esfuerzo se automatice en un prototipo "personalizado" y solo ajustemos los cambios dependencias particulares en el resto de nuestras practicas.
 
-La respuesta es SI!!, para eso nos ayudaremos de maven, que entre sus muchas caracteristicas esta la de definir nuestros propios arquetipos
+La respuesta es si, para eso nos ayudaremos de maven, que entre sus muchas características esta la de definir nuestros propios arquetipos
 
-Nos movemos al directorio donde tenemos nuestra practica1. y ahi con linea de comando corremos:
+Nos movemos al directorio donde tenemos nuestra practica1. y ahí con linea de comando corremos:
 
      mvn archetype:create-from-project -Darchetype.filteredExtensions=java
 
@@ -51,7 +51,7 @@ Vamos a editar el pom de esta carpeta, para que no quede "casado" cada proyecto 
 Luego corremos:
     mvn install
 
-Listo, movamonos a cualquier otra carpeta para probarlo
+Listo, nos movemos a la carpeta que contiene a la practica1  y creamos nuestra practica2 apartir de este nuevo arquetipo que acabamos de crear:
 
     mvn archetype:generate -DarchetypeCatalog=local
 
@@ -67,10 +67,14 @@ Damos en opcion 1:
     Define value for property 'groupId': : com.certificatic.practicas
     Define value for property 'artifactId': : practica2-ejb
     Define value for property 'version':  1.0-SNAPSHOT: :
-    Define value for property 'package':  com.certificatic.practicas: :
+    Define value for property 'package':  com.certificatic.practica: :com.certificatic.practicas.practica2
     Confirm properties configuration:
     groupId: com.certificatic.practicas
     artifactId: practica2-ejb
     version: 1.0-SNAPSHOT
     package: com.certificatic.practicas.practica2
     Y: :
+
+Esta listo para importarlo y trabajar
+
+![](http://snag.gy/ylCHn.jpg)
