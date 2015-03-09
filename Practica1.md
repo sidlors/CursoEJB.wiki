@@ -209,3 +209,32 @@ En la salida de la consola de eclipse tendríamos que tener lo siguiente:
     [INFO] Final Memory: 17M/205M
     [INFO] ------------------------------------------------------------------------
 
+##Agregar Servidor Glassfish 3.1
+
+En la ventana de servidores damos nuevo servidor
+
+![](https://www.youtube.com/watch?v=U_uw1xMX4oA)
+
+Damos la direccion del GF 
+
+![](http://snag.gy/M4G6E.jpg)
+
+Inciamos el server
+
+![](http://snag.gy/i8jSp.jpg)
+
+Finalmente agregamos el proyecto que acabamos de crear, dando click derecho sobre el server -> add...
+
+![](http://snag.gy/Zqlam.jpg)
+
+si todo va bien en la consola vemos el log de GlassFish, damos click derecho sobre el servidor, glassfish -> view log
+
+![](http://snag.gy/g9cDu.jpg)
+
+
+Y en la consola debemos ver un mensaje mas o menos asi:
+
+    2015-03-08T22:06:27.663-0600|Información: EJB5181:Portable JNDI names for EJB SaludaEJB:  [java:global/practica1-ejb-ear/practica1-ejb-ejb-1.0-SNAPSHOT/SaludaEJB!com.certificatic.practica1.ejb.remote.SaludaEJBRemote, java:global/practica1-ejb-ear/practica1-ejb-ejb-1.0-SNAPSHOT/SaludaEJB!com.certificatic.practica1.ejb.SaludaEJB, java:global/practica1-ejb-ear/practica1-ejb-ejb-1.0-SNAPSHOT/SaludaEJB!com.certificatic.practica1.ejb.local.SaludaEJBLocal]
+    2015-03-08T22:06:27.866-0600|Información: Inicializando Mojarra 2.1.6 (SNAPSHOT 20111206) para el contexto '/practica1-ejb'
+    2015-03-08T22:06:28.272-0600|Información: WEB0671: Loading application [practica1-ejb-ear#practica1-ejb-web-1.0-SNAPSHOT.war] at [/practica1-ejb]
+    2015-03-08T22:06:28.518-0600|Información: practica1-ejb-ear was successfully deployed in 1,908 milliseconds.
