@@ -9,13 +9,14 @@
 
 ##Pasos previos
 
-* 1) Setteamos las variables > %JAVA_HOME%  %M2_HOME% %GIT_HOME% %GLASSFISH_HOME%> 
+* 1) Setteamos las variables 
+     **%JAVA_HOME%  %M2_HOME% %GIT_HOME% %GLASSFISH_HOME%**
 * 2) Agregamos estas variables + \bin  al path del sistema 
 * 3) Creamos nuestra cuenta [github](https://github.com)
 * 4) Creamos un repository git.
 * 5) clonamos en %USER_HOME%\git dicho proyecto
 
-    $ %USER_HOME%\git> git clone [url]
+    **%USER_HOME%\git> git clone [url]**
 
 ##Creación del proyecto apartir de un arquetipo
 
@@ -117,7 +118,7 @@ Nos generara un proyecto jee :)
 ````
 
 
-##Importación del Arquetipo
+##Importación del Arquetipo a eclipse
 
 Abrimos eclipse, damos en file -> import... 
 
@@ -131,8 +132,7 @@ Vamos a Eliminar el modulo JPA Y Bootstrap ya que por el momento no lo vamos a u
 
 ![](http://snag.gy/gTKe3.jpg)
 
-Ahora Eliminamos todos los packages ya que algunas dependencias ya no existen
-
+Ahora Eliminamos todos los packages ya que algunas dependencias ya no existen, adicional damos un ajuste de las dependencias que ya no existen jpa y bootstrap
 
 ###Crear nuestro primer EJB Saluda al Mundo
 
@@ -197,10 +197,10 @@ Vamos a correr el maven de eclipse con los siguiente
 En la salida de la consola de eclipse tendríamos que tener lo siguiente:
 
     [INFO] 
-    [INFO] practica1-ejb Parent .............................. SUCCESS [  0.777 s]
-    [INFO] practica1-ejb EJB module .......................... SUCCESS [  3.033 s]
-    [INFO] practica1-ejb Web module .......................... SUCCESS [  1.035 s]
-    [INFO] practica1-ejb EAR module .......................... SUCCESS [  0.883 s]
+    [INFO] practica-ejb Parent .............................. SUCCESS [  0.777 s]
+    [INFO] practica-ejb EJB module .......................... SUCCESS [  3.033 s]
+    [INFO] practica-ejb Web module .......................... SUCCESS [  1.035 s]
+    [INFO] practica-ejb EAR module .......................... SUCCESS [  0.883 s]
     [INFO] ------------------------------------------------------------------------
     [INFO] BUILD SUCCESS
     [INFO] ------------------------------------------------------------------------
@@ -213,7 +213,7 @@ En la salida de la consola de eclipse tendríamos que tener lo siguiente:
 
 En la ventana de servidores damos nuevo servidor
 
-![](https://www.youtube.com/watch?v=U_uw1xMX4oA)
+![](http://snag.gy/WXPpD.jpg)
 
 Damos la direccion del GF 
 
