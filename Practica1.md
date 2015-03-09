@@ -132,3 +132,62 @@ Vamos a Eliminar el modulo JPA Y Bootstrap ya que por el momento no lo vamos a u
 ![](http://snag.gy/gTKe3.jpg)
 
 Ahora Eliminamos todos los packages ya que algunas dependencias ya no existen
+
+
+###Crear nuestro primer EJB Saluda al Mundo
+
+click derecho sobre el modulo ejb damos crear nuevo ejb
+
+![](http://snag.gy/J0FyL.jpg) 
+
+El codigo de **SaludaEJBLocal.java** :
+
+    package com.certificatic.practica1.ejb.local;
+    import javax.ejb.Local;
+
+    @Local
+    public interface SaludaEJBLocal {
+	
+	public String saludaMundo(String nombre);
+    }
+
+El codigo de **SaludaEJBRemote.java** :
+
+    package com.certificatic.practica1.ejb.remote;
+    import javax.ejb.Remote;
+
+    @Remote
+    public interface SaludaEJBRemote {	
+	
+	public String saludaMundo(String nombre);
+    }
+
+El codigo de **SaludaEJB.java**
+
+    package com.certificatic.practica1.ejb;
+    import com.certificatic.practica1.ejb.local.SaludaEJBLocal;
+    import com.certificatic.practica1.ejb.remote.SaludaEJBRemote;
+    import javax.ejb.LocalBean;
+    import javax.ejb.Stateless;
+    /**
+    * Session Bean implementation class SaludaEJB
+    */
+    @Stateless
+    @LocalBean
+    public class SaludaEJB implements SaludaEJBRemote, SaludaEJBLocal {
+
+	@Override
+	public String saludaMundo(String nombre) {
+
+		return "Hola "+nombre;
+	}
+    }
+
+Sobre el proyecto damos click derecho  run as->  maven build
+
+![](http://snag.gy/wBDJ8.jpg)
+
+
+Vamos a correr el maven de eclipse con los siguiente
+    clean -X compile install 
+![](http://snag.gy/NJQfy.jpg)
