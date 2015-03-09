@@ -441,7 +441,7 @@ Eliminamos todos los archivos de webapp del modulo web
 
 ![](http://snag.gy/u2EED.jpg)
 
-y Creamos un index.jsp con el wizard de eclipse
+Creamos un index.jsp con el wizard de eclipse
 
 index.jsp:
 
@@ -461,8 +461,79 @@ index.jsp:
     </body>
     </html>
 
+
+Creamos un salida.jsp con el wizard de eclipse
+
+````
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+
+
+<h2>${requestScope.saludoHola}! </h2>
+</body>
+</html>
+````
+
 Creamos ahora un servlet llamado SaludaServlet:
 
 ![](http://snag.gy/91S37.jpg)
 
 Con el siguiente codigo:
+
+````
+package com.certificatic.servlet;
+
+import java.io.IOException;
+
+import javax.ejb.EJB;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import com.certificatic.practica1.ejb.SaludaEJB;
+
+/**
+ * Servlet implementation class SaludaServlet
+ */
+@WebServlet("/SaludaServlet")
+public class SaludaServlet extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+	
+	@EJB
+	SaludaEJB saludaEJB; 
+       
+ 
+
+	/**
+	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
+	 */
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+		String saludo=request.getParameter("nombre");
+		request.setAttribute("saludoHola", "Hola "+saludo+"!!");
+		request.getRequestDispatcher("salida.jsp").forward(request, response);
+	}
+
+
+}
+````
+
+Abrimos un browser con la direccion http://localhost:8080/practica-ejb/
+
+![](http://snag.gy/6laLP.jpg)
+
+
+Saludame
+
+![](http://snag.gy/hE4Iu.jpg) 
+
+_**end...**_
