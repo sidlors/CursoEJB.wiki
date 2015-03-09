@@ -326,6 +326,11 @@ de tal forma que nuestro pom padre quedara:
   </modules>
 </project>
 ````
+
+Finalmente mapeamos una carpeta muy importante del ear dando click derecho sobre el y damos la opcion add
+
+![](http://snag.gy/ZgXFz.jpg)
+
 ###Crear nuestro primer EJB Saluda al Mundo
 
 click derecho sobre el modulo ejb damos crear nuevo ejb
