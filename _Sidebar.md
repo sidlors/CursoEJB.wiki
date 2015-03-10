@@ -11,10 +11,10 @@
 ###Practicas Lección 1
 
 * [Practica 1](practica1)
-    + [Definición de un stateless ejb](#crear-un-ejb)
-    + [Definición de Interfaces de acceso de un EJB](#)
-    + [InYeccion de un ejb Localmente con @EJB](#)
-    + [Acceso Remoto a un ejb por JNDI](#acceso-remoto)
+    + [Definición de un stateless ejb](./practica1#crear-un-ejb)
+    + [Definición de Interfaces de acceso de un EJB](./practica1#)
+    + [Inyección de un ejb localmente con @EJB](./practica1#)
+    + [Acceso Remoto a un ejb por JNDI](./practica1#acceso-remoto)
 * [Practica 2](practica2)
 
 [Bibliografía](bibliografía)
