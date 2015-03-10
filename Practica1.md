@@ -607,7 +607,7 @@ Aquí viene la parte donde la portabilidad queda en entredicho, ya que necesitam
 con lo que tendremos la siguiente salida de consola:
 
     9/03/2015 08:14:02 PM com.sun.enterprise.v3.server.CommonClassLoaderServiceImpl findDerbyClient INFO:Cannot find javadb client jar file, derby jdbc driver will not be available by default.
-    Hola Juan Manuel
+    Hola Ducke
 
 
 _**end...**_
