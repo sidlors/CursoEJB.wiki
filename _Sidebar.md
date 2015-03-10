@@ -4,8 +4,8 @@
 
 * [Historia de JAVA EE](./home#historia)
 * [Arquitectura JAVA EE 6](./home#arquitectura)
-* [¿Qué es un EJB](./home#que-es-un-ejb)
-* [Cuando usar un EJB](./home#cuando-usar-un-ejb)
+* [¿Qué es un EJB?](./home#que-es-un-ejb)
+* [¿Cuándo usar un EJB?](./home#cuando-usar-un-ejb)
 * [Tipos de EJB’s](./home#tipos-de-ejb)
 
 ###Practicas Lección 1
