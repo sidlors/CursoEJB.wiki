@@ -557,6 +557,39 @@ Las nuevas coordenadas de este proyecto seran:
 
 ahora creamos una clase **RemoteTest.java** con el siguiente código:
 
+````
+package certificatic.business.pratica.remote;
 
+import java.util.Properties;
+
+import javax.naming.InitialContext;
+import javax.naming.NamingException;
+
+import com.certificatic.practica1.ejb.remote.SaludaEJBRemote;
+
+public class RemoteTest {
+	
+	
+	public static void main(String[] args) {
+		
+		Properties prop = new Properties();
+		InitialContext ctx= null;
+        prop.put("org.omg.CORBA.ORBInitialHost","localhost"); 
+        prop.put("org.omg.CORBA.ORBInitialPort","3700");
+        prop.put("java.naming.factory.initial","com.sun.enterprise.naming.SerialInitContextFactory");
+        prop.put("java.naming.factory.url.pkgs","com.sun.enterprise.naming");
+        prop.put("java.naming.factory.state","com.sun.corba.ee.impl.presentation.rmi.JNDIStateFactoryImpl");
+        try {
+			ctx = new InitialContext(prop);
+			SaludaEJBRemote remoteEJB=(SaludaEJBRemote)ctx.lookup("java:global/practica1-ejb-ear/practica1-ejb-ejb-1.0-SNAPSHOT/SaludaEJB!com.certificatic.practica1.ejb.remote.SaludaEJBRemote");
+			System.out.println(remoteEJB.saludaMundo("Ducke"));
+			
+		} catch (NamingException e) {
+			System.out.println(e.getMessage());
+		}
+	}
+
+}
+````
 
 _**end...**_
