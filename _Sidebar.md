@@ -11,7 +11,10 @@
 ###Practicas Lección 1
 
 * [Practica 1](practica1)
-+ [Session ejb](Crear-nuestro-primer-eJB-saluda-al-mundo)
+    + [Definición de un stateless ejb](#crear-un-ejb)
+    + [Definición de Interfaces de acceso de un EJB](#)
+    + [InYeccion de un ejb Localmente con @EJB](#)
+    + [Acceso Remoto a un ejb por JNDI](#acceso-remoto)
 * [Practica 2](practica2)
 
 [Bibliografía](bibliografía)
