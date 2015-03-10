@@ -339,7 +339,8 @@ click derecho sobre el modulo ejb damos crear nuevo ejb
 
 ###Local Interface
 El codigo de **SaludaEJBLocal.java** :
-´´´java
+
+```java
     package com.certificatic.practica1.ejb.local;
     import javax.ejb.Local;
 
@@ -353,7 +354,8 @@ El codigo de **SaludaEJBLocal.java** :
 ###Remote Interface
 
 El codigo de **SaludaEJBRemote.java** :
-´´´java
+
+```java
     package com.certificatic.practica1.ejb.remote;
     import javax.ejb.Remote;
 
@@ -364,7 +366,8 @@ El codigo de **SaludaEJBRemote.java** :
     }
 ´´´
 El codigo de **SaludaEJB.java**
-´´´java
+
+```java
     package com.certificatic.practica1.ejb;
     import com.certificatic.practica1.ejb.local.SaludaEJBLocal;
     import com.certificatic.practica1.ejb.remote.SaludaEJBRemote;
@@ -448,7 +451,8 @@ Eliminamos todos los archivos de webapp del modulo web
 Creamos un index.jsp con el wizard de eclipse
 
 index.jsp:
-´´´jsp
+
+```jsp
     <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
     <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
@@ -464,7 +468,6 @@ index.jsp:
 	</form>
     </body>
     </html>
-
 ´´´
 Creamos un salida.jsp con el wizard de eclipse
 
@@ -483,7 +486,7 @@ Creamos un salida.jsp con el wizard de eclipse
 <h2>${requestScope.saludoHola}! </h2>
 </body>
 </html>
-````
+```
 
 Creamos ahora un servlet llamado SaludaServlet:
 
