@@ -489,7 +489,8 @@ Creamos ahora un servlet llamado SaludaServlet:
 
 ![](http://snag.gy/91S37.jpg)
 
-### Inyeccion por Anotacion EJB
+###Inyeccion por Anotacion
+
 Con el siguiente codigo que muestra:
 
 ````
