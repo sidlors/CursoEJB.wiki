@@ -331,7 +331,7 @@ Finalmente mapeamos una carpeta muy importante del ear dando click derecho sobre
 
 ![](http://snag.gy/ZgXFz.jpg)
 
-###Crear nuestro primer EJB Saluda al Mundo
+###Crear Un Ejb
 
 click derecho sobre el modulo ejb damos crear nuevo ejb
 
