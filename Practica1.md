@@ -489,7 +489,8 @@ Creamos ahora un servlet llamado SaludaServlet:
 
 ![](http://snag.gy/91S37.jpg)
 
-Con el siguiente codigo:
+### Inyeccion por Anotacion EJB
+Con el siguiente codigo que muestra:
 
 ````
 package com.certificatic.servlet;
