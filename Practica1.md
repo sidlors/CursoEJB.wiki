@@ -140,7 +140,7 @@ Añadimos una dependencia muy importante
 
 de tal forma que nuestro pom padre quedara:
 
-````
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
 	<modelVersion>4.0.0</modelVersion>
@@ -325,7 +325,7 @@ de tal forma que nuestro pom padre quedara:
     <module>practica-ejb-ear</module>
   </modules>
 </project>
-````
+```
 
 Finalmente mapeamos una carpeta muy importante del ear dando click derecho sobre el y damos la opcion add
 
@@ -339,7 +339,7 @@ click derecho sobre el modulo ejb damos crear nuevo ejb
 
 ###Local Interface
 El codigo de **SaludaEJBLocal.java** :
-´´´´java
+´´´java
     package com.certificatic.practica1.ejb.local;
     import javax.ejb.Local;
 
@@ -348,12 +348,12 @@ El codigo de **SaludaEJBLocal.java** :
 	
 	public String saludaMundo(String nombre);
     }
-
+´´´
 
 ###Remote Interface
 
 El codigo de **SaludaEJBRemote.java** :
-
+´´´java
     package com.certificatic.practica1.ejb.remote;
     import javax.ejb.Remote;
 
@@ -362,9 +362,9 @@ El codigo de **SaludaEJBRemote.java** :
 	
 	public String saludaMundo(String nombre);
     }
-
+´´´
 El codigo de **SaludaEJB.java**
-
+´´´java
     package com.certificatic.practica1.ejb;
     import com.certificatic.practica1.ejb.local.SaludaEJBLocal;
     import com.certificatic.practica1.ejb.remote.SaludaEJBRemote;
@@ -383,7 +383,7 @@ El codigo de **SaludaEJB.java**
 		return "Hola "+nombre;
 	}
     }
-
+´´´
 Sobre el proyecto damos click derecho  run as->  maven build
 
 ![](http://snag.gy/wBDJ8.jpg)
@@ -448,7 +448,7 @@ Eliminamos todos los archivos de webapp del modulo web
 Creamos un index.jsp con el wizard de eclipse
 
 index.jsp:
-
+´´´jsp
     <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
     <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
@@ -465,7 +465,7 @@ index.jsp:
     </body>
     </html>
 
-
+´´´
 Creamos un salida.jsp con el wizard de eclipse
 
 ```html
@@ -563,7 +563,7 @@ Las nuevas coordenadas de este proyecto seran:
 
 ahora creamos una clase **RemoteTest.java** con el siguiente código:
 
-````
+```java
 package certificatic.business.pratica.remote;
 
 import java.util.Properties;
@@ -596,7 +596,7 @@ public class RemoteTest {
 	}
 
 }
-````
+```
 Aquí viene la parte donde la portabilidad queda en entredicho, ya que necesitamos la libreria de GF para que funcione correctamente el lookup en el JNDI y ya que dicha libreria no es "libre" no la podemos agregar con maven a nuestro proyecto, quedando asi:
 
 ![](http://snag.gy/NLegV.jpg)
