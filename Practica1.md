@@ -349,7 +349,7 @@ El codigo de **SaludaEJBLocal.java** :
 	
 	public String saludaMundo(String nombre);
     }
-´´´
+```
 
 ###Remote Interface
 
@@ -364,7 +364,7 @@ El codigo de **SaludaEJBRemote.java** :
 	
 	public String saludaMundo(String nombre);
     }
-´´´
+```
 El codigo de **SaludaEJB.java**
 
 ```java
@@ -386,7 +386,7 @@ El codigo de **SaludaEJB.java**
 		return "Hola "+nombre;
 	}
     }
-´´´
+```
 Sobre el proyecto damos click derecho  run as->  maven build
 
 ![](http://snag.gy/wBDJ8.jpg)
@@ -468,7 +468,7 @@ index.jsp:
 	</form>
     </body>
     </html>
-´´´
+```
 Creamos un salida.jsp con el wizard de eclipse
 
 ```html
