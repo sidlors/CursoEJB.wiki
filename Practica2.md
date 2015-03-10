@@ -2,7 +2,7 @@
 
 ##Definición de un Arquetipo de Certificatic
 
-Sin lugar a dudas fue un tremendo esfuerzo lograr un arquetipo en la [practica1] lo que nos hace desear una forma de este esfuerzo se automatice en un prototipo "personalizado" y solo ajustemos los cambios dependencias particulares en el resto de nuestras practicas.
+Sin lugar a dudas fue un tremendo esfuerzo lograr un arquetipo en la [practica1](/practica1) lo que nos hace desear una forma de este esfuerzo se automatice en un prototipo "personalizado" y solo ajustemos los cambios dependencias particulares en el resto de nuestras practicas.
 
 La respuesta es si, para eso nos ayudaremos de maven, que entre sus muchas características esta la de definir nuestros propios arquetipos
 
