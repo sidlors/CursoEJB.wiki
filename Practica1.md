@@ -337,6 +337,7 @@ click derecho sobre el modulo ejb damos crear nuevo ejb
 
 ![](http://snag.gy/J0FyL.jpg) 
 
+###Local Interface
 El codigo de **SaludaEJBLocal.java** :
 
     package com.certificatic.practica1.ejb.local;
@@ -347,6 +348,9 @@ El codigo de **SaludaEJBLocal.java** :
 	
 	public String saludaMundo(String nombre);
     }
+
+
+###Remote Interface
 
 El codigo de **SaludaEJBRemote.java** :
 
@@ -591,7 +595,7 @@ public class RemoteTest {
 
 }
 ````
-Aqui viene la parte donde la portabilidad queda en entredicho, ya que necesitamos la libreria de GF para que funcione correctamente el lookup en el JNDI y ya que dicha libreria no es "libre" no la podemos agregar con maven a nuestro proyecto, quedando asi:
+Aquí viene la parte donde la portabilidad queda en entredicho, ya que necesitamos la libreria de GF para que funcione correctamente el lookup en el JNDI y ya que dicha libreria no es "libre" no la podemos agregar con maven a nuestro proyecto, quedando asi:
 
 ![](http://snag.gy/NLegV.jpg)
 
