@@ -77,5 +77,5 @@
 
 * Se pueden combinar el local con el remote.
 
-* En la version 3.1 se puede utilizar la local-no-interface
+* En la version 3.1 se puede utilizar la **local-no-interface**
 
