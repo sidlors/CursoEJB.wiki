@@ -14,7 +14,7 @@
     + [Definición de un stateless ejb](./practica1#crear-un-ejb)
     + [Definición de Interface @Local de un EJB](./practica1#local-interface)
     + [Definición de Interface @Remote de un EJB](./practica1#remote-interface)
-    + [Inyección de un ejb localmente con @EJB](./practica1#)
+    + [Inyección de un ejb localmente con @EJB](./practica1#inyeccion-por-anotacion-eJB)
     + [Acceso Remoto a un ejb por JNDI](./practica1#acceso-remoto)
 * [Practica 2](practica2)
 
