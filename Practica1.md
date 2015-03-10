@@ -555,6 +555,8 @@ Las nuevas coordenadas de este proyecto seran:
 
 ![](http://snag.gy/x9SLf.jpg)
 
+ahora creamos una clase **RemoteTest.java** con el siguiente código:
+
 
 
 _**end...**_
