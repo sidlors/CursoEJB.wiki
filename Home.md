@@ -13,11 +13,11 @@
 
 ![hist](http://snag.gy/hHK2C.jpg)
 
-###Arquitectura  [^](#temario)
+###Arquitectura 
 
 ![arq](http://snag.gy/9bbNh.jpg)
 
-###Que Es un EJB [^](#temario)
+###Que Es un EJB 
 
 * Un EJB es un «Enterprise Java Bean».
 
@@ -27,7 +27,7 @@
 
 
 
-###Cuando Usar un EJB [^](#temario)
+###Cuando Usar un EJB 
 
 * Cuando necesitas escalabilidad (ejb’s pueden distribuirse a través de múltiples servidores y para el cliente es transparente)
 
@@ -41,19 +41,19 @@
 
 * Cuando requieres portabilidad.
 
-###Tipos de EJB [^](#temario)
+###Tipos de EJB
 
 * Session Beans pueden ser [stateless](#stateless-session-bean), [stateful](#stateful-session-bean), o [singleton](#singleton) dependiendo de la necesidad del negocio.
 
 * Message-driven beans (MDBs) son invocados asincrónicamente en respuesta a diferentes eventos externos asociados con colas de mensaje.
 
-###Stateful Session Bean [^](#temario)
+###Stateful Session Bean
 
 * Son EJB’s que mantienen estado el tiempo que dure la conversación de cliente, similar a la HttpSession de los servlets.
 
 * Se usan cuando requieres guardar el estado relacionado con el cliente atraves de sus métodos invocados
 
-###Stateless Session Bean [^](#temario)
+###Stateless Session Bean
 
 * Este tipo de bean existen en un pool del contenedor, el cual decide que bean servirá el request requerido. A diferencia del Stateful, este bean solo mantiene la relación con el cliente mediante un método a la vez.
 
@@ -63,7 +63,7 @@
 
 * Se pueden configurar tareas genéricas por instancia mandando, por ejemplo, un mail al terminar de ejecutar un método
 
-###Singleton (Nuevo en ejb 3.1) [^](#temario)
+###Singleton (Nuevo en ejb 3.1)
 
 * Solamente hay una instancia de ese bean por aplicación, parecido a un bean singleton de Spring.
 * Este bean puede tener código sincronizado.
@@ -71,7 +71,7 @@
 * Este bean también puede exponerse por medio de web services
 
 
-##Acceso a los EJB «Local Access» [^](#temario)
+##Acceso a los EJB «Local Access»
 
 * Este tipo de accceso se utiliza cuando queremos consumirlos en la misma aplicación es decir, lo puede consumir un servlet u otro ejb.
 
