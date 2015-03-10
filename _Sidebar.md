@@ -11,6 +11,7 @@
 ###Practicas Lección 1
 
 * [Practica 1](practica1)
++ [Session ejb](Crear-nuestro-primer-eJB-saluda-al-mundo)
 * [Practica 2](practica2)
 
 [Bibliografía](bibliografía)
