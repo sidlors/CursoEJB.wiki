@@ -2,11 +2,11 @@
 
 ###Temas Lección 1
 
-* [Historia de JAVA EE](#historia)
-* [Arquitectura JAVA EE 6](#arquitectura)
-* [¿Qué es un EJB](#que-es-un-ejb)
-* [Cuando usar un EJB](#cuando-usar-un-ejb)
-* [Tipos de EJB’s](#tipos-de-ejb)
+* [Historia de JAVA EE](./home#historia)
+* [Arquitectura JAVA EE 6](./home#arquitectura)
+* [¿Qué es un EJB](./home#que-es-un-ejb)
+* [Cuando usar un EJB](./home#cuando-usar-un-ejb)
+* [Tipos de EJB’s](./home#tipos-de-ejb)
 
 ###Practicas Lección 1
 
