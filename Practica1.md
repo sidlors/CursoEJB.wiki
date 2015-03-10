@@ -536,4 +536,25 @@ Saludame
 
 ![](http://snag.gy/hE4Iu.jpg) 
 
+###Acceso Remoto
+
+Ahora vamos a realizar un llamado remoto al **Saludaejb**
+
+Creamos un nuevo proyecto maven con el wizard de eclipse
+
+![](http://snag.gy/zEXQQ.jpg)
+
+
+Usamos el wizard para cargar los arquetipos de maven central y seleccionamos el java 1.6 (notese la primer diferencia con respecto al proyecto ejb-practica que acabamos de probar)
+
+![](http://snag.gy/zrofR.jpg)
+
+
+Las nuevas coordenadas de este proyecto seran:
+
+
+![](http://snag.gy/x9SLf.jpg)
+
+
+
 _**end...**_
