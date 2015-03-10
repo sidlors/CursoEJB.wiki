@@ -339,7 +339,7 @@ click derecho sobre el modulo ejb damos crear nuevo ejb
 
 ###Local Interface
 El codigo de **SaludaEJBLocal.java** :
-
+´´´´java
     package com.certificatic.practica1.ejb.local;
     import javax.ejb.Local;
 
@@ -468,7 +468,7 @@ index.jsp:
 
 Creamos un salida.jsp con el wizard de eclipse
 
-````
+```html
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
@@ -493,7 +493,7 @@ Creamos ahora un servlet llamado SaludaServlet:
 
 Con el siguiente codigo que muestra:
 
-````
+```java
 package com.certificatic.servlet;
 
 import java.io.IOException;
@@ -531,7 +531,7 @@ public class SaludaServlet extends HttpServlet {
 
 
 }
-````
+```
 
 Abrimos un browser con la direccion http://localhost:8080/practica-ejb/
 
