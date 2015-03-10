@@ -591,5 +591,14 @@ public class RemoteTest {
 
 }
 ````
+Aqui viene la parte donde la portabilidad queda en entredicho, ya que necesitamos la libreria de GF para que funcione correctamente el lookup en el JNDI y ya que dicha libreria no es "libre" no la podemos agregar con maven a nuestro proyecto, quedando asi:
+
+![](http://snag.gy/NLegV.jpg)
+
+con lo que tendremos la siguiente salida de consola:
+
+    9/03/2015 08:14:02 PM com.sun.enterprise.v3.server.CommonClassLoaderServiceImpl findDerbyClient INFO:Cannot find javadb client jar file, derby jdbc driver will not be available by default.
+    Hola Juan Manuel
+
 
 _**end...**_
