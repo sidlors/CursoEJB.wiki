@@ -13,6 +13,6 @@
 * [Practica 1](practica1)
 * [Practica 2](practica2)
 
-[Bibliografía](bibliografia)
+[Bibliografía](bibliografía)
 
 [Apendice A]
