@@ -102,6 +102,7 @@ import com.certificatic.practica2.exception.EstadisticaExcepcion;
  * será del tipo local-no-interface y es opcional.
  **/
 @LocalBean
+@Stateless
 public class CalculaMediaBean {
 
 	public Double calculaMediaAritmetica(List<Double> datos) {
@@ -161,3 +162,74 @@ Vamos a probar este servicio en una ¡¡prueba unitaria!! con jUNIT, damos click
 Siguiente
 
 ![](http://snag.gy/uqyU8.jpg)
+
+
+El dodigo de **CalculaMediaBeanTest.java** :+1: 
+
+```java
+package com.certificatic.practica2.test;
+
+import static org.junit.Assert.*;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import javax.ejb.embeddable.EJBContainer;
+import javax.naming.Context;
+import javax.naming.NamingException;
+
+import com.certificatic.practica2.ejb.CalculaMediaBean;
+
+import org.junit.AfterClass;
+import org.junit.BeforeClass;
+import org.junit.Test;
+
+public class CalculaMediaBeanTest {
+
+	private static EJBContainer ejbContainer;
+	private static Context ctx;
+
+	@BeforeClass
+	public static void beforeClass() {
+
+		Map<String, Object> properties = new HashMap<String, Object>();
+		properties.put(
+				"org.glassfish.ejb.embedded.glassfish.installation.root",
+				"./src/test/resources/glassfish");
+		ejbContainer = EJBContainer.createEJBContainer(properties);
+		ctx = ejbContainer.getContext();
+
+		System.out.println("Starting the container");
+
+	}
+
+	@AfterClass
+	public static void afterClass() {
+
+		ejbContainer.close();
+		System.out.println("Closing the container");
+
+	}
+
+	@Test
+	public void aritmeticMediaTest() throws NamingException {
+		CalculaMediaBean calculatorBean = (CalculaMediaBean) ctx
+				.lookup("java:global/classes/CalculaMediaBean");
+		
+
+		List<Double> datos = new ArrayList<Double>();
+		for (int i = 0; i < 10; i++) {
+
+			datos.add(1.0);
+		}
+		double expResultado = 1.0d;
+		double result = calculatorBean.calculaMediaAritmetica(datos);
+		
+		assertEquals(1.0, result, 0.0);
+		
+	}
+
+}
+```
