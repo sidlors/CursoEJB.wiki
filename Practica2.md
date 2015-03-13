@@ -78,3 +78,10 @@ Damos en opcion 1:
 Esta listo para importarlo y trabajar
 
 ![](http://snag.gy/ylCHn.jpg)
+
+
+###Agregar Testing sources
+
+Vamos a agregar carpetas de recursos a nuestro proyecto de tal manera que quede asi:
+
+![](http://snag.gy/QOQ44.jpg)
