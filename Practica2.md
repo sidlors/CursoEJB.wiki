@@ -153,3 +153,7 @@ public class EstadisticaExcepcion extends RuntimeException{
 }
 ```
 
+
+Vamos a probar este servicio en una ¡¡prueba unitaria!! con jUNIT, damos click dererecho sobre el ejb -> new y tecleamos junit -> jUnit test case
+
+![](http://snag.gy/pmScK.jpg)
