@@ -85,3 +85,71 @@ Esta listo para importarlo y trabajar
 Vamos a agregar carpetas de recursos a nuestro proyecto de tal manera que quede asi:
 
 ![](http://snag.gy/QOQ44.jpg)
+
+Creamos un ejb de interfaz beanLocal **CalculaMediaBean.java** :
+
+```java
+package com.certificatic.practica2.ejb.local;
+
+import java.util.List;
+
+import javax.ejb.LocalBean;
+
+import com.certificatic.practica2.exception.EstadisticaExcepcion;
+
+/*
+ * Es la anotación que nos dice que el EJB
+ * será del tipo local-no-interface y es opcional.
+ **/
+@LocalBean
+public class CalculaMediaBean {
+
+	public Double calculaMediaAritmetica(List<Double> datos) {
+		
+		if(datos==null || datos.size()==0){
+			
+			throw new EstadisticaExcepcion("Datos de lista nulos");
+		}
+
+		double acum = 0.0d;
+		for (Double dato : datos) {
+			acum += dato;
+		}
+
+		return acum / (double) datos.size();
+	}
+
+}
+
+```
+
+y una exception personalizada, **EstadisticaExcepcion.java** :
+
+```java
+package com.certificatic.practica2.exception;
+
+
+public class EstadisticaExcepcion extends RuntimeException{
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -8432272324604641295L;
+	
+	public EstadisticaExcepcion() {
+	 super();
+	}
+	
+	public EstadisticaExcepcion(String menssage) {
+		 super(menssage);
+	}
+	
+	public EstadisticaExcepcion(String menssage,Throwable cause) {
+		 super(menssage,cause);
+	}
+	
+	
+	
+}
+```
+
