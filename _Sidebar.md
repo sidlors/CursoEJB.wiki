@@ -1,6 +1,13 @@
-##Temario
+##Calendario del curso
 
-###Temas Lección 1
+
+###Lección 1 Presentación de Curso
+* [¿Como me Llamo?]
+* [¿A que me dedico?]
+* [¿Cuál ha sido mi experiencia con Java?]
+* [¿Cuál es mi expectativa del Curso?]
+
+###Lección 2 Presentación de Java EE 6
 
 * [Historia de JAVA EE](./home#historia)
 * [Arquitectura JAVA EE 6](./home#arquitectura)
