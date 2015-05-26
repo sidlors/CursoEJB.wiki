@@ -11,9 +11,14 @@
 
 * [Historia de JAVA EE](./home#historia)
 * [Arquitectura JAVA EE 6](./home#arquitectura)
+
+###Lección 3 Implementando Session Beans
+
 * [¿Qué es un EJB?](./home#que-es-un-ejb)
 * [¿Cuándo usar un EJB?](./home#cuando-usar-un-ejb)
 * [Tipos de EJB’s](./home#tipos-de-ejb)
+
+###Lección 4 Accediendo a un Session Beans
 
 ###Practicas Lección 1
 
