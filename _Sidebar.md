@@ -3,7 +3,7 @@
 
 ###Lección 1 Presentación de Curso
 * [¿Como me Llamo?]
-* [¿A que me dedico?]
+* [¿Donde Trabajo y cual es mi puesto o rol?]
 * [¿Cuál ha sido mi experiencia con Java?]
 * [¿Cuál es mi expectativa del Curso?]
 
