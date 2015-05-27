@@ -23,5 +23,5 @@
 
 ![RoadMap](http://snag.gy/8YNLl.jpg)
 
-##Nuestro __Path Profesional
+##Nuestro _Path_ Profesional
 ![curriculum java](http://snag.gy/HNHdY.jpg)
