@@ -124,15 +124,15 @@ Abrimos eclipse, damos en file -> import...
 
 ![import](http://snag.gy/4GWlw.jpg)
 
-Localizamos el proyecto que en el paso anterior creamos con linea de comandos
+Localizamos el proyecto que en el paso anterior creamos con línea de comandos
 
 ![finally](http://snag.gy/8uWhZ.jpg)
 
-Vamos a Eliminar el modulo JPA Y Bootstrap ya que por el momento no lo vamos a utilizar
+Vamos a eliminar el modulo JPA Y Bootstrap ya que por el momento no lo vamos a utilizar
 
 ![](http://snag.gy/gTKe3.jpg)
 
-Ahora Eliminamos todos los packages ya que algunas dependencias ya no existen, adicional damos un ajuste de las dependencias que ya no existen jpa y bootstrap
+Ahora eliminamos todos los packages ya que algunas dependencias ya no existen, adicional damos un ajuste de las dependencias que ya no existen jpa y bootstrap
 
 Añadimos una dependencia muy importante
 
@@ -333,12 +333,12 @@ Finalmente mapeamos una carpeta muy importante del ear dando click derecho sobre
 
 ###Crear Un Ejb
 
-click derecho sobre el modulo ejb damos crear nuevo ejb
+Click derecho sobre el modulo ejb damos crear nuevo ejb
 
 ![](http://snag.gy/J0FyL.jpg) 
 
 ###Local Interface
-El codigo de **SaludaEJBLocal.java** :
+El código de **SaludaEJBLocal.java** :
 
 ```java
     package com.certificatic.practica1.ejb.local;
@@ -353,7 +353,7 @@ El codigo de **SaludaEJBLocal.java** :
 
 ###Remote Interface
 
-El codigo de **SaludaEJBRemote.java** :
+El código de **SaludaEJBRemote.java** :
 
 ```java
     package com.certificatic.practica1.ejb.remote;
@@ -365,7 +365,7 @@ El codigo de **SaludaEJBRemote.java** :
 	public String saludaMundo(String nombre);
     }
 ```
-El codigo de **SaludaEJB.java**
+El código de **SaludaEJB.java**
 
 ```java
     package com.certificatic.practica1.ejb;
@@ -392,7 +392,7 @@ Sobre el proyecto damos click derecho  run as->  maven build
 ![](http://snag.gy/wBDJ8.jpg)
 
 
-Vamos a correr el maven de eclipse con los siguiente
+Vamos a correr el maven de eclipse con lo siguiente:
 
     clean -X compile install
 
@@ -436,7 +436,7 @@ si todo va bien en la consola vemos el log de GlassFish, damos click derecho sob
 ![](http://snag.gy/g9cDu.jpg)
 
 
-Y en la consola debemos ver un mensaje mas o menos asi:
+Y en la consola debemos ver un mensaje más o menos así:
 
     2015-03-08T22:06:27.663-0600|Información: EJB5181:Portable JNDI names for EJB SaludaEJB:         [java:global/practica1-ejb-ear/practica1-ejb-ejb-1.0-SNAPSHOT/SaludaEJB!com.certificatic.practica1.ejb.remote.SaludaEJBRemote, java:global/practica1-ejb-ear/practica1-ejb-ejb-1.0-    SNAPSHOT/SaludaEJB!com.certificatic.practica1.ejb.SaludaEJB, java:global/practica1-ejb-ear/practica1-ejb-ejb-    1.0-SNAPSHOT/SaludaEJB!com.certificatic.practica1.ejb.local.SaludaEJBLocal]
     2015-03-08T22:06:27.866-0600|Información: Inicializando Mojarra 2.1.6 (SNAPSHOT 20111206) para el contexto   '/practica1-ejb'
@@ -448,7 +448,7 @@ Eliminamos todos los archivos de webapp del modulo web
 
 ![](http://snag.gy/u2EED.jpg)
 
-Creamos un index.jsp con el wizard de eclipse
+Creamos un index.jsp con el _wizard_ de eclipse
 
 index.jsp:
 
@@ -549,7 +549,7 @@ Saludame
 
 Ahora vamos a realizar un llamado remoto al **Saludaejb**
 
-Creamos un nuevo proyecto maven con el wizard de eclipse
+Creamos un nuevo proyecto maven con el _wizard_ de eclipse
 
 ![](http://snag.gy/zEXQQ.jpg)
 
@@ -559,7 +559,7 @@ Usamos el wizard para cargar los arquetipos de maven central y seleccionamos el 
 ![](http://snag.gy/zrofR.jpg)
 
 
-Las nuevas coordenadas de este proyecto seran:
+Las nuevas coordenadas de este proyecto serán:
 
 
 ![](http://snag.gy/x9SLf.jpg)
@@ -600,7 +600,7 @@ public class RemoteTest {
 
 }
 ```
-Aquí viene la parte donde la portabilidad queda en entredicho, ya que necesitamos la libreria de GF para que funcione correctamente el lookup en el JNDI y ya que dicha libreria no es "libre" no la podemos agregar con maven a nuestro proyecto, quedando asi:
+Aquí viene la parte donde la portabilidad queda en entredicho, ya que necesitamos la librería de GF para que funcione correctamente el lookup en el JNDI y ya que dicha librería no es "libre" no la podemos agregar con maven a nuestro proyecto, quedando asi:
 
 ![](http://snag.gy/NLegV.jpg)
 
