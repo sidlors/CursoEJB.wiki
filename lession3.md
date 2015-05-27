@@ -4,7 +4,7 @@
 * [¿Cuándo usar un EJB?](#cuando-usar-un-ejb)
 * [Tipos de EJB’s](#tipos-de-ejb)
 
-###Que Es un EJB 
+###¿Que es un EJB? 
 
 * Un EJB es un «Enterprise Java Bean».
 
@@ -14,7 +14,7 @@
 
 
 
-###Cuando Usar un EJB 
+###¿Cuando Usar un EJB? 
 
 * Cuando necesitas escalabilidad (ejb’s pueden distribuirse a través de múltiples servidores y para el cliente es transparente)
 
@@ -38,7 +38,7 @@
 
 * Son EJB’s que mantienen estado el tiempo que dure la conversación de cliente, similar a la HttpSession de los servlets.
 
-* Se usan cuando requieres guardar el estado relacionado con el cliente atraves de sus métodos invocados
+* Se usan cuando requieres guardar el estado relacionado con el cliente a través de sus métodos invocados
 
 2. ###Stateless Session Bean
 
