@@ -19,7 +19,7 @@
 
 | Área de la Tecnología  | Nombre de la Especificación  | JRS  |
 |---|--:|--:|
-|Web Services   | Java Api for Restful  | JRS 311  |
+|Web Services   | Java Api for Restful  | [JRS 311](https://jcp.org/en/jsr/detail?id=311) |
 |   |   |   |
 |   |   |   |
 
