@@ -9,7 +9,7 @@
 
 ##Pasos previos
 
-* 1) __Setteamos__ las variables 
+* 1) "_Setteamos_" las variables 
      **%JAVA_HOME%  %M2_HOME% %GIT_HOME% %GLASSFISH_HOME%**
 * 2) Agregamos estas variables + \bin  al path del sistema 
 * 3) Creamos nuestra cuenta [github](https://github.com)
