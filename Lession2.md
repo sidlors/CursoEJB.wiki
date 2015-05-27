@@ -15,7 +15,7 @@
 
 ![arq](http://snag.gy/9bbNh.jpg)
 
-###Las especificaciones 
+###Las Especificaciones 
 
 | Área de la Tecnología  | Nombre de la Especificación  | JRS  |
 |---|---|---|
@@ -24,3 +24,4 @@
 |   | Implementing Enterprise Web Services  |  [JRS 109](https://jcp.org/en/jsr/detail?id=109) |
 |   | Java API for XML-Based Web Services (JAX-WS) 2.0|[JSR 224](https://jcp.org/en/jsr/detail?id=224)|
 |   | Java Architecture for XML Binding (JAXB) 2.0|[JSR 222](https://jcp.org/en/jsr/detail?id=222)|
+|**Web Application**   | Java Servlet 3.0 Specification|[JRS 315](https://jcp.org/en/jsr/detail?id=315)|
