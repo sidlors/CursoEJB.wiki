@@ -15,7 +15,7 @@
 * Ensamblar y desplegar modulos EJBs en Servidores de aplicaciones
 * Integrar Tecnologia EJB usando Contexto e Injeccion de Dependencia, conjuntamente a JPA y JMS
 * Crear e implementar MDB publicar y consumir mensajes de una cola.
-* Crear e implementar Servicios  de Timer, timer calendarisados,
+* Crear e implementar Servicios  de Timer, timer calendarizados,
 * Integrar transaccion y Ssguridad para una aplicacion Java EE
 * Evaluar la mejores practicas para los componentes de negocio
 
