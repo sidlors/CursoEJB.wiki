@@ -19,7 +19,7 @@
 * Integrar transaccion y seguridad para una aplicacion Java EE
 * Evaluar la mejores practicas para los componentes de negocio
 
-##Como Vamos a trabajar (_¿Comó lo vamos a Aprender?_)
+##Como vamos a trabajar (_¿Comó lo vamos a Aprender?_)
 
 ![RoadMap](http://snag.gy/8YNLl.jpg)
 
