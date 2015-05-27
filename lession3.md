@@ -34,13 +34,13 @@
 
 * Message-driven beans (MDBs) son invocados asincrónicamente en respuesta a diferentes eventos externos asociados con colas de mensaje.
 
-###Stateful Session Bean
+1. ###Stateful Session Bean
 
 * Son EJB’s que mantienen estado el tiempo que dure la conversación de cliente, similar a la HttpSession de los servlets.
 
 * Se usan cuando requieres guardar el estado relacionado con el cliente atraves de sus métodos invocados
 
-###Stateless Session Bean
+2. ###Stateless Session Bean
 
 * Este tipo de bean existen en un pool del contenedor, el cual decide que bean servirá el request requerido. A diferencia del Stateful, este bean solo mantiene la relación con el cliente mediante un método a la vez.
 
@@ -50,7 +50,7 @@
 
 * Se pueden configurar tareas genéricas por instancia mandando, por ejemplo, un mail al terminar de ejecutar un método
 
-###Singleton (Nuevo en ejb 3.1)
+3. ###Singleton (Nuevo en ejb 3.1)
 
 * Solamente hay una instancia de ese bean por aplicación, parecido a un bean singleton de Spring.
 * Este bean puede tener código sincronizado.
