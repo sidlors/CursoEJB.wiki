@@ -10,10 +10,14 @@
 
 
 
-## Objetivos del Curso
+##Objetivos del Curso
 
 * ETC 
 * ETC
 * ETC
+
+##Como Vamos a trabajar
+
+![RoadMap](http://snag.gy/8YNLl.jpg)
 
 ![curriculum java](http://snag.gy/HNHdY.jpg)
