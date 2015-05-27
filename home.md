@@ -1,8 +1,17 @@
 # Hola Curso!!
 
+
+###¿Cómo me llamo?
+###¿Dónde trabajo? ¿Cuál es mi puesto o rol?
+###¿Cuál ha sido mi experiencia con Java?
+###¿Cuál es mi expectativa del Curso?
+
+
+![Dukes](http://snag.gy/LxD1C.jpg)
+
 ##Objetivos del Curso (_¿Qué vamos a Aprender?_)
 
-* Implemntar capa de negocio usando tecnologia EJB
+* Implementar capa de negocio usando tecnologia EJB
 * Ensamblar y desplegar modulos EJBs en Servidores de aplicaciones
 * Integrar Tecnologia EJB usando Contexto e Injeccion de Dependencia, conjuntamente a JPA y JMS
 * Crear e implementar MDB publicar y consumir mensajes de una cola.
@@ -18,11 +27,4 @@
 ![curriculum java](http://snag.gy/HNHdY.jpg)
 
 
-## Quiz
-###¿Cómo me llamo?
-###¿Dónde trabajo? ¿Cuál es mi puesto o rol?
-###¿Cuál ha sido mi experiencia con Java?
-###¿Cuál es mi expectativa del Curso?
 
-
-![Dukes](http://snag.gy/LxD1C.jpg)
