@@ -34,6 +34,6 @@
 |   |Java Authorization Contract for Containers|[JRS 115](https://jcp.org/en/jsr/detail?id=115)|
 |   |Java EE Application Deployment|[JRS 88 ](https://jcp.org/en/jsr/detail?id=88)|
 
-##Ok, Ok... ..¿Y Quien implementa y da funcionalidad a estas especificaciones?
+##Ok, Ok... ¿Y Quien implementa y da funcionalidad a estas especificaciones?
 ##Respuesta: Los Vendors :+1: 
 ![vendors rules!!](https://dsolis.files.wordpress.com/2009/03/javaee5compatibleimplementations.jpg?w=510&h=522)
