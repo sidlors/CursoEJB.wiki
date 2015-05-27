@@ -488,13 +488,13 @@ Creamos un salida.jsp con el wizard de eclipse
 </html>
 ```
 
-Creamos ahora un servlet llamado SaludaServlet:
+Creamos ahora un _servlet_ llamado _SaludaServlet_:
 
 ![](http://snag.gy/91S37.jpg)
 
-###Inyeccion por Anotacion
+###Inyección por anotación
 
-Con el siguiente codigo que muestra:
+Con el siguiente código que muestra:
 
 ```java
 package com.certificatic.servlet;
@@ -536,7 +536,7 @@ public class SaludaServlet extends HttpServlet {
 }
 ```
 
-Abrimos un browser con la direccion http://localhost:8080/practica-ejb/
+Abrimos un _browser_ con la dirección http://localhost:8080/practica-ejb/
 
 ![](http://snag.gy/6laLP.jpg)
 
@@ -554,7 +554,7 @@ Creamos un nuevo proyecto maven con el _wizard_ de eclipse
 ![](http://snag.gy/zEXQQ.jpg)
 
 
-Usamos el wizard para cargar los arquetipos de maven central y seleccionamos el java 1.6 (notese la primer diferencia con respecto al proyecto ejb-practica que acabamos de probar)
+Usamos el _wizard_ para cargar los arquetipos de maven central y seleccionamos el java 1.6 (notese la primer diferencia con respecto al proyecto ejb-practica que acabamos de probar)
 
 ![](http://snag.gy/zrofR.jpg)
 
