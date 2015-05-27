@@ -600,7 +600,7 @@ public class RemoteTest {
 
 }
 ```
-Aquí viene la parte donde la portabilidad queda en entredicho, ya que necesitamos la librería de GF para que funcione correctamente el lookup en el JNDI y ya que dicha librería no es "libre" no la podemos agregar con maven a nuestro proyecto, quedando asi:
+Aquí viene la parte donde la portabilidad queda en entredicho, ya que necesitamos la librería de GF para que funcione correctamente el lookup en el JNDI ya que dicha librería no es "libre" y no la podemos agregar con maven a nuestro proyecto, quedando asi:
 
 ![](http://snag.gy/NLegV.jpg)
 
@@ -610,4 +610,4 @@ con lo que tendremos la siguiente salida de consola:
     Hola Ducke
 
 
-_**end...**_
+_**Fin...**_
