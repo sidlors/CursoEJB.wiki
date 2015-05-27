@@ -18,12 +18,6 @@
 * [¿Cuándo usar un EJB?](./lession3#cuando-usar-un-ejb)
 * [Tipos de EJB’s](./lession3#tipos-de-ejb)
 
-###Lección 4 Accediendo a un Session Beans
-* [Formas de acceder a un EJB](./lession4#acceso-a-los-ejb)
-* [JNDI](./lession4)
-* [@Resource](./lession4)
-* [@EJB](./lession4)
-
 ###Practicas Lección 1
 
 * [Practica 1](practica1)
@@ -32,6 +26,13 @@
     + [Definición de Interface @Remote de un EJB](./practica1#remote-interface)
     + [Inyección de un ejb localmente con @EJB](./practica1#inyeccion-por-anotacion)
     + [Acceso Remoto a un ejb por JNDI](./practica1#acceso-remoto)
+
+###Lección 4 Accediendo a un Session Beans
+* [Formas de acceder a un EJB](./lession4#acceso-a-los-ejb)
+* [JNDI](./lession4)
+* [@Resource](./lession4)
+* [@EJB](./lession4)
+
 * [Practica 2](practica2)
 
 + [Definición de un stateless ejb](./practica1#crear-un-ejb)
