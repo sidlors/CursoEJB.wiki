@@ -33,3 +33,6 @@
 | **Management and Security**  |Java Authentication Service Provider Interface for Containers |[JRS 196](https://jcp.org/en/jsr/detail?id=196)|
 |   |Java Authorization Contract for Containers|[JRS 115](https://jcp.org/en/jsr/detail?id=115)|
 |   |Java EE Application Deployment|[JRS 88 ](https://jcp.org/en/jsr/detail?id=88)|
+
+##Ok, ¿¿y quien implementa y da funcionalidad a estas especificaciones??
+## Los Vendors :+1: 
