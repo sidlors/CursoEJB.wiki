@@ -36,3 +36,4 @@
 
 ##Ok, ¿¿y quien implementa y da funcionalidad a estas especificaciones??
 ## Los Vendors :+1: 
+![vendors rules!!](https://dsolis.files.wordpress.com/2009/03/javaee5compatibleimplementations.jpg?w=510&h=522)
