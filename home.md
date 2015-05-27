@@ -16,7 +16,7 @@
 * Integrar Tecnologia EJB usando Contexto e Injeccion de Dependencia, conjuntamente a JPA y JMS
 * Crear e implementar MDB publicar y consumir mensajes de una cola.
 * Crear e implementar Servicios  de Timer, timer calendarizados,
-* Integrar transaccion y Ssguridad para una aplicacion Java EE
+* Integrar transaccion y seguridad para una aplicacion Java EE
 * Evaluar la mejores practicas para los componentes de negocio
 
 ##Como Vamos a trabajar (_¿Comó lo vamos a Aprender?_)
