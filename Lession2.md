@@ -1,9 +1,9 @@
-# CursoEJBMarzo2015
+# Arquitectura de Java EE 6
 
 ##Objetivos
 
 * [Historia de JAVA EE](#historia)
-* [Arquitectura JAVA EE 6](#arquitectura)
+* [Definir la arquitectura de JAVA EE 6](#arquitectura)
 
 
 
@@ -34,6 +34,6 @@
 |   |Java Authorization Contract for Containers|[JRS 115](https://jcp.org/en/jsr/detail?id=115)|
 |   |Java EE Application Deployment|[JRS 88 ](https://jcp.org/en/jsr/detail?id=88)|
 
-##Ok, ¿¿y quien implementa y da funcionalidad a estas especificaciones??
-## Los Vendors :+1: 
+##Ok, Ok... ..¿Y Quien implementa y da funcionalidad a estas especificaciones?
+##Respuesta: Los Vendors :+1: 
 ![vendors rules!!](https://dsolis.files.wordpress.com/2009/03/javaee5compatibleimplementations.jpg?w=510&h=522)
