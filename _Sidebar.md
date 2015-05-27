@@ -2,21 +2,21 @@
 
 
 ###Lección 1 Presentación de Curso
-* [¿Como me Llamo?](./Presentación del Curso#como_me_llamo)
-* [¿Donde Trabajo y cual es mi puesto o rol?](./Presentación del Curso#como_me_llamo)
-* [¿Cuál ha sido mi experiencia con Java?](./Presentación del Curso#como_me_llamo)
-* [¿Cuál es mi expectativa del Curso?](./Presentación del Curso#como_me_llamo)
+* [¿Como me Llamo?](./home#como_me_llamo)
+* [¿Donde Trabajo y cual es mi puesto o rol?](./home#como_me_llamo)
+* [¿Cuál ha sido mi experiencia con Java?](./home#como_me_llamo)
+* [¿Cuál es mi expectativa del Curso?](./home#como_me_llamo)
 
 ###Lección 2 Presentación de Java EE 6
 
-* [Historia de JAVA EE](./home#historia)
-* [Arquitectura JAVA EE 6](./home#arquitectura)
+* [Historia de JAVA EE](./lession2#historia)
+* [Arquitectura JAVA EE 6](./lession2#arquitectura)
 
 ###Lección 3 Implementando Session Beans
 
-* [¿Qué es un EJB?](./home#que-es-un-ejb)
-* [¿Cuándo usar un EJB?](./home#cuando-usar-un-ejb)
-* [Tipos de EJB’s](./home#tipos-de-ejb)
+* [¿Qué es un EJB?](./lession3#que-es-un-ejb)
+* [¿Cuándo usar un EJB?](./lession3#cuando-usar-un-ejb)
+* [Tipos de EJB’s](./lession3#tipos-de-ejb)
 
 ###Lección 4 Accediendo a un Session Beans
 
