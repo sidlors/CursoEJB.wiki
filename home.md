@@ -10,7 +10,7 @@
 
 
 
-##Objetivos del Curso
+##Objetivos del Curso (_¿Qué vamos a Aprender?_)
 
 * Implemntar capa de negocio usando tecnologia EJB
 * Ensamblar y desplegar modulos EJBs en Servidores de aplicaciones
@@ -19,9 +19,9 @@
 * Integrar transaccion y Ssguridad para una aplicacion Java EE
 * Evaluar la mejores practicas para los componentes de negocio
 
-##Como Vamos a trabajar
+##Como Vamos a trabajar (_¿Comó lo vamos a Aprender?_)
 
 ![RoadMap](http://snag.gy/8YNLl.jpg)
 
-##Nuestro _Path_ Profesional
+##Nuestro _Path_ Profesional (_¿A dondé  vamos a llegar?_)
 ![curriculum java](http://snag.gy/HNHdY.jpg)
