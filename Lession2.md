@@ -15,7 +15,7 @@
 
 ![arq](http://snag.gy/9bbNh.jpg)
 
-###Las Especificaciones 
+###Las Especificaciones EE 6  
 
 | Área de la Tecnología  | Nombre de la Especificación  | JRS  |
 |---|---|---|
