@@ -18,7 +18,7 @@
 
     **%USER_HOME%\git> git clone [url]**
 
-##Creación del proyecto apartir de un arquetipo
+##Creación del proyecto a partir de un arquetipo
 
 Corremos en linea de comandos (les recomiendo [emu64](http://sourceforge.net/projects/conemu/)) la siguiente instrucción:
 
