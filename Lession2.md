@@ -25,3 +25,12 @@
 |   | Java API for XML-Based Web Services (JAX-WS) 2.0|[JSR 224](https://jcp.org/en/jsr/detail?id=224)|
 |   | Java Architecture for XML Binding (JAXB) 2.0|[JSR 222](https://jcp.org/en/jsr/detail?id=222)|
 |**Web Application**   | Java Servlet 3.0 Specification|[JRS 315](https://jcp.org/en/jsr/detail?id=315)|
+|   | JavaServer Faces 2.0|[JRS 314](https://jcp.org/en/jsr/detail?id=314)|
+|   | JavaServer Pages 2.1|[JRS 254](https://jcp.org/en/jsr/detail?id=245)|
+|**Enterprise Application**|Enterprise JavaBeans 3.1 |[JRS 318 ](https://jcp.org/en/jsr/detail?id=318)|
+|   | Java Persistence 2.0|[JRS 317](https://jcp.org/en/jsr/detail?id=317)|
+|   | Java Message Service (JMS) API|[JRS 914](https://jcp.org/en/jsr/detail?id=914)|
+| **Management and Security**  |Java Authentication Service Provider Interface for Containers |[JRS 196](https://jcp.org/en/jsr/detail?id=196)|
+|   |Java Authorization Contract for Containers|[JRS 115](https://jcp.org/en/jsr/detail?id=115)|
+|   |Java EE Application Deployment|[JRS 88 ](https://jcp.org/en/jsr/detail?id=88)|
+
