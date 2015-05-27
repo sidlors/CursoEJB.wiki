@@ -54,5 +54,5 @@
 
 * Solamente hay una instancia de ese bean por aplicación, parecido a un bean singleton de Spring.
 * Este bean puede tener código sincronizado.
-* Se necesita configurar este Ben cuando inicializa y cuando se tira el servidor.
+* Se necesita configurar este bean cuando inicializa y cuando se tira el servidor.
 * Este bean también puede exponerse por medio de web services
