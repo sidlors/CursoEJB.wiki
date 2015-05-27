@@ -18,7 +18,7 @@
 * [¿Cuándo usar un EJB?](./lession3#cuando-usar-un-ejb)
 * [Tipos de EJB’s](./lession3#tipos-de-ejb)
 
-###Practicas Lección 1
+###Práctica 1 Lección 1
 
 * [Practica 1](practica1)
     + [Definición de un stateless ejb](./practica1#crear-un-ejb)
@@ -31,7 +31,7 @@
 * [@Resource](./lession4)
 * [@EJB](./lession4)
 
-* [Practica 2](practica2)
+###Práctica 2 Lección 1
 
 + [Definición de un stateless ejb](./practica1#crear-un-ejb)
 
