@@ -1,15 +1,5 @@
 # Hola Curso!!
 
-###¿Cómo me llamo?
-###¿Dónde trabajo? ¿Cuál es mi puesto o rol?
-###¿Cuál ha sido mi experiencia con Java?
-###¿Cuál es mi expectativa del Curso?
-
-
-![Dukes](http://snag.gy/LxD1C.jpg)
-
-
-
 ##Objetivos del Curso (_¿Qué vamos a Aprender?_)
 
 * Implemntar capa de negocio usando tecnologia EJB
@@ -26,3 +16,13 @@
 
 ##Nuestro _Path_ Profesional (_¿A dondé  vamos a llegar?_)
 ![curriculum java](http://snag.gy/HNHdY.jpg)
+
+
+## Quiz
+###¿Cómo me llamo?
+###¿Dónde trabajo? ¿Cuál es mi puesto o rol?
+###¿Cuál ha sido mi experiencia con Java?
+###¿Cuál es mi expectativa del Curso?
+
+
+![Dukes](http://snag.gy/LxD1C.jpg)
