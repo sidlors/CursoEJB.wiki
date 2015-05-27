@@ -19,7 +19,7 @@
 * [Tipos de EJB’s](./lession3#tipos-de-ejb)
 
 ###Lección 4 Accediendo a un Session Beans
-*[Formas de acceder a un EJB]
+*[Formas de acceder a un EJB](./lession4#que-es-un-ejb)
 *[JNDI]
 *[@Resource]
 *[@EJB]
