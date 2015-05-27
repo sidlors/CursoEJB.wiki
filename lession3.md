@@ -1,3 +1,9 @@
+##Objetivos a cubrir
+
+* [¿Qué es un EJB?](#que-es-un-ejb)
+* [¿Cuándo usar un EJB?](#cuando-usar-un-ejb)
+* [Tipos de EJB’s](#tipos-de-ejb)
+
 ###Que Es un EJB 
 
 * Un EJB es un «Enterprise Java Bean».
