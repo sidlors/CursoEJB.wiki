@@ -15,3 +15,11 @@
 
 ![arq](http://snag.gy/9bbNh.jpg)
 
+###Las especificaciones 
+
+| Área de la Tecnología  | Nombre de la Especificación  | JRS  |
+|---|--:|--:|
+|Web Services   | Java Api for Restful  | JRS 311  |
+|   |   |   |
+|   |   |   |
+
