@@ -3,9 +3,9 @@
 
 ###Lección 1 Presentación de Curso
 * [¿Como me Llamo?](./Presentación del Curso#como_me_llamo)
-* [¿Donde Trabajo y cual es mi puesto o rol?]
-* [¿Cuál ha sido mi experiencia con Java?]
-* [¿Cuál es mi expectativa del Curso?]
+* [¿Donde Trabajo y cual es mi puesto o rol?](./Presentación del Curso#como_me_llamo)
+* [¿Cuál ha sido mi experiencia con Java?](./Presentación del Curso#como_me_llamo)
+* [¿Cuál es mi expectativa del Curso?](./Presentación del Curso#como_me_llamo)
 
 ###Lección 2 Presentación de Java EE 6
 
