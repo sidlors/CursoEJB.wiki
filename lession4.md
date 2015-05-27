@@ -1,4 +1,6 @@
-##Acceso a los EJB «Local Access»
+##Acceso a los EJB 
+
+###«Local Access»
 
 * Este tipo de accceso se utiliza cuando queremos consumirlos en la misma aplicación es decir, lo puede consumir un servlet u otro ejb.
 
