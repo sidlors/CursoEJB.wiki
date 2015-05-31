@@ -27,7 +27,7 @@ Corremos en linea de comando (les recomiendo [emu64](http://sourceforge.net/proj
 
 Abrimos eclipse, damos en file -> import... 
 
-![import](http://snag.gy/4GWlw.jpg)
+![import](http://snag.gy/ckKuQ.jpg)
 
 Localizamos el proyecto que en el paso anterior creamos con línea de comandos
 
