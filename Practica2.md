@@ -1,83 +1,72 @@
 #Practica 2
 
-##Definición de un Arquetipo de Certificatic
-
-Sin lugar a dudas fue un tremendo esfuerzo lograr un arquetipo en la [practica1](practica1) lo que nos hace desear una forma de este esfuerzo se automatice en un prototipo "personalizado" y solo ajustemos los cambios dependencias particulares en el resto de nuestras practicas.
-
-La respuesta es si, para eso nos ayudaremos de maven, que entre sus muchas características esta la de definir nuestros propios arquetipos
-
-Nos movemos al directorio donde tenemos nuestra practica1. y ahí con linea de comando corremos:
-
-     mvn archetype:create-from-project -Darchetype.filteredExtensions=java
-
-Luego nos movemos a la carpeta target que tiene la estructura de este arquetipo
-
-    cd target/generated-sources/archetype/
-
-Vamos a editar el pom de esta carpeta, para que no quede "casado" cada proyecto con el nombre de "practica1", así debe quedar:
-
-    <?xml version="1.0" encoding="UTF-8"?>
-    <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"      xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
-
-      <groupId>com.certificatic.practicas</groupId>
-      <artifactId>practica-ejb-archetype</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <packaging>maven-archetype</packaging>
-
-      <name>practica-ejb-archetype</name>
-
-      <build>
-        <extensions>
-          <extension>
-            <groupId>org.apache.maven.archetype</groupId>
-            <artifactId>archetype-packaging</artifactId>
-            <version>2.2</version>
-          </extension>
-        </extensions>
-
-        <pluginManagement>
-          <plugins>
-            <plugin>
-              <artifactId>maven-archetype-plugin</artifactId>
-              <version>2.2</version>
-            </plugin>
-          </plugins>
-        </pluginManagement>
-      </build>
-    </project>
+##Formas de Acceder a un EJB
 
 
-Luego corremos:
-    mvn install
 
-Listo, nos movemos a la carpeta que contiene a la practica1  y creamos nuestra practica2 apartir de este nuevo arquetipo que acabamos de crear:
+###Acceso Remoto
 
-    mvn archetype:generate -DarchetypeCatalog=local
+Ahora vamos a realizar un llamado remoto al **Saludaejb**
 
-Nos da las opciones que podemos tomar de nuestro repositorio
+Creamos un nuevo proyecto maven con el _wizard_ de eclipse
 
-    [INFO] No archetype defined. Using maven-archetype-quickstart (org.apache.maven.archetypes:maven-archetype-quickstart:1.0)
-    Choose archetype:
-    1: local -> com.certificatic.practicas:practica-ejb-archetype (practica1-ejb-archetype)
-Choose a number or apply filter (format: [groupId:]artifactId, case sensitive contains): :
+![](http://snag.gy/zEXQQ.jpg)
 
-Damos en opcion 1:
 
-    Define value for property 'groupId': : com.certificatic.practicas
-    Define value for property 'artifactId': : practica2-ejb
-    Define value for property 'version':  1.0-SNAPSHOT: :
-    Define value for property 'package':  com.certificatic.practica: :com.certificatic.practicas.practica2
-    Confirm properties configuration:
-    groupId: com.certificatic.practicas
-    artifactId: practica2-ejb
-    version: 1.0-SNAPSHOT
-    package: com.certificatic.practicas.practica2
-    Y: :
+Usamos el _wizard_ para cargar los arquetipos de maven central y seleccionamos el java 1.6 (notese la primer diferencia con respecto al proyecto ejb-practica que acabamos de probar)
 
-Esta listo para importarlo y trabajar
+![](http://snag.gy/zrofR.jpg)
 
-![](http://snag.gy/ylCHn.jpg)
+
+Las nuevas coordenadas de este proyecto serán:
+
+
+![](http://snag.gy/x9SLf.jpg)
+
+ahora creamos una clase **RemoteTest.java** con el siguiente código:
+
+```java
+package certificatic.business.pratica.remote;
+
+import java.util.Properties;
+
+import javax.naming.InitialContext;
+import javax.naming.NamingException;
+
+import com.certificatic.practica1.ejb.remote.SaludaEJBRemote;
+
+public class RemoteTest {
+	
+	
+	public static void main(String[] args) {
+		
+		Properties prop = new Properties();
+		InitialContext ctx= null;
+        prop.put("org.omg.CORBA.ORBInitialHost","localhost"); 
+        prop.put("org.omg.CORBA.ORBInitialPort","3700");
+        prop.put("java.naming.factory.initial","com.sun.enterprise.naming.SerialInitContextFactory");
+        prop.put("java.naming.factory.url.pkgs","com.sun.enterprise.naming");
+        prop.put("java.naming.factory.state","com.sun.corba.ee.impl.presentation.rmi.JNDIStateFactoryImpl");
+        try {
+			ctx = new InitialContext(prop);
+			SaludaEJBRemote remoteEJB=(SaludaEJBRemote)ctx.lookup("java:global/practica1-ejb-ear/practica1-ejb-ejb-1.0-SNAPSHOT/SaludaEJB!com.certificatic.practica1.ejb.remote.SaludaEJBRemote");
+			System.out.println(remoteEJB.saludaMundo("Ducke"));
+			
+		} catch (NamingException e) {
+			System.out.println(e.getMessage());
+		}
+	}
+
+}
+```
+Aquí viene la parte donde la portabilidad queda en entredicho, ya que necesitamos la librería de GF para que funcione correctamente el lookup en el JNDI ya que dicha librería no es "libre" y no la podemos agregar con maven a nuestro proyecto, quedando asi:
+
+![](http://snag.gy/NLegV.jpg)
+
+con lo que tendremos la siguiente salida de consola:
+
+    9/03/2015 08:14:02 PM com.sun.enterprise.v3.server.CommonClassLoaderServiceImpl findDerbyClient INFO:Cannot find javadb client jar file, derby jdbc driver will not be available by default.
+    Hola Ducke
 
 
 ###Agregar Testing sources
