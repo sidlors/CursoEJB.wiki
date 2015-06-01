@@ -315,7 +315,7 @@ y damos la opción add -> folder -> next -> Target/jee-ear-1.0-SNAPSHOT/APP-INF/
 
 Click derecho sobre el modulo ejb damos crear nuevo ejb
 
-![](http://snag.gy/J0FyL.jpg) 
+![](http://snag.gy/54RZt.jpg) 
 
 ###Local Interface
 El código de **SaludaEJBLocal.java** :
