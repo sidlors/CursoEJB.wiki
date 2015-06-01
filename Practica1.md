@@ -35,6 +35,7 @@ Localizamos el proyecto que en el paso anterior creamos con línea de comandos
 
 Con lo cual tendriamos una estructura asi
 
+```
 C:.
 ├───jee-ear
 │   ├───META-INF
@@ -70,7 +71,7 @@ C:.
         ├───META-INF
         └───WEB-INF
             └───lib
-
+```
 El pom padre nos debe quedar de la siguiente forma:
 
 ```xml
