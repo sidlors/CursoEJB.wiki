@@ -301,9 +301,15 @@ El pom del proyecto war
 
 
 
-Finalmente mapeamos una carpeta muy importante del ear dando click derecho sobre el y damos la opción add
+Finalmente mapeamos una carpeta muy importante del ear dando click derecho sobre el modulo __ejb-ear__ 
 
-![](http://snag.gy/ZgXFz.jpg)
+![](http://snag.gy/rGqZB.jpg)
+
+y damos la opción add -> folder -> next -> Target/jee-ear-1.0-SNAPSHOT/APP-INF/lib
+
+![](http://snag.gy/OtezS.jpg)
+
+
 
 ###Crear Un Ejb
 
