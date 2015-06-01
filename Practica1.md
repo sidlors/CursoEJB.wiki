@@ -293,9 +293,7 @@ El pom del proyecto war
 
 
 
-Finalmente mapeamos una carpeta muy importante del ear dan
-
-do click derecho sobre el y damos la opcion add
+Finalmente mapeamos una carpeta muy importante del ear dando click derecho sobre el y damos la opción add
 
 ![](http://snag.gy/ZgXFz.jpg)
 
