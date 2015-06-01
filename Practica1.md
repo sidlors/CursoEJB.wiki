@@ -424,11 +424,10 @@ Y en la consola debemos ver un mensaje más o menos así:
     2015-03-08T22:06:28.518-0600|Información: practica1-ejb-ear was successfully deployed in 1,908 milliseconds.
 
 
-Eliminamos todos los archivos de webapp del modulo web
+Creamos un index.jsp con el _wizard_ de eclipse sobre el modulo war new -> jsp
 
-![](http://snag.gy/u2EED.jpg)
+![](http://snag.gy/BXius.jpg)
 
-Creamos un index.jsp con el _wizard_ de eclipse
 
 index.jsp:
 
