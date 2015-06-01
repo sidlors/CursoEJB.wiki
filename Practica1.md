@@ -37,14 +37,6 @@ Vamos a eliminar el modulo JPA Y Bootstrap ya que por el momento no lo vamos a u
 
 ![](http://snag.gy/gTKe3.jpg)
 
-Ahora eliminamos todos los packages ya que algunas dependencias ya no existen, adicional damos un ajuste de las dependencias que ya no existen jpa y bootstrap
-
-Añadimos una dependencia muy importante
-
-![](http://snag.gy/yepd5.jpg)
-
-de tal forma que nuestro pom padre quedara:
-
 ```xml
 
 ```
