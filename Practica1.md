@@ -25,20 +25,79 @@ Corremos en linea de comando (les recomiendo [emu64](http://sourceforge.net/proj
 
 ##Importación del Arquetipo a eclipse
 
-Abrimos eclipse, damos en file -> import... 
+Abrimos eclipse, damos en file -> import... -> Existing Maven Projects
 
-![import](http://snag.gy/ckKuQ.jpg)
+
 
 Localizamos el proyecto que en el paso anterior creamos con línea de comandos
 
-![finally](http://snag.gy/8uWhZ.jpg)
+![import](http://snag.gy/ckKuQ.jpg)
 
-Vamos a eliminar el modulo JPA Y Bootstrap ya que por el momento no lo vamos a utilizar
-
-![](http://snag.gy/gTKe3.jpg)
 
 ```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
 
+
+	<groupId>mx.certificatic.curso.ejb.practica1</groupId>
+	<artifactId>practica1-ear</artifactId>
+	<version>1.0-SNAPSHOT</version>
+	<packaging>pom</packaging>
+	<name>Arquetipo de Certificatic</name>
+
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>javax</groupId>
+			<artifactId>javaee-api</artifactId>
+			<version>6.0</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-api</artifactId>
+			<version>1.7.2</version>
+		</dependency>
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-log4j12</artifactId>
+			<version>1.7.2</version>
+		</dependency>
+		<dependency>
+			<groupId>log4j</groupId>
+			<artifactId>log4j</artifactId>
+			<version>1.2.14</version>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<artifactId>maven-compiler-plugin</artifactId>
+					<version>2.3.2</version>
+					<configuration>
+						<source>1.7</source>
+						<target>1.7</target>
+					</configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+
+
+
+	<modules>
+		<module>jee-ear</module>
+		<module>jee-ejb</module>
+		<module>jee-war</module>
+	</modules>
+</project>
 ```
 
 Finalmente mapeamos una carpeta muy importante del ear dando click derecho sobre el y damos la opcion add
