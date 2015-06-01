@@ -20,7 +20,8 @@
 * 6) Les recomiendo instalar los plugins de JbossTools
 En eclipse vayan al menú Help -> Eclipse MarketPlace
 Buscamos Jboss Tools (seleccionamos de acuerdo a la versión de nuestro eclipse)
-[](http://snag.gy/7mkBU.jpg)
+
+![JbossTools](http://snag.gy/7mkBU.jpg)
 
 Instalamos, nos va pedir reiniciar el IDE y listo ya tenemos herramientas interesantes para desarrollar
 
