@@ -14,7 +14,7 @@
 * 2) Agregamos estas variables + \bin  al path del sistema 
 * 3) Creamos nuestra cuenta [github](https://github.com)
 * 4) Creamos un repository git.
-* 5) clonamos en %USER_HOME%\git dicho proyecto
+* 5) clonamos en %USER_HOME%\PracticasEJB dicho proyecto
 
     **%USER_HOME%\PracticasEJB> git clone [url]**
 * 6) Les recomiendo instalar los plugins de JbossTools
