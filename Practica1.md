@@ -33,6 +33,45 @@ Localizamos el proyecto que en el paso anterior creamos con línea de comandos
 
 ![import](http://snag.gy/ckKuQ.jpg)
 
+Con lo cual tendriamos una estructura asi
+
+C:.
+├───jee-ear
+│   ├───META-INF
+│   ├───src
+│   │   └───main
+│   │       ├───application
+│   │       └───resources
+├───jee-ejb
+│   ├───ejbModule
+│   │   └───META-INF
+│   ├───src
+│   │   ├───main
+│   │   │   └───java
+│   │   │       └───mx
+│   │   │           └───certificatic
+│   │   │               └───ejb
+│   │   └───test
+│   │       └───java
+└───jee-war
+    ├───src
+    │   ├───main
+    │   │   ├───java
+    │   │   │   └───com
+    │   │   │       └───certificatic
+    │   │   │           └───practica1
+    │   │   │               └───servlet
+    │   │   └───webapp
+    │   │       └───WEB-INF
+    │   │           └───lib
+    │   └───test
+    │       └───java
+    └───WebContent
+        ├───META-INF
+        └───WEB-INF
+            └───lib
+
+El pom padre nos debe quedar de la siguiente forma:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -99,8 +138,163 @@ Localizamos el proyecto que en el paso anterior creamos con línea de comandos
 	</modules>
 </project>
 ```
+El pom del modulo ear:
 
-Finalmente mapeamos una carpeta muy importante del ear dando click derecho sobre el y damos la opcion add
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<artifactId>practica1-ear</artifactId>
+		<groupId>mx.certificatic.curso.ejb.practica1</groupId>
+		<version>1.0-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>jee-ear</artifactId>
+	<packaging>ear</packaging>
+	<name>Java Enterprise Application JEE 6</name>
+
+	<dependencies>
+		<dependency>
+			<groupId>${project.parent.groupId}</groupId>
+			<artifactId>jee-ejb</artifactId>
+			<version>${project.parent.version}</version>
+			<type>ejb</type>
+		</dependency>
+		<dependency>
+			<groupId>${project.parent.groupId}</groupId>
+			<artifactId>jee-war</artifactId>
+			<version>${project.parent.version}</version>
+			<type>war</type>
+		</dependency>
+
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+			<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-ear-plugin</artifactId>
+				<version>2.6</version>			
+				<configuration>			
+					<defaultLibBundleDir>APP-INF/lib</defaultLibBundleDir>
+					<generateApplicationXml>true</generateApplicationXml>
+					<version>6</version>
+					<modules>
+						<ejbModule>
+							<groupId>mx.certificatic.curso.ejb.practica1</groupId>
+							<artifactId>jee-ejb</artifactId>
+						</ejbModule>
+						<webModule>
+							<groupId>mx.certificatic.curso.ejb.practica1</groupId>
+							<artifactId>jee-war</artifactId>
+							<contextRoot>/web</contextRoot>
+						</webModule>
+					</modules>
+				</configuration>
+			</plugin>
+		</plugins>		
+	</build>
+</project>
+
+```
+
+EL pom del proyecto ejb:
+
+```xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<artifactId>practica1-ear</artifactId>
+		<groupId>mx.certificatic.curso.ejb.practica1</groupId>
+		<version>1.0-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>jee-ejb</artifactId>
+	<packaging>ejb</packaging>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-ejb-plugin</artifactId>
+				<version>2.3</version>
+				<configuration>
+					<ejbVersion>3.1</ejbVersion>
+					<archive>
+						<manifest>
+							<addClasspath>true</addClasspath>
+						</manifest>
+					</archive>
+				</configuration>
+			</plugin>
+		</plugins>
+
+	</build>
+</project>
+
+```
+
+El pom del proyecto war
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<artifactId>practica1-ear</artifactId>
+		<groupId>mx.certificatic.curso.ejb.practica1</groupId>
+		<version>1.0-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>jee-war</artifactId>
+	<packaging>war</packaging>
+
+	<dependencies>
+		<dependency>
+			<groupId>${project.parent.groupId}</groupId>
+			<artifactId>jee-ejb</artifactId>
+			<version>${project.parent.version}</version>
+			<type>ejb</type>
+			<scope>provided</scope>
+		</dependency>
+	</dependencies>
+
+
+	<build>
+		<finalName>boveda-personal-ws</finalName>
+
+		<plugins>
+			<plugin>
+				<artifactId>maven-war-plugin</artifactId>
+				<version>2.1.1</version>
+				<configuration>
+					<!-- Java EE 6 doesn't require web.xml, Maven needs to catch up! -->
+					<failOnMissingWebXml>false</failOnMissingWebXml>
+					<archive>
+						<manifest>
+							<addClasspath>true</addClasspath>
+						</manifest>
+					</archive>
+				</configuration>
+			</plugin>
+
+		</plugins>
+	</build>
+
+</project>
+
+```
+
+
+
+Finalmente mapeamos una carpeta muy importante del ear dan
+
+do click derecho sobre el y damos la opcion add
 
 ![](http://snag.gy/ZgXFz.jpg)
 
