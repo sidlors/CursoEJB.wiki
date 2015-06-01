@@ -516,7 +516,7 @@ public class SaludaServlet extends HttpServlet {
 }
 ```
 
-Abrimos un _browser_ con la dirección http://localhost:8080/practica-ejb/
+Abrimos un _browser_ con la dirección http://localhost:8080/jee-war-1.0-SNAPSHOT/
 
 ![](http://snag.gy/6laLP.jpg)
 
