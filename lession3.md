@@ -34,6 +34,8 @@
 
 * Message-driven beans (MDBs) son invocados asincrónicamente en respuesta a diferentes eventos externos asociados con colas de mensaje.
 
+________________________________________________________________________________________________________________
+
 ###Stateful Session Bean
 
 * Son EJB’s que mantienen estado el tiempo que dure la conversación de cliente, similar a la HttpSession de los servlets.
