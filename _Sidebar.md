@@ -16,7 +16,6 @@
 
 * [¿Qué es un EJB?](./lession3#que-es-un-ejb)
 * [¿Cuándo usar un EJB?](./lession3#cuando-usar-un-ejb)
-* [Tipos de EJB’s](./lession3#tipos-de-ejb)
 
 ###Práctica 1 Lección 1
 
@@ -27,9 +26,9 @@
 
 ###Lección 4 Accediendo a un Session Beans
 * [Formas de acceder a un EJB](./lession4#acceso-a-los-ejb)
+* [@EJB](./lession4)
 * [JNDI](./lession4)
 * [@Resource](./lession4)
-* [@EJB](./lession4)
 
 ###Práctica 2 Lección 1
 
