@@ -30,13 +30,13 @@
 
 ###Tipos de EJB
 
-* Los Session Beans que dependen de la necesidad del negocio:
+Los Session Beans que dependen de la necesidad del negocio:
 
 * 1) [stateless](#stateless-session-bean)
 * 2) [stateful](#stateful-session-bean)
 * 3) [singleton](#singleton) 
 
-* Message-driven beans (MDBs) son invocados asincrónicamente en respuesta a diferentes eventos externos asociados con colas de mensaje.
+Message-driven beans (MDBs) son invocados asincrónicamente en respuesta a diferentes eventos externos asociados con colas de mensaje.
 
 ________________________________________________________________________________________________________________
 
