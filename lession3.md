@@ -62,3 +62,7 @@ ________________________________________________________________________________
 * Este bean puede tener código sincronizado.
 * Se necesita configurar este bean cuando inicializa y cuando se tira el servidor.
 * Este bean también puede exponerse por medio de web services
+
+##Reglas
+
+Solo es permitido definir en una clase un tipo de ejb, es decir, stateless ó stateful ó singleton.
