@@ -1,3 +1,11 @@
+##Objetivos a cubrir
+
+* [Interfaces a EJB's](#que-es-un-ejb)
+* [Reglas de las Interfaces EJB's](#que-es-un-ejb)
+* [Consumir un ejb por Anotacion **@EJB**](#cuando-usar-un-ejb)
+* [Consumir un ejb por JNDI](#tipos-de-ejb)
+
+
 ##Acceso a los EJB (Interfaces)
 
 Todo session ejb tiene asociada una _interface_
