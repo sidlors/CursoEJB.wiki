@@ -12,7 +12,7 @@
 
 * Un EJB corre en un contenedor de EJB’s
 
-
+![pojo](http://snag.gy/xma7M.jpg)
 
 ###¿Cuando Usar un EJB? 
 
