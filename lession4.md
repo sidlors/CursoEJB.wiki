@@ -14,8 +14,6 @@ Serán públicos aquellos métodos public y solo estaran disponibles dentro del 
 
 ##Reglas y características de las interfaces
 
-* LocalEste tipo de acceso se utiliza cuando queremos consumirlos en la misma aplicación es decir, lo puede consumir un servlet u otro ejb.
 
 * Se pueden combinar el local con el remote.
-
-* En la version 3.1 se puede utilizar la **local-no-interface**
+* La interface por default es _LocalBean_
