@@ -32,10 +32,11 @@
 
 ###Práctica 2 Lección 1
 
-+ [Definición de un stateless ejb](./practica1#crear-un-ejb)
++ [Practica 2](Practica2#practica-2)
 
-    + [Inyección de un ejb localmente con @EJB](./practica1#inyeccion-por-anotacion)
-    + [Acceso Remoto a un ejb por JNDI](./practica1#acceso-remoto)
+    + [Inyección de un ejb localmente con @EJB](Practica2#practica-2)
+    + [Acceso Remoto a un ejb por JNDI](Practica2#practica-2)
+    + [Pruebas Unitarias](Practica2#practica-2)
 
 [Bibliografía](bibliografía)
 
