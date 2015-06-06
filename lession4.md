@@ -8,7 +8,7 @@ Sera aquella interface que anotemos con **@Remote**
 ###Acceso Local
 Sera aquella interface que anotemos con **@Local**
 
-###Local Access<<Default>> que anotaremos a la clase misma **@LocalBean**
+###Sin interface **@LocalBean** sobre la clase misma
 Serán públicos aquellos métodos public y solo estaran disponibles dentro del mismo modulo
   
 
