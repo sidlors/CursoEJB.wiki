@@ -33,8 +33,8 @@
 Los Session Beans que dependen de la necesidad del negocio:
 
 * 1) [stateless](#stateless-session-bean)  (Los vamos a anotar con **@Stateless**)
-* 2) [stateful](#stateful-session-bean)    (Los vamos a anotar con @Stateful)
-* 3) [singleton](#singleton)               (Los vamos a anotar con @Singleton)
+* 2) [stateful](#stateful-session-bean)    (Los vamos a anotar con **@Stateful**)
+* 3) [singleton](#singleton)               (Los vamos a anotar con **@Singleton**)
 
 Message-driven beans (MDBs) son invocados asincrónicamente en respuesta a diferentes eventos externos asociados con colas de mensaje.
 
