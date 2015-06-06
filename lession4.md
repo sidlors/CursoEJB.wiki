@@ -18,6 +18,8 @@ Sera aquella interface que anotemos con **@Remote**
 ###Acceso Local
 Sera aquella interface que anotemos con **@Local**
 
+[ejemplo](practica1#local-interface)
+
 ###Sin interface **@LocalBean** sobre la clase misma
 Serán públicos aquellos métodos public y solo estaran disponibles dentro del mismo modulo
   
