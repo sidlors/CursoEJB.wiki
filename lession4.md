@@ -13,6 +13,8 @@ Todo session ejb tiene asociada una _interface_
 ###Acceso Remoto
 Sera aquella interface que anotemos con **@Remote**
 
+[ejemplo](practica1#remote-interface)
+
 ###Acceso Local
 Sera aquella interface que anotemos con **@Local**
 
