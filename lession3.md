@@ -15,6 +15,7 @@
 programaticamente es un __pojo__
 
 > Un objeto POJO es una instancia de una clase que no extiende ni implementa nada en especial. Por ejemplo, un Servlet tiene que extender de HttpServlet y sobrescribir sus métodos, por lo tanto no es un POJO. 
+
 ![pojo](http://snag.gy/xma7M.jpg)
 
 ###¿Cuando Usar un EJB? 
