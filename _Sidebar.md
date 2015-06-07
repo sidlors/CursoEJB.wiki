@@ -11,7 +11,7 @@
 
 * [Historia de JAVA EE](./lession2#historia)
 * [Arquitectura JAVA EE 6](./lession2#arquitectura)
-
++ [Un Video](Lession2#un-video-1)
 ###Lección 3 Implementando Session Beans
 
 * [¿Qué es un EJB?](./lession3#que-es-un-ejb)
