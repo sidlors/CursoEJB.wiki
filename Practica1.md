@@ -476,7 +476,7 @@ Creamos ahora un _servlet_ llamado _SaludaServlet_:
 Con el siguiente código que muestra:
 
 ```java
-package com.certificatic.practica2.servlet;
+package com.certificatic.practica1.servlet;
 
 
 import java.io.IOException;
