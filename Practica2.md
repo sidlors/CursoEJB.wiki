@@ -2,7 +2,7 @@
 
 ##Formas de Acceder a un EJB
 
-1.- Vamos a correr maven para crear nuevamente nuestro proyecto a partir del [arquetipo _Certificatic_](02-JavaEE/README.md#crear-proyectos)
+1.- Vamos a correr maven para crear nuevamente nuestro proyecto a partir del [arquetipo _Certificatic_](./02-JavaEE/README.md#crear-proyectos)
 
 ``
 C:\Users\juanmanuel\PracticasEJB\CursoEJB\04-AccessSB\practicas>mkdir practica2
