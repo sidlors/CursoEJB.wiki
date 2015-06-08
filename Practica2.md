@@ -25,9 +25,65 @@ Define value for property 'package':  mx.certificatic.curso.ejb.practicas: : mx.
 
 ![](http://snag.gy/TyAwh.jpg)
 
-###Acceso Remoto
+
+Los datos del ejb son los siguientes
+
+```
+package: com.certificatic.practica2.ejb
+Class Name: CalculaMediaBean
+
+```
+Palomeamos solo las opciones Remote y Local
+
+Luego Finish
+
+![](http://snag.gy/d5DVQ.jpg)
+
+###Nuestro Bean de Negocio
+
+Vamos a creaer un bean cuyo servicio es calcular la media aritmetica de una lista de numeros double
+
+```java
+package com.certificatic.practica2.ejb.local;
+
+import java.util.List;
+
+import javax.ejb.LocalBean;
+
+import com.certificatic.practica2.exception.EstadisticaExcepcion;
+
+/*
+ * Es la anotación que nos dice que el EJB
+ * será del tipo local-no-interface y es opcional.
+ **/
+@LocalBean
+@Stateless
+public class CalculaMediaBean {
+
+	public Double calculaMediaAritmetica(List<Double> datos) {
+		
+		if(datos==null || datos.size()==0){
+			
+			throw new EstadisticaExcepcion("Datos de lista nulos");
+		}
+
+		double acum = 0.0d;
+		for (Double dato : datos) {
+			acum += dato;
+		}
+
+		return acum / (double) datos.size();
+	}
+
+}
+
+```
 
 Ahora vamos a realizar un llamado remoto al **Saludaejb**
+
+
+
+
 
 Creamos un nuevo proyecto maven con el _wizard_ de eclipse
 
@@ -47,7 +103,7 @@ Las nuevas coordenadas de este proyecto serán:
 ahora creamos una clase **RemoteTest.java** con el siguiente código:
 
 ```java
-package certificatic.business.pratica.remote;
+package com.certificatic.practica2.ejb;
 
 import java.util.Properties;
 
@@ -98,41 +154,7 @@ Vamos a agregar carpetas de recursos a nuestro proyecto de tal manera que quede 
 
 Creamos un ejb de interfaz beanLocal **CalculaMediaBean.java** :
 
-```java
-package com.certificatic.practica2.ejb.local;
 
-import java.util.List;
-
-import javax.ejb.LocalBean;
-
-import com.certificatic.practica2.exception.EstadisticaExcepcion;
-
-/*
- * Es la anotación que nos dice que el EJB
- * será del tipo local-no-interface y es opcional.
- **/
-@LocalBean
-@Stateless
-public class CalculaMediaBean {
-
-	public Double calculaMediaAritmetica(List<Double> datos) {
-		
-		if(datos==null || datos.size()==0){
-			
-			throw new EstadisticaExcepcion("Datos de lista nulos");
-		}
-
-		double acum = 0.0d;
-		for (Double dato : datos) {
-			acum += dato;
-		}
-
-		return acum / (double) datos.size();
-	}
-
-}
-
-```
 
 y una exception personalizada, **EstadisticaExcepcion.java** :
 
