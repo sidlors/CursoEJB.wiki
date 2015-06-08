@@ -39,7 +39,26 @@ Luego Finish
 
 ![](http://snag.gy/d5DVQ.jpg)
 
-###Nuestro Bean de Negocio
+###Nuestro Bean de Negocio y una excepcion
+
+La excepción (Recuerda usar copy & paste para crear paquete y clase al vuelo ;) ) :
+
+```java
+package com.certificatic.practica2.excepciones;
+
+public class EstadisticaExcepcion extends RuntimeException {
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 323485848907449553L;
+
+	public EstadisticaExcepcion(String string) {
+		super(string);
+	}
+
+}
+```
 
 Vamos a creaer un bean cuyo servicio es calcular la media aritmetica de una lista de numeros double
 
