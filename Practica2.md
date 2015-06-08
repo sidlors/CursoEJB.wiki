@@ -8,15 +8,12 @@
 C:\Users\juanmanuel\PracticasEJB\CursoEJB\04-AccessSB\practicas>mkdir practica2
 ``
 
-con las siguientes coordenadas
+Con las siguientes coordenadas
 
 ``Define value for property 'groupId': : mx.certificatic.curso.ejb.practicas
-
-Define value for property 'artifactId': : practica2-ear
-
-Define value for property 'version':  1.0-SNAPSHOT: :
-
-Define value for property 'package':  mx.certificatic.curso.ejb.practicas: : mx.certificatic.curso.ejb.practica2
+  Define value for property 'artifactId': : practica2-ear
+  Define value for property 'version':  1.0-SNAPSHOT: :
+  Define value for property 'package':  mx.certificatic.curso.ejb.practicas: : mx.certificatic.curso.ejb.practica2
 ``
 
 2- Importamos a Eclipse este proyecto, eliminando el anterior para que no nos marque que ya existen los módulos en el workspace
