@@ -2,7 +2,19 @@
 
 ##Formas de Acceder a un EJB
 
+1.- Vamos a correr maven para crear nuevamente nuestro proyecto a partir del [arquetipo _Certificatic_](README.md#crear-proyectos)
 
+``
+C:\Users\juanmanuel\PracticasEJB\CursoEJB\02-JavaEE\practicas>mkdir practica2
+``
+con las siguientes coordenadas
+
+``
+Define value for property 'groupId': : mx.certificatic.curso.ejb.practicas
+Define value for property 'artifactId': : practica2-ear
+Define value for property 'version':  1.0-SNAPSHOT: :
+Define value for property 'package':  mx.certificatic.curso.ejb.practicas: : mx.certificatic.curso.ejb.practica2
+``
 
 ###Acceso Remoto
 
