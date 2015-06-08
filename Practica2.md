@@ -16,10 +16,13 @@ Define value for property 'version':  1.0-SNAPSHOT: :
 Define value for property 'package':  mx.certificatic.curso.ejb.practicas: : mx.certificatic.curso.ejb.practica2
 ``
 
-2- Importamos a Eclipse este proyecto, eliminando el anterior para que no nos marque que ya existen los módulos en el workspace
+2.- Importamos a Eclipse este proyecto, eliminando el anterior para que no nos marque que ya existen los módulos en el workspace
 
 ![](http://snag.gy/oe8hl.jpg)
 
+3.- Creamos un nuevo EJB
+
+![](http://snag.gy/TyAwh.jpg)
 
 ###Acceso Remoto
 
