@@ -17,7 +17,7 @@
 * [¿Qué es un EJB?](./lession3#que-es-un-ejb)
 * [¿Cuándo usar un EJB?](./lession3#cuando-usar-un-ejb)
 
-###Práctica 1 Lección 1
+###Práctica 1
 
 * [Practica 1](practica1)
     + [Definición de un stateless ejb](./practica1#crear-un-ejb)
@@ -30,7 +30,7 @@
 * [JNDI](lession4#objetivos-a-cubrir)
 * [@Resource](lession4#objetivos-a-cubrir)
 
-###Práctica 2 Lección 1
+###Práctica 2
 
 + [Practica 2](Practica2#practica-2)
 
@@ -39,11 +39,31 @@
     + [Pruebas Unitarias](Practica2#practica-2)
 
 ###Lección 5 Temas Avanzados de EJB
-* [Singleton]()
-* [Llamas Asíncronas al un ejb]()
-* []()
-* []()
+
+* [ciclos de vida de los EJB's](lession5)
+    + Stateless
+    + Stateful
+* [Identidades de los EJB's](lession5)
+    + Stateless
+    + Stateful
+    + Singleton
+* [Llamas Asíncronas a un EJB](lession5)
+* [Configuraciones avanzadas de los EJB's](lession5)
+* [Singleton](lession5)
+
+###Práctica 3
+
+###Lección 6 Desarrollo de EJB Singleton
+
+* [Ciclo de vida](lession6)
+* [Estrategias de inicialización](lession6)
+* [Identidad](lession6)
+* [Manejo de la concurrencia](lession6)
+
+###Práctica 4
+
+
 
 [Bibliografía](bibliografía)
 
-[Apendice A](ApendiceA)
+[Apéndice A](ApendiceA)
