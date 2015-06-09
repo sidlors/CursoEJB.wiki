@@ -69,4 +69,6 @@ ________________________________________________________________________________
 
 ##Reglas
 
-Solo es permitido definir en una clase un tipo de ejb, es decir, stateless ó stateful ó singleton.
+* Solo es permitido definir en una clase un tipo de ejb, es decir, stateless ó stateful ó singleton.
+* Debe existir un constructor sin argumentos
+* No deben ser metodos __static__ ni __final__
