@@ -265,11 +265,13 @@ Hacemos deploy en el server y vemos que nombre le dio a la interface remota
 
 __________________________________________________________________________________________________
 
-3.- Creamos un nuevo java app simple
+4.- Creamos un nuevo java app simple
+
+![](http://snag.gy/vRpkj.jpg)
 
 
 
-4.- Ahora creamos una clase **RemoteTest.java** con el siguiente código:
+5.- Ahora creamos una clase **RemoteTest.java** con el siguiente código:
 
 ```java
 package com.certificatic.practica2.ejb;
