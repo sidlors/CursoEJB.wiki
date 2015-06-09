@@ -104,7 +104,7 @@ public Double calculaMediaAritmetica(List<Double> datos) {
 ###Pruebas Unitarias Sobre EJB'S (Opcionalmente pero sumamente recomendable :+1: )
 
 
-Una de las mayores quejas de los desarrolladores es que los ejb son difíciles de probar unitariamente, recordando que una prueba unitaria quiere decir: 
+Una de las mayores quejas de los desarrolladores es que los ejb son difíciles de probar unitariamente.
 
 > En programación, una prueba unitaria es una forma de comprobar el correcto funcionamiento de un módulo de código. Esto sirve para asegurar que cada uno de los módulos funcione correctamente por separado. Luego, con las Pruebas de Integración, se podrá asegurar el correcto funcionamiento del sistema o subsistema en cuestión.
 [wikipedia](http://es.wikipedia.org/wiki/Prueba_unitaria)
@@ -269,7 +269,7 @@ ________________________________________________________________________________
 
 
 
-ahora creamos una clase **RemoteTest.java** con el siguiente código:
+4.- Ahora creamos una clase **RemoteTest.java** con el siguiente código:
 
 ```java
 package com.certificatic.practica2.ejb;
