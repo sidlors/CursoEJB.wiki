@@ -52,6 +52,7 @@
 * [Singleton](lession5)
 
 ###Práctica 3
+*[Practica 3](Practica3#practica-3)
 
 ###Lección 6 Desarrollo de EJB Singleton
 
@@ -62,7 +63,7 @@
 
 ###Práctica 4
 
-
+*[Practica 4](Practica4#practica-4)
 
 [Bibliografía](bibliografía)
 
