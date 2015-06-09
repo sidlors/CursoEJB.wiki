@@ -44,6 +44,7 @@ Luego Finish
 La excepción (Recuerda usar copy & paste para crear paquete y clase al vuelo ;) ) :
 
 ```java
+@ApplicationException(rollback = true)
 package com.certificatic.practica2.excepciones;
 
 public class EstadisticaExcepcion extends RuntimeException {
@@ -63,23 +64,27 @@ public class EstadisticaExcepcion extends RuntimeException {
 Vamos a creaer un bean cuyo servicio es calcular la media aritmetica de una lista de numeros double
 
 ```java
-package com.certificatic.practica2.ejb.local;
+package com.certificatic.practica2.ejb;
 
 import java.util.List;
 
+import javax.ejb.Local;
 import javax.ejb.LocalBean;
+import javax.ejb.Remote;
+import javax.ejb.Stateless;
 
-import com.certificatic.practica2.exception.EstadisticaExcepcion;
+import com.certificatic.practica2.excepciones.EstadisticaExcepcion;
 
-/*
- * Es la anotación que nos dice que el EJB
- * será del tipo local-no-interface y es opcional.
- **/
-@LocalBean
+/**
+ * Session Bean implementation class CalculaMediaBean
+ */
 @Stateless
-public class CalculaMediaBean {
+@Remote(CalculaMediaBeanRemote.class)
+@Local(CalculaMediaBeanLocal.class)
+@LocalBean
+public class CalculaMediaBean  {
 
-	public Double calculaMediaAritmetica(List<Double> datos) {
+public Double calculaMediaAritmetica(List<Double> datos) {
 		
 		if(datos==null || datos.size()==0){
 			
@@ -93,23 +98,22 @@ public class CalculaMediaBean {
 
 		return acum / (double) datos.size();
 	}
-
 }
-
 ```
 
-###Pruebas Unitarias Sobre EJB'S
+###Pruebas Unitarias Sobre EJB'S (Opcionalmente pero sumamente recomendable :+1: )
 
 
-Una de las mayores quejas de los desarrolladores es que los ejb son dificiles de probar unitariamente, recordando que una prueba unitaria quiere decir: 
+Una de las mayores quejas de los desarrolladores es que los ejb son difíciles de probar unitariamente, recordando que una prueba unitaria quiere decir: 
 
 > En programación, una prueba unitaria es una forma de comprobar el correcto funcionamiento de un módulo de código. Esto sirve para asegurar que cada uno de los módulos funcione correctamente por separado. Luego, con las Pruebas de Integración, se podrá asegurar el correcto funcionamiento del sistema o subsistema en cuestión.
 [wikipedia](http://es.wikipedia.org/wiki/Prueba_unitaria)
 
-Para ello agregaremos 2 dependecias al pom de ejb.
+Vamos a demostrar que dicha premisa es falsa, Para ello agregaremos 2 dependecias al pom de ejb.
 
 ```xml
-<dependency>
+...
+               <dependency>
 			<groupId>junit</groupId>
 			<artifactId>junit</artifactId>
 			<version>4.12</version>
@@ -121,28 +125,149 @@ Para ello agregaremos 2 dependecias al pom de ejb.
 			<version>1.0.0</version>
 			<scope>test</scope>
 		</dependency>
+....
+```
+Vamos a crear si es que no lo hemos hecho las carpetas de pruebas unitarias, recordando que es un estándar en maven que deba estar en la siguiente ruta del proyecto src/test/java
+
+![](http://snag.gy/kyN0w.jpg)
+
+```java
+package com.certificatic.practica2.test;
+
+import static org.junit.Assert.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import javax.ejb.embeddable.EJBContainer;
+import javax.naming.Context;
+import javax.naming.NamingException;
+import org.junit.AfterClass;
+import org.junit.BeforeClass;
+import org.junit.Test;
+import com.certificatic.practica2.ejb.CalculaMediaBean;
+import com.certificatic.practica2.ejb.CalculaMediaBeanLocal;
+import com.certificatic.practica2.ejb.CalculaMediaBeanRemote;
+import com.certificatic.practica2.excepciones.EstadisticaExcepcion;
+
+public class CalculaMediaBeanTest {
+
+    private static EJBContainer ejbContainer;
+    private static Context ctx;
+
+    @BeforeClass
+    public static void beforeClass() {
+
+        Map<String, Object> properties = new HashMap<String, Object>();
+        properties.put(
+                "org.glassfish.ejb.embedded.glassfish.installation.root",
+                "./src/test/resources/glassfish");
+        ejbContainer = EJBContainer.createEJBContainer(properties);
+        ctx = ejbContainer.getContext();
+
+        System.out.println("Starting the container");
+
+    }
+
+    @AfterClass
+    public static void afterClass() {
+
+        ejbContainer.close();
+        System.out.println("Closing the container");
+
+    }
+
+    @Test
+    public void aritmeticMediaRemoteTest() throws NamingException {
+        CalculaMediaBeanRemote calculatorRemoteBean = (CalculaMediaBeanRemote) ctx
+                .lookup("java:global/jee-ejb/CalculaMediaBean!com.certificatic.practica2.ejb.CalculaMediaBeanRemote");
+
+
+        List<Double> datos = new ArrayList<Double>();
+        for (int i = 0; i < 10; i++) {
+
+            datos.add(1.0);
+        }
+
+        double result = calculatorRemoteBean.calculaMediaAritmetica(datos);
+
+        assertEquals(1.0, result, 0.0);
+
+    }
+
+    @Test
+    public void aritmeticMediaLocalTest() throws NamingException {
+    	CalculaMediaBeanLocal calculaMediaBeanLocal = (CalculaMediaBeanLocal) ctx
+                .lookup("java:global/jee-ejb/CalculaMediaBean!com.certificatic.practica2.ejb.CalculaMediaBeanLocal");
+
+
+        List<Double> datos = new ArrayList<Double>();
+        for (int i = 0; i < 10; i++) {
+
+            datos.add(1.0);
+        }
+
+        double result = calculaMediaBeanLocal.calculaMediaAritmetica(datos);
+
+        assertEquals(1.0, result, 0.0);
+
+    }
+
+
+    @Test
+    public void aritmeticMediaNoInterfaceTest() throws NamingException {
+    	CalculaMediaBean calculatorBean = (CalculaMediaBean) ctx
+                .lookup("java:global/jee-ejb/CalculaMediaBean");
+
+
+        List<Double> datos = new ArrayList<Double>();
+        for (int i = 0; i < 10; i++) {
+
+            datos.add(1.0);
+        }
+
+        double result = calculatorBean.calculaMediaAritmetica(datos);
+
+        assertEquals(1.0, result, 0.0);
+
+    }
+
+    @Test(expected=EstadisticaExcepcion.class)
+    public void aritmeticExceptionTest() throws NamingException{
+
+    	CalculaMediaBeanLocal calculaMediaBeanLocal = (CalculaMediaBeanLocal) ctx
+                .lookup("java:global/jee-ejb/CalculaMediaBean!com.certificatic.practica2.ejb.CalculaMediaBeanLocal");
+
+    	List<Double> datos = new ArrayList<Double>();
+
+    	double result = calculaMediaBeanLocal.calculaMediaAritmetica(datos);
+
+        assertEquals(1.0, result, 0.0);
+
+    }
+
+}
+
 ```
 
-Ahora vamos a realizar un llamado remoto al **Saludaejb**
+Corramos esta prueba (click derecho sobre el archivo run as...  Junit Test)
+
+![](http://snag.gy/mjgcR.jpg)
+
+Deberíamos tener la siguiente salida
+
+![](http://snag.gy/0KbUk.jpg)
+
+Y esto nos garantiza que la funcionalidad de nuestro servicio calcula media aritmética es correcto, ahora vamos a probarlo integralmente, es decir con una llamada RMI via el JNDI del servidor, para ellos debemos deplorar este ear compilandolo como lo hacíamos en la [practica1]()
+
+Hacemos deploy en el server y vemos que nombre le dio a la interface remota
 
 
+__________________________________________________________________________________________________
+
+3.- Creamos un nuevo java app simple
 
 
-
-Creamos un nuevo proyecto maven con el _wizard_ de eclipse
-
-![](http://snag.gy/zEXQQ.jpg)
-
-
-Usamos el _wizard_ para cargar los arquetipos de maven central y seleccionamos el java 1.6 (notese la primer diferencia con respecto al proyecto ejb-practica que acabamos de probar)
-
-![](http://snag.gy/zrofR.jpg)
-
-
-Las nuevas coordenadas de este proyecto serán:
-
-
-![](http://snag.gy/x9SLf.jpg)
 
 ahora creamos una clase **RemoteTest.java** con el siguiente código:
 
@@ -189,168 +314,6 @@ con lo que tendremos la siguiente salida de consola:
     9/03/2015 08:14:02 PM com.sun.enterprise.v3.server.CommonClassLoaderServiceImpl findDerbyClient INFO:Cannot find javadb client jar file, derby jdbc driver will not be available by default.
     Hola Ducke
 
-
-###Agregar Testing sources
-
-Vamos a agregar carpetas de recursos a nuestro proyecto de tal manera que quede asi:
-
-![](http://snag.gy/QOQ44.jpg)
-
-Creamos un ejb de interfaz beanLocal **CalculaMediaBean.java** :
-
-
-
-y una exception personalizada, **EstadisticaExcepcion.java** :
-
-```java
-package com.certificatic.practica2.exception;
-
-
-public class EstadisticaExcepcion extends RuntimeException{
-
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -8432272324604641295L;
-	
-	public EstadisticaExcepcion() {
-	 super();
-	}
-	
-	public EstadisticaExcepcion(String menssage) {
-		 super(menssage);
-	}
-	
-	public EstadisticaExcepcion(String menssage,Throwable cause) {
-		 super(menssage,cause);
-	}
-	
-	
-	
-}
 ```
 
-
-Vamos a probar este servicio en una ¡¡prueba unitaria!! con jUNIT, damos click dererecho sobre el ejb -> new y tecleamos junit -> jUnit test case
-
-![](http://snag.gy/pmScK.jpg)
-
-Siguiente
-
-![](http://snag.gy/uqyU8.jpg)
-
-
-El dodigo de **CalculaMediaBeanTest.java** :+1: 
-
-```java
-package com.certificatic.practica2.test;
-
-import static org.junit.Assert.*;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import javax.ejb.embeddable.EJBContainer;
-import javax.naming.Context;
-import javax.naming.NamingException;
-
-import com.certificatic.practica2.ejb.CalculaMediaBean;
-
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
-
-public class CalculaMediaBeanTest {
-
-	private static EJBContainer ejbContainer;
-	private static Context ctx;
-
-	@BeforeClass
-	public static void beforeClass() {
-
-		Map<String, Object> properties = new HashMap<String, Object>();
-		properties.put(
-				"org.glassfish.ejb.embedded.glassfish.installation.root",
-				"./src/test/resources/glassfish");
-		ejbContainer = EJBContainer.createEJBContainer(properties);
-		ctx = ejbContainer.getContext();
-
-		System.out.println("Starting the container");
-
-	}
-
-	@AfterClass
-	public static void afterClass() {
-
-		ejbContainer.close();
-		System.out.println("Closing the container");
-
-	}
-
-	@Test
-	public void aritmeticMediaTest() throws NamingException {
-		CalculaMediaBean calculatorBean = (CalculaMediaBean) ctx
-				.lookup("java:global/classes/CalculaMediaBean");
-		
-
-		List<Double> datos = new ArrayList<Double>();
-		for (int i = 0; i < 10; i++) {
-
-			datos.add(1.0);
-		}
-		double expResultado = 1.0d;
-		double result = calculatorBean.calculaMediaAritmetica(datos);
-		
-		assertEquals(1.0, result, 0.0);
-		
-	}
-
-}
-```
-
-### Creacion de un Singleton Java Bean
-
-vamos a crear una nueva clase, nota el paquete que vamos a crearle tambien.
-
-![](http://snag.gy/JsN0M.jpg)
-
-Ahora el código de este singleton:
-
-```java
-package com.certificatic.practica2.singleton;
-
-import javax.ejb.ConcurrencyManagement;
-import javax.ejb.ConcurrencyManagementType;
-import javax.ejb.LocalBean;
-import javax.ejb.Singleton;
-
-import org.apache.log4j.Logger;
-
-@LocalBean
-@ConcurrencyManagement(ConcurrencyManagementType.CONTAINER)
-@Singleton
-public class EjbSingletonEjemplo {
-
-    
-	private static final Logger logger = Logger
-			.getLogger(EjbSingletonEjemplo.class);
-
-
-    public void compra(){
-        logger.info("Se inicia venta de boleto");
-        try {
-            Thread.sleep(10000);
-        } catch (InterruptedException ex) {
-        	logger.info(ex.getMessage());
-        }
-        logger.info("Termina venta");
-    }
-}
-```
-
-Como nos marca un error por la librería de Log4J, lo resolvemos desde eclipse, 
-
-
-![](http://snag.gy/VWPrM.jpg)
+FIN....
