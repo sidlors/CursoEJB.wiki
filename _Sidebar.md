@@ -38,6 +38,12 @@
     + [Acceso Remoto a un ejb por JNDI](Practica2#practica-2)
     + [Pruebas Unitarias](Practica2#practica-2)
 
+###Lección 5 Temas Avanzados de EJB
+* [Singleton]()
+* [Llamas Asíncronas al un ejb]()
+* []()
+* []()
+
 [Bibliografía](bibliografía)
 
 [Apendice A](ApendiceA)
