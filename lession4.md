@@ -29,6 +29,6 @@ Serán públicos aquellos métodos public y solo estaran disponibles dentro del 
 ##Reglas y características de las interfaces
 
 
-* Se pueden combinar el local con el remote.
-* La invocacion de un ejb es siempre por la interface (en caso de existir)
-* La interface por default es _LocalBean_
+* Se pueden combinar todas las anotaciones @Local con el @Remote y @LocalBean, el resultado sería un ejb capaz de acceder por sus interfaces remotas local o directamente instanciando desde el mismo ear al ejb. (Respetando asi el patrón de diseño decorator)
+* La invocación de un ejb es siempre por la interface (en caso de existir)
+* La interface por default es _@LocalBean_
