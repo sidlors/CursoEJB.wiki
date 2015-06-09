@@ -40,7 +40,7 @@
 
 ###Lección 5 Temas Avanzados de EJB
 
-* [ciclos de vida de los EJB's](lession5)
+* [Ciclos de vida de los EJB's](lession5)
     + Stateless
     + Stateful
 * [Identidades de los EJB's](lession5)
