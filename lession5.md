@@ -11,3 +11,21 @@ Callback es un mecanismo en el que el ciclo de vida de un ejb puede ser intercep
 
 
 ###Ciclo de Vida de un EJB Stateless
+
+EJB- Ciclo de vida de un Stateless
+
+* El contenedor recibe una petición al bean y decide crearlo, inyecta dependencias (otro EJB) y manda a llamar a __@PostConstruct__
+
+* En ready se pueden mandar a llamar los métodos del bean
+
+* Cuando el contenedor decide remover el bean se llama a __@PreDestroy__
+
+
+###Ciclo de Vida de un EJB Stateful
+
+* El contenedor decide si lo remueve o lo crea dependiendo del pool de beans
+
+* En el estado ready se pueden mandan a llamar los métodos del bean
+
+* __@Remove__ solo existe con Stateful y se manda a llamar antes que  __@PreDestroy__
+
