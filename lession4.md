@@ -60,6 +60,6 @@ public class SaludaEJB{
 
 ```
 
-#Clientes de los servicios
+#Consumir un ejb por Anotación @EJB
 
-Ya definimos 
+Desde la version 3.0 de ejb es posible Inyectar 
