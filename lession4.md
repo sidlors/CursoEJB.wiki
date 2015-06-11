@@ -127,7 +127,16 @@ java:global/fooapp/fooejb/FooBean
 
 Cada proveedor de servidores tiene su propia implementación de JNDI, por lo tanto, el contexto depende totalmente del servidor de aplicaciones que estemos utilizando. Esto da razón a un constructor de InitialContext que recibe como parámetro un objeto properties que configura el contexto.
 
-###Consumir un ejb por Anotación @EJB
+###Consumir un ejb por Anotación @EJB y @Resource
 
-Desde la versión 3.0 de ejb es posible  (de una manera mucho mas fácil :disappointed_relieved:) inyectar ejb para su consumo:
+
+Para inyectar dependencias el contenedor EJB usa registro en JNDI para localizar la dependencia
+
+__@EJB__ es usada tipícamente para inyectar otras dependencias
+
+__@Resource__ es usada tipícamente para inyectar recursos _singleton_ como sessionContext, Datasource o timerServices
+
+Desde la versión 3.0 de ejb es posible  (de una manera mucho mas fácil :disappointed_relieved:) inyectar ejb para su consumo con la anotacion @EJB:
+
+
 
