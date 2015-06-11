@@ -87,9 +87,9 @@ EjemploEJB miEjb=(EjemploEJB)object;
 
 Si se quiere acceder a un EJB en un POJO dentro del mismo modulo de EJB la sintaxis del lookup puede ser de la siguiente manera:
 
-   >java:module/<bean-name>
+   >java:module/<<bean-name>>
 
-   >java:app/<module-name>/<bean-name>
+   >java:app/<<module-name>>/<<bean-name>>
 
 • Donde <module-name> se refiere al nombre del jar donde 
 
@@ -105,13 +105,13 @@ FooBean foo = (FooBean) new InitialContext().lookup("java:module/FooBean");
 ```
 Para la versión 3.1 de EJB se puede hacer una referencia global para clientes remotos. La sintaxis es la siguiente:
 
-    > java:global[/<app-name>]/<module- name>/<bean-name>
+    > java:global[/<<app-name>>]/<<module- name>>/<<bean-name>>
 
-* <app-name>: El nombre del EAR donde fue deployado sin extensión «.ear»
+* <<app-name>>: El nombre del EAR donde fue deployado sin extensión «.ear»
 
-* <module-name>: El nombre del jar o war donde se encuentra el EJB sin extensión «.war o .jar»
+* <<module-name>>: El nombre del jar o war donde se encuentra el EJB sin extensión «.war o .jar»
 
-* <bean-name>: El nombre del EJB por default toma el nombre de la clase
+* <<bean-name>>: El nombre del EJB por default toma el nombre de la clase
 
 
 ```java
