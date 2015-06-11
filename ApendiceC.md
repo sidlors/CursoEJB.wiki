@@ -305,18 +305,10 @@ Callback is a mechanism by which life cycle of an enterprise bean can be interce
 
 Following is the list of callback annotations for stateless bean.
 
-
-<p
-style="margin: 0em 0.2em 1em; padding: 0px; color: rgb(0, 0, 0); line-height: 24px; text-align: justify; font-family: 'Open Sans',Arial,sans-serif; font-size: 14px; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; text-indent: 0px; text-transform: none; white-space: normal; widows: 1; word-spacing: 0px;">Following
-is the list of callback annotations for stateless bean.</p>
-<br>
-<br>
-<table class="table table-bordered"
-style="border: 1px solid rgb(221, 221, 221); border-collapse: collapse; border-spacing: 0px; width: 604px; max-width: 100%; margin-bottom: 20px; color: rgb(49, 49, 49); font-family: 'Open Sans',Arial,sans-serif; font-size: 14px; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: 22px; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 1; word-spacing: 0px; background-color: transparent;">
-<tbody style="">
-<tr style="">
-<th
-style="border: 1px solid rgb(221, 221, 221); padding: 8px; background: rgb(238, 238, 238) none repeat scroll 0%; text-align: left; line-height: 1.42857; vertical-align: top; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">Annotation</th>
+<table>
+<tbody >
+<tr >
+<th>Annotation</th>
 <th
 style="border: 1px solid rgb(221, 221, 221); padding: 8px; background: rgb(238, 238, 238) none repeat scroll 0%; text-align: left; line-height: 1.42857; vertical-align: top; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">Description</th>
 </tr>
@@ -328,10 +320,8 @@ style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857;
 is invoked when a bean is created for the first time</td>
 </tr>
 <tr style="">
-<th
-style="border: 1px solid rgb(221, 221, 221); padding: 8px; background: rgb(238, 238, 238) none repeat scroll 0%; text-align: left; line-height: 1.42857; vertical-align: top; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">@PreDestroy</th>
-<td
-style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top;">method
+<th>@PreDestroy</th>
+<td>method
 is invoked when a bean is removed from the bean pool or is destroyed.</td>
 </tr>
 </tbody>
