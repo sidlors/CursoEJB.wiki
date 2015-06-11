@@ -59,7 +59,17 @@ public class SaludaEJB{
 }
 
 ```
+### ¿JNDI?
 
-#Consumir un ejb por Anotación @EJB
+El JNDI es un directorio que agiliza la localización de recursos dentro de un _application server_ Un recuros puede ser, un ejb, un datasource, una factory conection (Para envío y consumo de mensajes Queue/Topic)
+
+Su estructura es como un árbol 
+![](http://snag.gy/hQhFS.jpg)
+
+
+
+
+
+###Consumir un ejb por Anotación @EJB
 
 Desde la version 3.0 de ejb es posible Inyectar 
