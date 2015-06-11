@@ -25,7 +25,7 @@ Sera aquella interface que anotemos con **@Local**
 [ejemplo](practica1#local-interface)
 
 ###Sin interface **@LocalBean** sobre la clase misma
-Serán públicos aquellos métodos public y solo estarán disponibles dentro del mismo módulo
+Serán públicos aquellos métodos public y solo estarán disponibles dentro de la misma aplicación
   
 
 ##Reglas y características de las interfaces
