@@ -69,10 +69,10 @@
 
 ###Leccion 8 JPA
 
-###[Práctica 5](Practica5)
- * Prerequisitos
+###Práctica 5
+ * [Prerequisitos](Practica5)
     + Nuestra BD
- * Entity from Table
+ * [Entity from Table](Practica5)
 
 
 [Bibliografía](bibliografía)
