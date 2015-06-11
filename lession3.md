@@ -32,7 +32,7 @@ programaticamente es un __POJO__ + __Anotacion @__
 
 * Cuando requieres portabilidad.
 
-###Tipos de EJB
+###Como definimos los distintos tipos de EJB
 
 Los __Session Beans__ que dependen de la necesidad del negocio:
 
