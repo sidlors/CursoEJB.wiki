@@ -68,3 +68,4 @@
 [Bibliografía](bibliografía)
 
 [Apéndice A](ApendiceA)
+[Apéndice B Anotaciones](ApendiceB)
