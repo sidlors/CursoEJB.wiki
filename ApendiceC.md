@@ -476,3 +476,13 @@ entity.</td>
 </tr>
 </tbody>
 </table>
+________________________________
+
+##Singleton EJB
+
+|Anotation|Use||
+|---|---|---|
+|@Startup|||
+|@DependsOn|||
+|@ConcurrencyManagement||||
+|@Lock|||
