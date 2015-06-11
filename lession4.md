@@ -61,10 +61,29 @@ public class SaludaEJB{
 ```
 ### ¿JNDI?
 
-El JNDI es un directorio que agiliza la localización de recursos dentro de un _application server_ Un recuros puede ser, un ejb, un datasource, una factory conection (Para envío y consumo de mensajes Queue/Topic)
+El JNDI es un directorio que agiliza la localización de recursos dentro de un _application server_ Un recuros puede ser, un ejb, un datasource, una factory conection (Para envío y consumo de mensajes Queue/Topic) y que son  anotados con un nombre comun dentro del directorio JNDI
 
+ 
 Su estructura es como un árbol 
 ![](http://snag.gy/hQhFS.jpg)
+
+Y la forma típica de extraer un recurso es realizando los siguientes pasos:
+
+1)  Iniciar el Contexto (Asociado al _Application Server_)
+```java
+Context context= new InitialContext();
+```
+2)  Hacer _lookup_ sobre el contexto
+```java
+Object object=context.lookUp("ejb/Ejemplo");
+```
+3)  Realizar el _casteo_ correspondiente
+```java
+EjemploEJB miEjb=(EjemploEJB)object;
+```
+
+###Sintaxis para referenciar un EJB en el JNDI
+
 
 
 
