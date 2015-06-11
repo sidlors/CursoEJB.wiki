@@ -128,5 +128,5 @@ Cada proveedor de servidores tiene su propia implementación de JNDI, por lo tan
 
 ###Consumir un ejb por Anotación @EJB
 
-Desde la version 3.0 de ejb es posible Inyectar (y mucho mas facil :disappointed_relieved:) ejb para su consumo:
+Desde la versión 3.0 de ejb es posible  (de una manera mucho mas fácil :disappointed_relieved:) inyectar ejb para su consumo:
 
