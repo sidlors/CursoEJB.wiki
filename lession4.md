@@ -1,7 +1,7 @@
 ##Objetivos a cubrir
 
 * [Interfaces a EJB's](#que-es-un-ejb)
-* [Reglas de las Interfaces EJB's](#que-es-un-ejb)
+* [Reglas de las Interfaces EJB's](#reglas-y-caracter%C3%ADsticas-de-las-interfaces)
 * [Consumir un ejb por Anotacion **@EJB**](#cuando-usar-un-ejb)
 * [Consumir un ejb por JNDI](#tipos-de-ejb)
 
