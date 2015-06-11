@@ -270,7 +270,7 @@ ________________________________________________________________________________
 ![](http://snag.gy/vRpkj.jpg)
 
 
-
+###Cliente Remoto
 5.- Ahora creamos una clase **RemoteTest.java** con el siguiente código:
 
 ```java
