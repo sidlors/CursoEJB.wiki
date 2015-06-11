@@ -26,10 +26,9 @@
     + [Definición de Interface @Remote de un EJB](./practica1#remote-interface)
 
 ###Lección 4 Accediendo a un Session Beans
-* [Formas de acceder a un EJB](lession4#objetivos-a-cubrir)
-* [@EJB](lession4#objetivos-a-cubrir)
+* [Posibles interfaces de un EJB](lession4#objetivos-a-cubrir)
 * [JNDI](lession4#objetivos-a-cubrir)
-* [@Resource](lession4#objetivos-a-cubrir)
+* [@Resource y @EJB](lession4#objetivos-a-cubrir)
 
 ###Práctica 2
 
