@@ -1,38 +1,18 @@
 #Resumen de Anotaciones
 
+__________________________________________
 
-
-|  Name | Use   | Documentation  |
-|---|---|---|
-|  @Stateless |Specifies that a given ejb class is a stateless session bean.<br/> Attributes:<br/> * name - Used to specify name of the session bean. <br/> * mappedName - Used to specify the JNDI name of the session bean.<br/> * description - Used to provide description of the session bean.   | [Documentation](http://docs.oracle.com/javaee/6/api/javax/ejb/Stateless.html)  |
-|@Stateful   |Specifies that a given ejb class is a stateful session bean.<br/>Attributes<br/>name - Used to specify name of the session bean.<br/>mappedName - Used to specify the JNDI name of the session bean.<br/>description - Used to provide description of the session bean.   | [Documentation](http://docs.oracle.com/javaee/6/api/javax/ejb/Stateful.html)  |
-| @EJB  |Used to specify or inject a dependency as ejb instance into another ejb.<br/>Attributes<br/>name - Used to specify name which will be used to locate the referenced bean in environment.<br/>beanInterface - Used to specify the interface type of the referenced bean.<br/>beanName - Used to provide name of the referenced bean.<br/>mappedName - Used to specify the JNDI name of the referenced bean.<br/>description - Used to provide description of the referenced bean.   | [Documentation](http://docs.oracle.com/javaee/6/api/javax/ejb/EJB.html)|
-
-
-
-
-
-___________________________________________
-
-<table class="table table-bordered"
-style="border: 1px solid rgb(221, 221, 221); border-collapse: collapse; border-spacing: 0px; max-width: 100%; margin-bottom: 20px; color: rgb(49, 49, 49); font-family: 'Open Sans',Arial,sans-serif; font-size: 14px; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: 22px; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 1; word-spacing: 0px; background-color: transparent; width: 636px; height: 2679px;">
+<table >
 <tbody style="">
 <tr style="">
-<th
-style="border: 1px solid rgb(221, 221, 221); padding: 8px; background: rgb(238, 238, 238) none repeat scroll 0%; text-align: left; line-height: 1.42857; vertical-align: top; width: 87px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">Sr.
-No.</th>
-<th
-style="border: 1px solid rgb(221, 221, 221); padding: 8px; background: rgb(238, 238, 238) none repeat scroll 0%; text-align: left; line-height: 1.42857; vertical-align: top; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial; width: 150px;">Name</th>
-<th
-style="border: 1px solid rgb(221, 221, 221); padding: 8px; background: rgb(238, 238, 238) none repeat scroll 0%; text-align: left; line-height: 1.42857; vertical-align: top; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial; width: 353px;">Description</th>
+<th>Target</th>
+<th>Name</th>
+<th>Description</th>
 </tr>
 <tr>
-<td
-style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 87px;">1</td>
-<td
-style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 150px;">@Stateless</td>
-<td
-style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 353px;">
+<td>@Target(value=TYPE)</td>
+<td>@Stateless</td>
+<td>
 <p
 style="margin: 0em 0.2em 1em; padding: 0px; color: rgb(0, 0, 0); line-height: 24px; text-align: justify;">Specifies
 that a given ejb class is a stateless session bean.</p>
