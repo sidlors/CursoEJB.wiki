@@ -12,6 +12,7 @@
 * [Historia de JAVA EE](./lession2#historia)
 * [Arquitectura JAVA EE 6](./lession2#arquitectura)
 + [Un Video](Lession2#un-video-1)
+
 ###Lección 3 Implementando Session Beans
 
 * [¿Qué es un EJB?](./lession3#que-es-un-ejb)
@@ -25,7 +26,8 @@
     + [Definición de Interface @Local de un EJB](./practica1#local-interface)
     + [Definición de Interface @Remote de un EJB](./practica1#remote-interface)
 
-###Lección 4 Accediendo a un Session Beans
+###Lección 4 Consumiendo Session Beans
+
 * [Posibles interfaces de un EJB](lession4#objetivos-a-cubrir)
 * [JNDI](lession4#objetivos-a-cubrir)
 * [@Resource y @EJB](lession4#objetivos-a-cubrir)
@@ -52,6 +54,7 @@
 * [Singleton](lession5)
 
 ###Práctica 3
+
 * [Practica 3](Practica3#practica-3)
 
 ###Lección 6 Desarrollo de EJB Singleton
@@ -70,6 +73,7 @@
 ###Leccion 8 JPA
 
 ###Práctica 5
+
  * [Prerequisitos](Practica5)
     + Nuestra BD
  * [Entity from Table](Practica5)
