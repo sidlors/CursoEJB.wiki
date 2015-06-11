@@ -32,3 +32,28 @@ Serán públicos aquellos métodos public y solo estaran disponibles dentro del 
 * Se pueden combinar todas las anotaciones @Local con el @Remote y @LocalBean, el resultado sería un ejb capaz de acceder por sus interfaces remotas local o directamente instanciando desde el mismo ear al ejb. (Respetando asi el patrón de diseño decorator)
 * La invocación de un ejb es siempre por la interface (en caso de existir)
 * La interface por default es _@LocalBean_
+* Es valido desde el bean con la anotacion @Remote y/o @Local apuntar a la interface, ejemplo:
+```java
+import javax.ejb.Local;
+import javax.ejb.LocalBean;
+import javax.ejb.Remote;
+import javax.ejb.Stateless;
+
+/**
+ * Session Bean implementation class SaludaEJB
+ */
+@Stateless
+@Local(SaludaEJBLocal.class)
+@Remote(SaludaEJBRemote.class)
+@LocalBean
+public class SaludaEJB{
+
+
+
+    public String SaludaMeEJB(String nombre) {
+        return "Hola "+nombre;
+    }
+
+}
+
+```
