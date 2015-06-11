@@ -6,7 +6,7 @@ _____________________________
 
 ###_CallBacks_
 
-Callback es un mecanismo en el que el ciclo de vida de un ejb puede ser interceptado, la especificación EJB 3.1  ha nos provee de anotaciones para manejar los métodos que tiene esta tarea. el contenedor EJB Container  llama a estros métodos que podemos definir dentro del ejb mismo o si se prefiere en una clase separada
+Callback es un mecanismo en el que el ciclo de vida de un ejb puede ser interceptado, la especificación EJB 3.1  nos provee de anotaciones para manejar los métodos que tiene esta tarea. el contenedor EJB Container  llama a estros métodos que podemos definir dentro del ejb mismo o si se prefiere en una clase separada
 
 
 
@@ -20,6 +20,7 @@ EJB- Ciclo de vida de un Stateless
 
 * Cuando el contenedor decide remover el bean se llama a __@PreDestroy__
 
+![](http://snag.gy/mp48e.jpg)
 
 ###Ciclo de Vida de un EJB Stateful
 
@@ -29,3 +30,4 @@ EJB- Ciclo de vida de un Stateless
 
 * __@Remove__ solo existe con Stateful y se manda a llamar antes que  __@PreDestroy__
 
+![](http://snag.gy/GH3wT.jpg)
