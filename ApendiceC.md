@@ -3,8 +3,8 @@
 __________________________________________
 
 <table >
-<tbody style="">
-<tr style="">
+<tbody>
+<tr>
 <th>Target</th>
 <th>Name</th>
 <th>Description</th>
@@ -13,11 +13,9 @@ __________________________________________
 <td>@Target(value=TYPE)</td>
 <td>@Stateless</td>
 <td>
-<p
-style="margin: 0em 0.2em 1em; padding: 0px; color: rgb(0, 0, 0); line-height: 24px; text-align: justify;">Specifies
+<p>Specifies
 that a given ejb class is a stateless session bean.</p>
-<p
-style="margin: 0em 0.2em 1em; padding: 0px; color: rgb(0, 0, 0); line-height: 24px; text-align: justify;"><b>Attributes</b></p>
+<p><b>Attributes</b></p>
 <ul class="list" style="">
 <li
 style="padding: 0px 0px 0px 19px; background: transparent url(http://cdn.tutorialspoint.com/images/icon-bullet.png) no-repeat scroll 0px 4px; line-height: 24px; margin-bottom: 5px; list-style-type: none; list-style-image: none; list-style-position: outside; color: rgb(0, 0, 0); -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">
