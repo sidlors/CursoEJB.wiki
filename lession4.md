@@ -61,7 +61,7 @@ public class SaludaEJB{
 ```
 ### ¿JNDI?
 
-El JNDI es un directorio que agiliza la localización de recursos dentro de un _application server_ Un recuros puede ser, un ejb, un datasource, una factory conection (Para envío y consumo de mensajes Queue/Topic) y que son  anotados con un nombre comun dentro del directorio JNDI
+El JNDI es un directorio que agiliza la localización de recursos dentro de un _application server_. ejemplos de recursos puede son: un datasource, una factory conection (Para envío y consumo de mensajes Queue/Topic),un ejb y que son  anotados con un nombre común dentro del directorio JNDI.
 
  
 Su estructura es como un árbol 
