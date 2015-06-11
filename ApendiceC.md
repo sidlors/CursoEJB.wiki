@@ -1,21 +1,30 @@
 #Resumen de Anotaciones
 
 __________________________________________
-
-<table >
-<tbody>
-<tr>
-<th>Target</th>
-<th>Name</th>
-<th>Description</th>
+<table class="table table-bordered"
+style="border: 1px solid rgb(221, 221, 221); border-collapse: collapse; border-spacing: 0px; max-width: 100%; margin-bottom: 20px; color: rgb(49, 49, 49); font-family: 'Open Sans',Arial,sans-serif; font-size: 14px; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: 22px; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 1; word-spacing: 0px; background-color: transparent; height: 2679px; width: 857px;">
+<tbody style="">
+<tr style="">
+<th
+style="border: 1px solid rgb(221, 221, 221); padding: 8px; background: rgb(238, 238, 238) none repeat scroll 0%; text-align: left; line-height: 1.42857; vertical-align: top; width: 87px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">Sr.
+No.</th>
+<th
+style="border: 1px solid rgb(221, 221, 221); padding: 8px; background: rgb(238, 238, 238) none repeat scroll 0%; text-align: left; line-height: 1.42857; vertical-align: top; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial; width: 150px;">Name</th>
+<th
+style="border: 1px solid rgb(221, 221, 221); padding: 8px; background: rgb(238, 238, 238) none repeat scroll 0% 50%; text-align: left; line-height: 1.42857; vertical-align: top; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial; width: 571px;">Description</th>
 </tr>
 <tr>
-<td>@Target(value=TYPE)</td>
-<td>@Stateless</td>
-<td>
-<p>Specifies
+<td
+style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 87px;">1</td>
+<td
+style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 150px;">@Stateless</td>
+<td
+style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 571px;">
+<p
+style="margin: 0em 0.2em 1em; padding: 0px; color: rgb(0, 0, 0); line-height: 24px; text-align: justify;">Specifies
 that a given ejb class is a stateless session bean.</p>
-<p><b>Attributes</b></p>
+<p
+style="margin: 0em 0.2em 1em; padding: 0px; color: rgb(0, 0, 0); line-height: 24px; text-align: justify;"><b>Attributes</b></p>
 <ul class="list" style="">
 <li
 style="padding: 0px 0px 0px 19px; background: transparent url(http://cdn.tutorialspoint.com/images/icon-bullet.png) no-repeat scroll 0px 4px; line-height: 24px; margin-bottom: 5px; list-style-type: none; list-style-image: none; list-style-position: outside; color: rgb(0, 0, 0); -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">
@@ -47,7 +56,7 @@ style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857;
 <td
 style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 150px;">@Stateful</td>
 <td
-style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 353px;">
+style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 571px;">
 <p
 style="margin: 0em 0.2em 1em; padding: 0px; color: rgb(0, 0, 0); line-height: 24px; text-align: justify;">Specifies
 that a given ejb class is a stateful session bean.</p>
@@ -85,7 +94,7 @@ style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857;
 <td
 style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 150px;">@MessageDrivenBean</td>
 <td
-style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 353px;">
+style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 571px;">
 <p
 style="margin: 0em 0.2em 1em; padding: 0px; color: rgb(0, 0, 0); line-height: 24px; text-align: justify;">Specifies
 that a given ejb class is a message driven bean.</p>
@@ -139,7 +148,7 @@ style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857;
 <td
 style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 150px;">@EJB</td>
 <td
-style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 353px;">
+style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 571px;">
 <p
 style="margin: 0em 0.2em 1em; padding: 0px; color: rgb(0, 0, 0); line-height: 24px; text-align: justify;">Used
 to specify or inject a dependency as ejb instance into another ejb.</p>
@@ -192,7 +201,7 @@ style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857;
 <td
 style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 150px;">@Local</td>
 <td
-style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 353px;">
+style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 571px;">
 <p
 style="margin: 0em 0.2em 1em; padding: 0px; color: rgb(0, 0, 0); line-height: 24px; text-align: justify;">Used
 to specify Local interface(s) of a session bean. This local interface
@@ -222,7 +231,7 @@ style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857;
 <td
 style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 150px;">@Remote</td>
 <td
-style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 353px;">
+style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 571px;">
 <p
 style="margin: 0em 0.2em 1em; padding: 0px; color: rgb(0, 0, 0); line-height: 24px; text-align: justify;">Used
 to specify Remote interface(s) of a session bean. This remote interface
@@ -252,7 +261,7 @@ style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857;
 <td
 style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 150px;">@ActivationConfigProperty</td>
 <td
-style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 353px;">
+style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 571px;">
 <p
 style="margin: 0em 0.2em 1em; padding: 0px; color: rgb(0, 0, 0); line-height: 24px; text-align: justify;">Used
 to specify properties required for a message driven bean. For example
@@ -288,7 +297,7 @@ style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857;
 <td
 style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 150px;">@PostActivate</td>
 <td
-style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 353px;">
+style="border: 1px solid rgb(221, 221, 221); padding: 8px; line-height: 1.42857; vertical-align: top; width: 571px;">
 <p
 style="margin: 0em 0.2em 1em; padding: 0px; color: rgb(0, 0, 0); line-height: 24px; text-align: justify;">Used
 to specify callback method of ejb lifecycle. This method will be called
