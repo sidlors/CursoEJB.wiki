@@ -63,6 +63,17 @@
 
 ###Práctica 4
 
+###Leccion 7  CDI
+
+###Leccion 8 JPA
+
+###Práctica 5 (Practica5)
+ * Prerequisitos
+    +
+ * Entity from Table
+
+
+
 * [Practica 4](Practica4#practica-4)
 
 [Bibliografía](bibliografía)
