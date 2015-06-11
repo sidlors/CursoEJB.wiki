@@ -133,6 +133,11 @@ fooejb.jar y fooapp.ear
 
 java:global/fooapp/fooejb/FooBean
 
+
+Cada proveedor de servidores tiene su propia implementación de JNDI, por lo tanto, el contexto depende totalmente del servidor de aplicaciones que estemos utilizando. 
+
+• Esto da razón a un constructor de InitialContext que recibe como parámetro un objeto properties que configura el contexto.
+
 ###Consumir un ejb por Anotación @EJB
 
 Desde la version 3.0 de ejb es posible Inyectar 
