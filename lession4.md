@@ -8,12 +8,14 @@
 
 ##Acceso a los EJB (Interfaces)
 
-Todo session ejb tiene asociada una _interface_ por la  cual los clientes se podran referir, es decir nunca** salvo el caso de una **@LocaBean** (No interface) un cliente llamara al bean.
+Todo session ejb tiene asociada una _interface_ por la  cual los clientes se podrán referir, es decir nunca** salvo el caso de una **@LocaBean** (No interface) un cliente llamara directamente al bean.
 
 
 
 ###Acceso Remoto
-Sera aquella interface que anotemos con **@Remote**
+Sera aquella interface que anotemos con **@Remote** y que darán la posibilidad al ebj de consumir los servicios de manera remota (Según la especificación de JAVA EE 6 en JVM distintas; en la practica en realidad es fuera del .EAR)
+
+[ver practica 2](Practica2#cliente-remoto)
 
 [ejemplo](practica1#remote-interface)
 
@@ -23,7 +25,7 @@ Sera aquella interface que anotemos con **@Local**
 [ejemplo](practica1#local-interface)
 
 ###Sin interface **@LocalBean** sobre la clase misma
-Serán públicos aquellos métodos public y solo estaran disponibles dentro del mismo modulo
+Serán públicos aquellos métodos public y solo estarán disponibles dentro del mismo módulo
   
 
 ##Reglas y características de las interfaces
@@ -57,3 +59,7 @@ public class SaludaEJB{
 }
 
 ```
+
+#Clientes de los servicios
+
+Ya definimos 
