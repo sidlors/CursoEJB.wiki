@@ -318,4 +318,14 @@ con lo que tendremos la siguiente salida de consola:
 
 ```
 
+_______________________
+
+Vamos a crear otro modulo maven para el mismo ear, esto con la finalidad de probar las inyecciones por @Resource
+
+![](http://snag.gy/jKWEN.jpg)
+
+
+
+
+
 FIN....
