@@ -316,11 +316,8 @@ con lo que tendremos la siguiente salida de consola:
     9/03/2015 08:14:02 PM com.sun.enterprise.v3.server.CommonClassLoaderServiceImpl findDerbyClient INFO:Cannot find javadb client jar file, derby jdbc driver will not be available by default.
     Hola Ducke
 
-```
 
-_______________________
-
-Vamos a crear otro modulo maven para el mismo ear, esto con la finalidad de probar las inyecciones por @Resource
+6)  Vamos a crear otro modulo maven para el mismo ear, esto con la finalidad de probar las inyecciones por @Resource
 
 ![](http://snag.gy/jKWEN.jpg)
 
