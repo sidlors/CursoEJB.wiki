@@ -44,9 +44,9 @@ Luego Finish
 La excepción (Recuerda usar copy & paste para crear paquete y clase al vuelo ;) ) :
 
 ```java
-@ApplicationException(rollback = true)
-package com.certificatic.practica2.excepciones;
 
+package com.certificatic.practica2.excepciones;
+@ApplicationException(rollback = true)
 public class EstadisticaExcepcion extends RuntimeException {
 
 	/**
