@@ -46,6 +46,8 @@ La excepción (Recuerda usar copy & paste para crear paquete y clase al vuelo ;)
 ```java
 
 package com.certificatic.practica2.excepciones;
+import javax.ejb.ApplicationException;
+
 @ApplicationException(rollback = true)
 public class EstadisticaExcepcion extends RuntimeException {
 
