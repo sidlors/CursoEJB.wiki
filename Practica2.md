@@ -322,6 +322,10 @@ con lo que tendremos la siguiente salida de consola:
 ![](http://snag.gy/jKWEN.jpg)
 
 
+7) Creamos un bean para la operación contra la base de datos llamado LibroDAO
+
+![](http://snag.gy/L6EdJ.jpg)
+
 
 
 
