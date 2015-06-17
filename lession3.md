@@ -73,3 +73,4 @@ ________________________________________________________________________________
 * Debe existir un constructor sin argumentos
 * No deben tener métodos __static__ ni __final__
 * No es buena practica utilizar hilos dentro  de un EJB
+* Recuerda que las reglas de sobreescritura de métodos se debe respetar con respeto a la especificación JAVA SE
