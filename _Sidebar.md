@@ -72,6 +72,8 @@
 
 ###Leccion 8 JPA
 
+* [JPA & Transactions] (Lesson8#jpa--transactions)
+
 ###Práctica 5
 
  * [Prerequisitos](Practica5)
