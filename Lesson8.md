@@ -20,6 +20,8 @@ El manejo de transacciones son soportadas a través de 7 atributos:
 
 ###Required
 
+![](http://snag.gy/ZwUxq.jpg)
+
 Es el atributo por default en caso de no tener atributo de transacción especificada le indica al contenedor que  tiene que ejecutarse con una transacción. Si ya tiene una transacción activa y se solicita un método con esta etiqueta se considera parte de la transacción, es decir se adjunta a dicha transacción pre iniciada, en caso de no existir una transacción por parte del solicitante entonces una nueva transacción sera empezada. Es otras palabras, si resulta exitoso o falla la transacción se propagara a esta transacción
 
 ```java
@@ -44,6 +46,8 @@ public class EmployeeDetailBean implements EmployeeDetailLocal {
 Observemos que en el método createEmployee(), se espera que sea creado antes de crear el Objeto _detalle empleado__ (employee detai). y de esa forma si hay una excepción antes del retorno del método ‘createEmployee()’ entonces el objeto _employee detail__  no sera creado.
 
 ###Requires New
+
+![](http://snag.gy/T3IUw.jpg)
 
 El atributo transaccional ‘Requires New’ empezara una nueva transacción (independientemente de alguna preexistente). Este atributo puede ser aplicado a aquellos métodos de negocio cuyo resultado es independiente del método anotado con ‘Requires New’
 
@@ -86,14 +90,15 @@ public class EmployeeBean implements EmployeeBeanRemote {
     }
 }
 ```
-Aquí tenemos el método con la lógica de creación de un empleado,  notese que se manda a llamar al ejb que encapsula la lógica de creación de departamentos. Vamos a suponer que en la creación del empleado queremos también crear un nuevo departamento y al empleado. Ahora imaginemos que la transacción falla antes de regresar de regreso del método createEmployee(), en cuyo caso, la creación del departamento no sera hechada atras(rolled back) ya que el proceso de creación del departamento esta en una transacción separada. This also means that when we create a different employee object we can assign this employee object to the already created department object.
+Aquí tenemos el método con la lógica de creación de un empleado,  notese que se manda a llamar al ejb que encapsula la lógica de creación de departamentos. Vamos a suponer que en la creación del empleado queremos también crear un nuevo departamento y al empleado. Ahora imaginemos que la transacción falla antes de regresar de regreso del método __createEmployee()__, en cuyo caso, la creación del departamento no sera echada atrás (rolled back) ya que el proceso de creación del departamento esta en una transacción separada. esto significa también que cuando creamos diferente empleados podemos asignárselo a un departamento ya creado.
 
 ###Supports
 
-The transactional attribute ‘Supports’ defines that the transactional mode has to be propagated from the caller to the business method that is annotated with ‘Supports’. This means that if the caller is in an active transaction, then the business method will also execute as part of the active transaction. This means that a failure in the business method will revert the caller’s transaction also. If the caller is not part of the transactional context, then the business method will also execute in a non-transactional context.
+![](http://snag.gy/siYzs.jpg)
+define que The transactional attribute ‘Supports’ defines that the transactional mode has to be propagated from the caller to the business method that is annotated with ‘Supports’. This means that if the caller is in an active transaction, then the business method will also execute as part of the active transaction. This means that a failure in the business method will revert the caller’s transaction also. If the caller is not part of the transactional context, then the business method will also execute in a non-transactional context.
 
 ###Not Supported
-
+![](http://snag.gy/YwDAm.jpg)
 This transactional attribute can be used for scenarios where a part of the business operation shouldn’t be executed in a transactional context at all. If the caller is part of the transaction, then the caller’s transaction is suspended and resumed once the execution of the business method that is annotated with ‘Not Supports’ is completed. If the caller is not part of any transaction, then also the business method will execute outside the transactional context.
 
 
@@ -141,7 +146,7 @@ public class UserRegistrationBean implements UserRegistrationLocal {
 ```
 
 ###Mandatory
-
+![](http://snag.gy/QeGRI.jpg)
 Es usada cuando nos queremos asegurar que algunos métodos de negocio deban ser ejecutados como parte de una transacción. Si el código que llama no es parte de una transacción entonces una excepción sera lanzada. Echemos un vistazo al código
 
 ```java
@@ -177,7 +182,7 @@ public class MoneyTransferBean implements MoneyTransferLocal {
 Tenemos definidos 3 métodos de negocio ‘transferMoney’, ‘deductMoneyFromSource’ and ‘addMoneyToDestination’. Si asumimos que los métodos  ‘deductMoneyFromSource’ and ‘addMoneyToDestination’ deberán ser parte de alguna transacción ‘transferMoney’, entonces estos metodo tiene que ser anotados con la anotacion de atributo ‘Mandatory’. Esto nos asegura que los métodos ‘deductMoneyFromSource’ y ‘addMoneyToDestination’ no puedan ser ejecutados sin un contexto transacional.
 
 ###Never
-
+![](http://snag.gy/oHcw0.jpg)
 Es rara vez usasada este tipo de atibuto de transactional attribute as an exception will be thrown if a caller, as part of an active transaction, executes a business method that is annotated with ‘Never’.
 
 ```java
