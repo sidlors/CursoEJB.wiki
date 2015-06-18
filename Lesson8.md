@@ -1,8 +1,8 @@
 ##JPA & Transactions
 
-Una Transacción representa un grupo de actividades que deberán ser realizadas como una sola unidad de trabajo, esto da a la transacción de ser exitoso si y solo si todos las actividades miembro del grupo son exitosas, y si una de ellas falla entonces la transacción completa sera fallida también. 
+Una Transacción representa un grupo de actividades que deberán ser realizadas como una sola unidad de trabajo, esto da a la transacción un "_valor binario_" de ser exitoso si y solo si todos las actividades miembro del grupo son exitosas y si una de dichas operaciones miembro del grupo falla entonces la transacción completa sera fallida también. 
 
-###Container managed transactions in EJB 3.0
+###Container managed transactions in EJB 3.0 (CMT)
 
 
 Es posible que las aplicaciones (.ear) indiquen que las transacciones serán manejadas por el contenedor, la responsabilidad del desarrollador es especificar en anotaciones(o en archivo de configuración) el comportamiento de las transacciones
@@ -18,8 +18,9 @@ El manejo de transacciones son soportadas a través de 7 atributos:
 * Mandatory
 * Never
 
-__Required__ es el atributo por default en caso de no tener atributo de transacción especificada
-le indica al contenedor que  tiene que ejecutarse con una transacción. Si ya tiene una transacción activa y se solicita un método con esta etiqueta se considera parte de la transacción, es decir se adjunta a dicha transacción pre iniciada, en caso de no existir una transacción por parte del solicitante entonces una nueva transacción sera empezada. Es otras palabras, si resulta exitoso o falla la transacción se propagara a esta transacción
+###Required
+
+Es el atributo por default en caso de no tener atributo de transacción especificada le indica al contenedor que  tiene que ejecutarse con una transacción. Si ya tiene una transacción activa y se solicita un método con esta etiqueta se considera parte de la transacción, es decir se adjunta a dicha transacción pre iniciada, en caso de no existir una transacción por parte del solicitante entonces una nueva transacción sera empezada. Es otras palabras, si resulta exitoso o falla la transacción se propagara a esta transacción
 
 ```java
 package net.javabeat.articles.ejb.txnmgmt.container.required;
@@ -40,10 +41,11 @@ public class EmployeeDetailBean implements EmployeeDetailLocal {
 }
 ```
 
-Observemos que en el metodo createEmployee() method, the employee object is expected to be created first followed by the creation of employee detail object. Now if there is exception before the return of the business method ‘createEmployee()’ then the employee detail object won’t be created. 
+Observemos que en el método createEmployee(), se espera que sea creado antes de crear el Objeto _detalle empleado__ (employee detai). y de esa forma si hay una excepción antes del retorno del método ‘createEmployee()’ entonces el objeto _employee detail__  no sera creado.
 
-Requires New
-The transactional attribute ‘Requires New’ will also start a new transaction irrespective of the fact that the caller is in active transaction or not. This attribute can be applied to business methods where the result of the calling transaction is not dependent on the business method that is annotated with ‘Requires New’
+###Requires New
+
+El atributo transaccional ‘Requires New’ empezara una nueva transacción (independientemente de alguna preexistente). Este atributo puede ser aplicado a aquellos métodos de negocio cuyo resultado es independiente del método anotado con ‘Requires New’
 
 ```java
 package net.javabeat.articles.ejb.txnmgmt.container.requiresnew;
@@ -63,8 +65,7 @@ public class DepartmentBean implements DepartmentBeanRemote {
     }
 }
 ```
-
-Considering the above example, we have a business method that creates a department object and the method is annotated with the transactional attribute ‘Requires New’. Now consider the below code,
+El el código anterior tenemos un método de negocio que crea un objeto departamento y el método es anotado con el atributo _‘Requires New’_. Ahora vemos el siguiente código:
 
 ```java
 package net.javabeat.articles.ejb.txnmgmt.container.requiresnew;
@@ -85,7 +86,7 @@ public class EmployeeBean implements EmployeeBeanRemote {
     }
 }
 ```
-Here after creating the employee object, we call the enterprise bean for creating a department. Let us assume that we a creating a new employee object and during the course of creation, we also want to create a new department object and assign it to the employee object. Now imagine a transactional failure before the return of the method createEmployee(), in which case, the creation of the department won’t be rolled back because the department creation process is in a separate transaction. This also means that when we create a different employee object we can assign this employee object to the already created department object.
+Aquí tenemos el método con la lógica de creación de un empleado,  notese que se manda a llamar al ejb que encapsula la lógica de creación de departamentos. Vamos a suponer que en la creación del empleado queremos también crear un nuevo departamento y al empleado. Ahora imaginemos que la transacción falla antes de regresar de regreso del método createEmployee(), en cuyo caso, la creación del departamento no sera hechada atras(rolled back) ya que el proceso de creación del departamento esta en una transacción separada. This also means that when we create a different employee object we can assign this employee object to the already created department object.
 
 ###Supports
 
