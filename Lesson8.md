@@ -1,6 +1,6 @@
 ##JPA & Transactions
 
-Una Transacción representa un grupo de actividades que deberán ser realizadas como una sola unidad de trabajo, esto da a la transacción un "_valor binario_" de ser exitoso si y solo si todos las actividades miembro del grupo son exitosas y si una de dichas operaciones miembro del grupo falla entonces la transacción completa sera fallida también. 
+Una Transacción representa un grupo de actividades que deberán ser realizadas como una sola unidad de trabajo, esto da a la transacción un "_valor binario_" ; exitoso si y solo si todos las actividades miembro del grupo son exitosas y si una de dichas operaciones miembro del grupo falla entonces la transacción completa sera fallida también. 
 
 ###Container managed transactions in EJB 3.0 (CMT)
 
@@ -93,12 +93,13 @@ public class EmployeeBean implements EmployeeBeanRemote {
 Aquí tenemos el método con la lógica de creación de un empleado,  notese que se manda a llamar al ejb que encapsula la lógica de creación de departamentos. Vamos a suponer que en la creación del empleado queremos también crear un nuevo departamento y al empleado. Ahora imaginemos que la transacción falla antes de regresar de regreso del método __createEmployee()__, en cuyo caso, la creación del departamento no sera echada atrás (rolled back) ya que el proceso de creación del departamento esta en una transacción separada. esto significa también que cuando creamos diferente empleados podemos asignárselo a un departamento ya creado.
 
 ###Supports
-
 ![](http://snag.gy/siYzs.jpg)
-define que The transactional attribute ‘Supports’ defines that the transactional mode has to be propagated from the caller to the business method that is annotated with ‘Supports’. This means that if the caller is in an active transaction, then the business method will also execute as part of the active transaction. This means that a failure in the business method will revert the caller’s transaction also. If the caller is not part of the transactional context, then the business method will also execute in a non-transactional context.
+
+Este tipo de manejo de transacción se le puede ver como un comodín, si la transacción existe se adjunta a ella, en caso de no existir previamente continua su operación sin contexto sin arrojar excepción.
 
 ###Not Supported
 ![](http://snag.gy/YwDAm.jpg)
+
 This transactional attribute can be used for scenarios where a part of the business operation shouldn’t be executed in a transactional context at all. If the caller is part of the transaction, then the caller’s transaction is suspended and resumed once the execution of the business method that is annotated with ‘Not Supports’ is completed. If the caller is not part of any transaction, then also the business method will execute outside the transactional context.
 
 
@@ -124,6 +125,8 @@ public class MailSenderBean implements MailSenderLocal {
 
 In the above example, we have modeled a simple sessionbean that sends a mail. Let us assume that this bean will be used as part of some user registration process. That is, once the user is registered, the application will try to send a mail by calling this enterprise bean. Because the operation of sending a mail to the customer can’t be part of a transaction, the method is annotated with ‘Not Supported’. Have a look at the caller’s code.
 
+En el código anterior tenemos modelado un sesion bean que envía correo, supongamos que este bean sera usado como parte de el proceso de registro de algún usuario, osea, una vez registrado la aplicación intentara enviar un correo llamando a este bean, ya que la operación de enviar un correo a un consumidor no es parte de la transacción, el método es anotado con el atributo de __'Not Supported'__ Vamos a echar un vistazo al código invocador:
+
 ```java
 package net.javabeat.articles.ejb.txnmgmt.container.requiresnew.notsupported;
 
@@ -146,7 +149,9 @@ public class UserRegistrationBean implements UserRegistrationLocal {
 ```
 
 ###Mandatory
+
 ![](http://snag.gy/QeGRI.jpg)
+
 Es usada cuando nos queremos asegurar que algunos métodos de negocio deban ser ejecutados como parte de una transacción. Si el código que llama no es parte de una transacción entonces una excepción sera lanzada. Echemos un vistazo al código
 
 ```java
@@ -182,8 +187,10 @@ public class MoneyTransferBean implements MoneyTransferLocal {
 Tenemos definidos 3 métodos de negocio ‘transferMoney’, ‘deductMoneyFromSource’ and ‘addMoneyToDestination’. Si asumimos que los métodos  ‘deductMoneyFromSource’ and ‘addMoneyToDestination’ deberán ser parte de alguna transacción ‘transferMoney’, entonces estos metodo tiene que ser anotados con la anotacion de atributo ‘Mandatory’. Esto nos asegura que los métodos ‘deductMoneyFromSource’ y ‘addMoneyToDestination’ no puedan ser ejecutados sin un contexto transacional.
 
 ###Never
+
 ![](http://snag.gy/oHcw0.jpg)
-Es rara vez usasada este tipo de atibuto de transactional attribute as an exception will be thrown if a caller, as part of an active transaction, executes a business method that is annotated with ‘Never’.
+
+Es rara vez usada este tipo de atributo transaccional arrogaría una excepción al código invocante si como parte de una transacción activa llama a un método anotado con ‘Never’.
 
 ```java
 package net.javabeat.articles.ejb.txnmgmt.container.never;
@@ -209,7 +216,7 @@ public class DataLoaderBean implements DataLoaderLocal {
 }
 ```
 
-In the above example, we have business methods for loading data from a non-transactional data resource such as the file system. Hence we have given the transactional attribute as ‘Never’.
+En el ejemplo anterior, tenemos métodos para cargar datos de una recurso no transaccional como lo es un archivo del file system,  por lo tanto le hemos dado el atributo ‘Never’.
 
 
 ###Bean Managed transactions in EJB 3.0
