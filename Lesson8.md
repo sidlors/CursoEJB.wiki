@@ -100,7 +100,7 @@ Este tipo de manejo de transacción se le puede ver como un comodín, si la tran
 ###Not Supported
 ![](http://snag.gy/YwDAm.jpg)
 
-This transactional attribute can be used for scenarios where a part of the business operation shouldn’t be executed in a transactional context at all. If the caller is part of the transaction, then the caller’s transaction is suspended and resumed once the execution of the business method that is annotated with ‘Not Supports’ is completed. If the caller is not part of any transaction, then also the business method will execute outside the transactional context.
+Este tipo de transacción puede ser usado para escenarios donde una parte de las operaciones del negocio no deben ser ejecutadas en absoluto en un contexto transaccional, si el código invocador es parte de una transacción entonces la transacción queda suspendida y continua una vez que la ejecución del método que esta anotado con  _‘Not Supports’_ es completado. en caso de que el código invocador no sea parte de alguna transacción, entonces los métodos serian ejecutados fuera del contexto transaccional
 
 
 ```java
@@ -122,8 +122,6 @@ public class MailSenderBean implements MailSenderLocal {
 
 }
 ```
-
-In the above example, we have modeled a simple sessionbean that sends a mail. Let us assume that this bean will be used as part of some user registration process. That is, once the user is registered, the application will try to send a mail by calling this enterprise bean. Because the operation of sending a mail to the customer can’t be part of a transaction, the method is annotated with ‘Not Supported’. Have a look at the caller’s code.
 
 En el código anterior tenemos modelado un sesion bean que envía correo, supongamos que este bean sera usado como parte de el proceso de registro de algún usuario, osea, una vez registrado la aplicación intentara enviar un correo llamando a este bean, ya que la operación de enviar un correo a un consumidor no es parte de la transacción, el método es anotado con el atributo de __'Not Supported'__ Vamos a echar un vistazo al código invocador:
 
