@@ -140,8 +140,9 @@ public class UserRegistrationBean implements UserRegistrationLocal {
 
 ```
 
-Mandatory
-The transactional attribute ‘Mandatory’ can be used when we wanted to make sure that some business method has to be executed as part of a transaction. If the caller’s code is not part of the transaction, then an exception will be thrown. Have a look at the below code.
+###Mandatory
+
+Es usada cuando nos queremos asegurar que algunos métodos de negocio deban ser ejecutados como parte de una transacción. Si el código que llama no es parte de una transacción entonces una excepción sera lanzada. Echemos un vistazo al código
 
 ```java
 package net.javabeat.articles.ejb.txnmgmt.container.mandatory;
@@ -173,10 +174,11 @@ public class MoneyTransferBean implements MoneyTransferLocal {
 }
 ```
 
-We have defined three business methods ‘transferMoney’, ‘deductMoneyFromSource’ and ‘addMoneyToDestination’. If we assume that the business method ‘deductMoneyFromSource’ and ‘addMoneyToDestination’ should be part of some transactional method ‘transferMoney’, then these methods have to be annotated with ‘Mandatory’ annotation. This ensures that the business methods ‘deductMoneyFromSource’ and ‘addMoneyToDestination’ cannot be and shouldn’t be executed from a non-transactional environmental context.
+Tenemos definidos 3 métodos de negocio ‘transferMoney’, ‘deductMoneyFromSource’ and ‘addMoneyToDestination’. Si asumimos que los métodos  ‘deductMoneyFromSource’ and ‘addMoneyToDestination’ deberán ser parte de alguna transacción ‘transferMoney’, entonces estos metodo tiene que ser anotados con la anotacion de atributo ‘Mandatory’. Esto nos asegura que los métodos ‘deductMoneyFromSource’ y ‘addMoneyToDestination’ no puedan ser ejecutados sin un contexto transacional.
 
-Never
-This is a rarely used transactional attribute as an exception will be thrown if a caller, as part of an active transaction, executes a business method that is annotated with ‘Never’.
+###Never
+
+Es rara vez usasada este tipo de atibuto de transactional attribute as an exception will be thrown if a caller, as part of an active transaction, executes a business method that is annotated with ‘Never’.
 
 ```java
 package net.javabeat.articles.ejb.txnmgmt.container.never;
@@ -203,7 +205,10 @@ public class DataLoaderBean implements DataLoaderLocal {
 ```
 
 In the above example, we have business methods for loading data from a non-transactional data resource such as the file system. Hence we have given the transactional attribute as ‘Never’.
-Bean Managed transactions in EJB 3.0
+
+
+###Bean Managed transactions in EJB 3.0
+
 Now that we have seen the advantages and the usage of CMT, let’s see where and how to use Bean Managed Transactions. Even though it is quite uncommon, still there are scenarios where customizations with respect to transaction handling might be required at the application level. The level of customization include when to begin a transaction in a business method, when to commit a transaction by defining a successful scenario and when to rollback a transaction for a failure scenario. For example consider the sample code,
 
 ```java
@@ -278,7 +283,9 @@ public class PaymentException extends Exception{
 ###Handling Exceptions in EJB 3.0
 
 It is important to understand the effect of exceptions when dealing with transactional business methods. In the context of Enterprise beans, exceptions can be either classified as System Exception or Application Exception.
-System Exception
+
+###System Exception
+
 The default behaviour of the EJB Container is to rollback the transaction whenever a System exception occurs. Any Exception that is a subclass of RuntimeException or RemoteException will be classified and treated as a System exception. This is the default exception handling when the transaction is managed by the container. When a system error is encountered, the calling client will always perceive that exception as a instance of EJBException or RemoteException. However in the case of Bean managed transactions, it is upto the application as how to handle the system exception, though it is considered as a bad programming practice to catch a system exception and not performing a rollback. For example, consider the following code snippet
 
 ```java
@@ -298,7 +305,9 @@ public void someBizMethod(){
 ```
 
 In the above exception, even through NullPointerException is a system exception (because NullPointerException is an instance of RuntimeException), we are making a commit by calling the transaction’s commit() method.
-Application Exception
+
+###Application Exception
+
 Application exceptions are generally thrown when the attempt is made to execute a business method results in an error because during the course of the execution it is identified that some business logic went wrong. For example, while performing money transfer between two accounts it is mandatory that sufficient funds have to be present in the source account. An application error can be thrown during the execution of this business method because of insufficient funds. By default when an application error is thrown, the container won’t rollback the transaction as opposed to System exceptions. Also the exception will be reached its client in its regular form, i.e unlike System exceptions, where the source of the exception will be wrapped as either EJBException or RemoteException.
 There can be cases where we want to make the transaction rollback for an application exception. In the case of a Bean managed transaction, this scenario is straight-forward, as the application has the control over the UserTransaction. Rolling the transaction would be as simple to call the method rollback(). However, in the case of the Container managed transactions, the situation becomes quite tricky and the annotation @ApplicationException comes to the rescue. For example, let us consider that in the example of money transfer, if sufficient amount is not available in the source account, then we want to throw a customized exception called InsufficientFundsException and also to rollback the transaction.
 
@@ -364,7 +373,8 @@ public class ApplicationFacade implements ApplicationFacadeRemote {
     }
 }
 ```
-Note that the entity manager reference is injected by the container as it is annotated with @PersistenceContext annotation. If the persistent unit name is not specified as part of the annotation, then by default, the file name persistence.xml will be looked up for finding the persistence name. The contents of the persistence.xml is given below,
+Note that the entity manager reference is injected by the container as it is annotated with @PersistenceContext annotation. If the persistent unit name is not specified as part of the annotation, then by default, the file name persistence.xml will be looked up for finding the persistence name. The contents of the persistence.xml is given below
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <persistence version="1.0" xmlns="http://java.sun.com/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_1_0.xsd">
