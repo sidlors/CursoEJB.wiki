@@ -1,6 +1,6 @@
 ##JPA & Transactions
 
-Transaction represents a group of activities that must be performed as a single work unit. This clarifies that a transaction is complete if and only if all the work items within a work group results in success. If any of the work items fails, then the transaction as a whole will be treated as a failure.
+Una Transacción representa un grupo de actividades que deberán ser realizadas como una sola unidad de trabajo, esto da a la transacción de ser exitoso si y solo si todos las actividades miembro del grupo son exitosas, y si una de ellas falla entonces la transacción completa sera fallida también. 
 
 ###Container managed transactions in EJB 3.0
 It is possible for applications to provide an indication that the transactions can be managed by the Container. Such transactions which are not managed through the application’s code but through the container are called Container managed transactions. It is the responsibility of the application developer to specify the transaction demarcation through transactional attributes. This information can be specified either through Annotations or through the configuration file. Note that specifying the transactional metadata through annotations is not available until the version 3.
