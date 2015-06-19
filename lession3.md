@@ -8,11 +8,11 @@
 
 * Un EJB es un «Enterprise Java Bean».
 
-* Es un componente java del lado del servidor que encapsula la lógica de negocio de alguna aplicación.
+* Es un componente java del lado del servidor que encapsula la lógica de negocio de alguna aplicación. 
 
 * Un EJB corre en un contenedor de EJB’s
 
-programaticamente es un __POJO__ + __Anotacion @__
+Visto programaticamente un EJB es un __POJO__ + __Anotacion @__
 
 > "Un objeto POJO es una instancia de una clase que no extiende ni implementa nada en especial. Por ejemplo, un Servlet tiene que extender de HttpServlet y sobrescribir sus métodos, por lo tanto no es un POJO."
 
@@ -22,15 +22,16 @@ programaticamente es un __POJO__ + __Anotacion @__
 
 * Cuando necesitas escalabilidad (ejb’s pueden distribuirse a través de múltiples servidores y para el cliente es transparente)
 
-* Cuando necesitas manejar transacciones.
+* Cuando necesitas manejar [transacciones*]()
 
-* Cuando el servicio es accesado por diferentes tipos de clientes.
+* Cuando el servicio es accedido por diferentes tipos de clientes.
 
 * Cuando quieres delegar la gestión de la concurrencia.
 
 * Cuando requieres seguridad.
 
-* Cuando requieres portabilidad.
+* Cuando requieres portabilidad. __Es posible exponer ciertos ejb's como un web services, ejb singleton, ejb MDB y ejb Stateless pueden ser expuestos como web services, solo Stateful no puede ser expuesto__
+
 
 ###Como definimos los distintos tipos de EJB
 
@@ -73,4 +74,4 @@ ________________________________________________________________________________
 * Debe existir un constructor sin argumentos
 * No deben tener métodos __static__ ni __final__
 * No es buena practica utilizar hilos dentro  de un EJB
-* Recuerda que las reglas de sobreescritura de métodos se debe respetar con respeto a la especificación JAVA SE
+* Recuerda que las reglas de sobre escritura de métodos se debe respetar con respeto a la especificación JAVA SE
