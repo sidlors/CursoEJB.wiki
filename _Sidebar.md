@@ -74,8 +74,8 @@
 
 * [JPA & Transactions] (Lesson8#jpa--transactions)
    + [Requiered](Lesson8#required)
-   + [Requiered New](Lesson8#required-new)
-   + [Support](Lesson8#Support)
+   + [Requiered New](Lesson8#requires-new)
+   + [Supports](Lesson8#Supports)
    + [Not-supported](Lesson8#not-supported)
    + [Mandatory](Lesson8#Mandatory)
    + [Never](Lesson8#never)
