@@ -30,7 +30,7 @@ Visto programaticamente un EJB es un __POJO__ + __Anotacion @__
 
 * Cuando requieres seguridad.
 
-* Cuando requieres portabilidad. __Es posible exponer ciertos ejb's como un web services, ejb singleton, ejb MDB y ejb Stateless pueden ser expuestos como web services, solo Stateful no puede ser expuesto__
+* Cuando requieres portabilidad. __Es posible exponer ciertos ejb's como un web services, ejb singleton, ejb MDB y ejb Stateless pueden ser expuestos como web services, solo Stateful no puede ser expuesto  como un servicio web__
 
 
 ###Como definimos los distintos tipos de EJB
