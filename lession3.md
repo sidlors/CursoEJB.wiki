@@ -24,7 +24,7 @@ Visto programaticamente un EJB es un __POJO__ + __Anotacion @__
 
 * Cuando necesitas manejar [transacciones*]()
 
-* Cuando el servicio es accedido por diferentes tipos de clientes.
+* Cuando el servicio es accedido por diferentes tipos de clientes gracias a sus [interfaces locales y remotas]().
 
 * Cuando quieres delegar la gestión de la concurrencia.
 
