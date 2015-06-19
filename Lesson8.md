@@ -219,7 +219,9 @@ En el ejemplo anterior, tenemos métodos para cargar datos de una recurso no tra
 
 ###Bean Managed transactions in EJB 3.0
 
-Now that we have seen the advantages and the usage of CMT, let’s see where and how to use Bean Managed Transactions. Even though it is quite uncommon, still there are scenarios where customizations with respect to transaction handling might be required at the application level. The level of customization include when to begin a transaction in a business method, when to commit a transaction by defining a successful scenario and when to rollback a transaction for a failure scenario. For example consider the sample code,
+Ahora veamos como se usa Bean Managed Transaccions (BMT) en el uso practico sigue habiendo escenarios donde el control explicito en el manejo de las transacciones se requiere a nivel aplicativo este control incluye iniciar una transacción, confirmar transacción en caso de éxito o realizar un _rollback_ en un escenario fallido.
+
+veamos el siguiente ejemplo
 
 ```java
 package net.javabeat.articles.ejb.txnmgmt.bean;
@@ -269,7 +271,7 @@ public class BillPaymentBeanBean implements BillPaymentBeanLocal {
 }
 ```
 
-The first obvious thing to be noted in BMT is that we have to use @TransactionManagement(BEAN) to instruct the container that we are using Bean managed transactions for this enterprise bean. The above example shows how to use BMT with the help of UserTransaction interface. UserTransaction provides a single entry point for managing bean managed transactions and to obtain a valid reference to this interface, the annotation @Resource can be used. This makes sure that the container populates the UserTransaction reference and makes it available. To signal the logical beginning of a transaction, the method begin() can be used. Similarly there are commit() and rollback() signaling that the transaction is successful or failure respectively. Note that in the above example case, whenever we encounter a exception scenario, we indicate that the transaction is a failure by calling the rollback() method. The code snippet for the related exception classes are given below.
+@TransactionManagement(BEAN) le indica al contenedor que las transacciones seran manejadas por el Bean. The above example shows how to use BMT with the help of UserTransaction interface. UserTransaction provides a single entry point for managing bean managed transactions and to obtain a valid reference to this interface, the annotation @Resource can be used. This makes sure that the container populates the UserTransaction reference and makes it available. To signal the logical beginning of a transaction, the method begin() can be used. Similarly there are commit() and rollback() signaling that the transaction is successful or failure respectively. Note that in the above example case, whenever we encounter a exception scenario, we indicate that the transaction is a failure by calling the rollback() method. The code snippet for the related exception classes are given below.
 
 ```java
 package net.javabeat.articles.ejb.txnmgmt.bean;
