@@ -183,3 +183,8 @@ CalculatorBean calcBean;
 
 
 ```
+
+3) Deployamos en glassfish y probamos
+
+
+
