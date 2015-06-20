@@ -1,4 +1,40 @@
-###Practica 3
+1) Clase Modelo
+
+```
+import java.io.Serializable;
+import java.util.Date;
+ 
+public class Person implements Serializable{
+    private int id;
+    private String name;
+    private Date bdate;
+    private Character gender;
+     
+    public Person(int id, String name, Date bdate, Character gender) {
+        super();
+        this.id = id;
+        this.name = name;
+        this.bdate = bdate;
+        this.gender = gender;
+    }
+     
+    //Getters and Setters
+}
+```
+
+
+
+
+
+
+
+
+
+
+
+
+____________________________________________________________________________________
+###Practica 4
 
 1) Vamos a crear un ejb con llamadas asincronas
 
@@ -185,6 +221,5 @@ CalculatorBean calcBean;
 ```
 
 3) Deployamos en glassfish y probamos
-
 
 
