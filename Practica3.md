@@ -1,6 +1,8 @@
 1) Clase Modelo
 
-```
+```java
+
+package mx.certificatic.ejb..practica3.model
 import java.io.Serializable;
 import java.util.Date;
  
