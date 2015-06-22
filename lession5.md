@@ -59,6 +59,16 @@ if (cart1.equals(cart2)) { // this test must return false
 
 _Callback_ es un mecanismo en el que el ciclo de vida de un ejb puede ser interceptado, la especificación EJB 3.1  nos provee de anotaciones para manejar los métodos que tiene esta tarea. el contenedor EJB Container  llama a estros métodos que podemos definir dentro del ejb mismo o si se prefiere en una clase separada
 
+Todo Session EJB tiene los siguientes estados
+
+* Does not exist: A session bean is in the “Does not exist” state after it has been deployed to the EJB container but before an instance of the EJB object and session bean object have been created.
+
+* Instantiation: Even though a session bean is a server-side extension of the client, the client is not directly responsible for instantiating the bean. After loading the bean’s class, the container invokes newInstanceon the class to perform the instantiation.
+* @PostConstruct callback: When a session bean transitions from the “instantiation” state to the “ready” state, it transitions through the @PostConstructphase. The @PostConstructlifecycle callback is invoked after the container performs its container-specific initialization of the bean and before the container executes any 
+business methods. 
+* Ready: A session bean transitions to the “ready” state after the @PostConstruct callback is executed and no exceptions occur. When a session bean is in the ready state, it can perform methods on behalf of the client, including participating in transactions.
+* @PreDestroycallback: When a stateless session bean transitions from the “ready” state to the “does not exist” state, its @PreDestroylifecycle callback is invoked
+
 ###Ciclo de Vida de un EJB Stateless
 
 EJB- Ciclo de vida de un Stateless
@@ -75,16 +85,19 @@ EJB- Ciclo de vida de un Stateless
 
 * El contenedor decide si lo remueve o lo crea dependiendo del pool de beans
 
+* PostConstruct
 * En el estado ready se pueden mandan a llamar los métodos del bean
-
+* PrePassivate
+* En el estado ready se pueden mandan a llamar los métodos del bean
+* PostActivate
 * __@Remove__ solo existe con Stateful y se manda a llamar antes que  __@PreDestroy__
+* PreDestroy
 
 ![](http://snag.gy/GH3wT.jpg)
 
-
 ###Invocaciones asincrónicas
 
-Las invocaciones asincrónicas de métodos de un Session Bean es una de las características más interesantes de esta nueva versión. Puede utilizarse en todos los tipos de beans, en todas las vistas. Las especificación define que una invacación asincrónica tiene que retornar al cliente antes de que el contenedor entregue la invocación a la instancia del bean. Esto eleva la utilización de los Session Bean a un nuevo nivel, permitiendo que los desarrolladores se beneficien de invocaciones asincrónicas a los beans, lanzando así flujos de procesos en paralelo.
+Las invocaciones asincrónicas de métodos de un Session Bean es una de las características más interesantes de esta nueva versión. Puede utilizarse en todos los tipos de beans, en todas las vistas. Las especificación define que una invocación asincrónica tiene que retornar al cliente antes de que el contenedor entregue la invocación a la instancia del bean. Esto eleva la utilización de los Session Bean a un nuevo nivel, permitiendo que los desarrolladores se beneficien de invocaciones asincrónicas a los beans, lanzando así flujos de procesos en paralelo.
 
 Un método se marca como asincrónico usando la anotación Asynchronous, **la cual puede aplicarse a un método o a una clase**. Los siguientes ejemplos ilustran distintos casos de uso de esta anotación. 
 
