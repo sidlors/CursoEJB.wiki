@@ -211,7 +211,11 @@ $) mvn clean compile install
 Y lo __deployamos__, ya sea por consola (http://localhost:4848)
 
 
-7.- Si todo funciono correctamente vamos a crear un cliente de esta arquitectura definida y desarrollada
+7.- Si todo funciono correctamente vamos a crear un cliente de esta arquitectura definida y desarrollada.
+
+Vamos a crear un proyecto maven nuevo
+
+![](http://snag.gy/UThuR.jpg)
 
 
 
