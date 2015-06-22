@@ -120,7 +120,7 @@ java:global[/\<app-name\>]/\<module- name\>/\<bean-name\>
 
 * \<bean-name\>: El nombre del EJB por default toma el nombre de la clase
 
-La siguiente es la tabla que resume los elementos en la sintaxis general
+La siguiente es la tabla que resume los elementos en la sintaxis general ([ejemplo](Practica2#cliente-remoto))
 
 
 java:\<type\>[/\<app-name\>]/\<module- name\>/\<bean-name\>
@@ -203,4 +203,3 @@ Para inyectar dependencias el contenedor EJB usa registro en JNDI para localizar
 __@EJB__ es la forma mas comun y facil para inyectar EJB's ([ejemplo](practica1#inyecci%C3%B3n-por-anotaci%C3%B3n))
 
 __@Resource__ es usada tipícamente para inyectar recursos _singleton_ como sessionContext, Datasource o timerServices, pero tambien puede inyectar ejb's :disappointed_relieved:
-
