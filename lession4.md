@@ -92,9 +92,7 @@ java:module/\<bean-name\>
 
 java:app/\<module-name\>/\<bean-name\>
 
-• Donde <module-name> se refiere al nombre del jar donde 
-
-esta el EJB sin la extensión «.jar»
+Donde <module-name> se refiere al nombre del jar donde esta el EJB sin la extensión «.jar»
 
 ```java
 @Stateless
@@ -114,15 +112,72 @@ java:global[/\<app-name\>]/\<module- name\>/\<bean-name\>
 
 * \<bean-name\>: El nombre del EJB por default toma el nombre de la clase
 
+La siguiente es la tabla que resume los elementos en la sintaxis general
 
-```java
-@Stateless
 
-public class FooBean implements Foo { ... }
-```
-fooejb.jar y fooapp.ear
+java:\<type\>[/\<app-name\>]/\<module- name\>/\<bean-name\>
 
-java:global/fooapp/fooejb/FooBean
+
+<table width="644" cellspacing="0" cellpadding="4" bordercolor="#000000" border="1">
+    <colgroup><col width="89">   <col width="438">   <col width="91">
+    </colgroup><tbody>
+        <tr valign="top">
+            <td width="89">
+            <p align="center"><strong>Componente </strong></p>
+            </td>
+            <td width="438">
+            <p align="center"><strong>Descripción</strong></p>
+            </td>
+            <td width="91">
+            <p align="center"><strong>Obligatorio</strong></p>
+            </td>
+        </tr>
+        <tr valign="top">
+            <td width="89">
+            <p>app-name</p>
+            </td>
+            <td width="438">
+            <p>El nombre de la aplicación en donde está empaquetado el bean. El valor predeterminado es el nombre del ear (sin la extensión) a menos que se especifique en el archivo application.xml</p>
+            </td>
+            <td width="91">
+            <p>No</p>
+            </td>
+        </tr>
+        <tr valign="top">
+            <td width="89">
+            <p>module-name</p>
+            </td>
+            <td width="438">
+            <p>El nombre del módulo en donde está empaquetado el bean. El valor predeterminado es el nombre del módulo (sin la extensión) a menos que se especifique en el archivo ejb-jar.xml</p>
+            </td>
+            <td width="91">
+            <p>Si</p>
+            </td>
+        </tr>
+        <tr valign="top">
+            <td width="89">
+            <p>bean-name</p>
+            </td>
+            <td width="438">
+            <p>El nombre del bean. El valor predeterminado es el nombre no calificado de la clase del Session bean, a menos que se especifique en el atributo name de la anotación Stateless / Stateful / Singleton o en el descriptor de despliegue.</p>
+            </td>
+            <td width="91">
+            <p>Si</p>
+            </td>
+        </tr>
+        <tr valign="top">
+            <td width="89">
+            <p>Fully-qualified-interface-name</p>
+            </td>
+            <td width="438">
+            <p>El nombre calificado para la interfaz expuesta. En el caso de una vista sin interfaz consiste en el nombre completo de la clase del bean.</p>
+            </td>
+            <td width="91">
+            <p>Si</p>
+            </td>
+        </tr>
+    </tbody>
+</table>
 
 
 Cada proveedor de servidores tiene su propia implementación de JNDI, por lo tanto, el contexto depende totalmente del servidor de aplicaciones que estemos utilizando. Esto da razón a un constructor de InitialContext que recibe como parámetro un objeto properties que configura el contexto.
@@ -135,5 +190,4 @@ Para inyectar dependencias el contenedor EJB usa registro en JNDI para localizar
 __@EJB__ es la forma mas comun y facil para inyectar EJB's ([ejemplo](practica1#inyecci%C3%B3n-por-anotaci%C3%B3n))
 
 __@Resource__ es usada tipícamente para inyectar recursos _singleton_ como sessionContext, Datasource o timerServices, pero tambien puede inyectar ejb's :disappointed_relieved:
-
 
