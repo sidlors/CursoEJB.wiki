@@ -2,15 +2,33 @@
 
 ![](http://snag.gy/jfV8j.jpg)
 
-_____________________________
-###Identidad
 
-Un cliente de alguna interface del bean puede testear A client of the stateful session bean business interface can determine if two business interface 
-references refer to the same session object by use of the equals method. 
+##Identidad
 
-Un stateful session tiene  un único odentificador ue es asignado por el conteneddor al tiempo de que el objeto es creado . 
-For example, 
+Un cliente EJB de alguna interface del bean puede  determinar si dos interfaces hacen referencia al mismo objeto de sesion usando el metodo equals.
 
+###Stateless Identity
+
+```java
+@EJB Cart cart1;
+@EJB Cart cart2;
+...
+if (cart1.equals(cart1)) { // this test must return true
+...
+}
+...
+if (cart1.equals(cart2)) { // this test must also return true
+...
+}
+```
+###Conclusión
+
+*All business object references of the same interface type for the same stateless session bean have the same object identity...*
+
+
+###Stateful Identity
+
+```java
 @EJB Cart cart1;
 @EJB Cart cart2;
 ...
@@ -21,12 +39,17 @@ if (cart1.equals(cart1)) { // this test must return true
 if (cart1.equals(cart2)) { // this test must return false
 ...
 }
+```
+
+###Conclusión
+
+*Stateful session bean references ... to different session bean instances will not have the same identity.*
+
+
 
 ###_CallBacks_
 
-Callback es un mecanismo en el que el ciclo de vida de un ejb puede ser interceptado, la especificación EJB 3.1  nos provee de anotaciones para manejar los métodos que tiene esta tarea. el contenedor EJB Container  llama a estros métodos que podemos definir dentro del ejb mismo o si se prefiere en una clase separada
-
-
+_Callback_ es un mecanismo en el que el ciclo de vida de un ejb puede ser interceptado, la especificación EJB 3.1  nos provee de anotaciones para manejar los métodos que tiene esta tarea. el contenedor EJB Container  llama a estros métodos que podemos definir dentro del ejb mismo o si se prefiere en una clase separada
 
 ###Ciclo de Vida de un EJB Stateless
 
@@ -244,4 +267,3 @@ public class ClientEJB {
 * Si el método m se define con transacción MANDATORY, entonces siempre se lanzará una TransactionRequiredException.
 * Si el método m se define con transacción SUPPORTS, entonces nunca va a ejecutarse en un contexto transaccional.
 En cuanto a la propagación de seguridad, la misma funciona igual que con métodos sincrónicos.
-
