@@ -39,7 +39,7 @@ Las invocaciones asincrónicas de métodos de un Session Bean es una de las cara
 
 Un método se marca como asincrónico usando la anotación Asynchronous, **la cual puede aplicarse a un método o a una clase**. Los siguientes ejemplos ilustran distintos casos de uso de esta anotación. El Bean A hace que todos sus métodos de negocio sean asincrónicos. El Singleton B define al método flushBy como asincrónico. Para el bean stateless C todos los métodos invocados desde su interfaz local Clocal son asincrónicos, pero si se invocan desde su interfaz remota son sincrónicos. Por lo tanto la invocación del mismo método puede comportarse diferente dependiendo de la interfaz que se utilice. Por último, el método flushBy del bean D se invoca de manera asincrónica cuando se lo accede a través de la interfaz local.
 
-###Bean A
+###Stateless Bean A
 
  ```java
 
@@ -49,7 +49,7 @@ public class A { (...) }
  
 ```
 
-###Bean B
+###Singleton Bean B
 
  ```java
 @Singleton
@@ -60,18 +60,15 @@ public class B {
 (...)
 }
  ```
-###Bean C Implementa 
- ```java
- 
+###Bean C Implementa  Clocal & CRemote
+```java
 @Stateless
 public class C implements CLocal, CRemote { 
  
     public void flushBye() { (...) }
  
 }
-
  ```
-### Interface CLocal
  ```java
 @Local
 @Asynchronous
@@ -79,13 +76,15 @@ public interface CLocal {
     public void flushBye();
 } 
 
-###
+
  ```java
 @Remote
 public interface CRemote { 
     public void flushBye();
 } 
  ```
+
+###Stateless D 
  ```java
  
 @Stateless
