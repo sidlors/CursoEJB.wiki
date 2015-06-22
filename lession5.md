@@ -107,15 +107,18 @@ public interface DLocal {
 Por último, el método flushBy del bean D se invoca de manera asincrónica cuando se lo accede a través de la interfaz local.
 
 
-###Reglas
+
 
 **El tipo de retorno de un método asincrónico debe ser void o Future\<V\>, siendo V el tipo del valor del resultado.**
 
 **Si se usa void, entonces el método no puede declarar excepciones.**
 
+###Future Interface
+
 La interfaz Future se agregó a Java 5 y brinda cuatro métodos:
 
-* cancel(boolean mayInterruptIfRunning) - intenta cancelar la ejecución del método asincrónico. El contenedor intentará cancelar la invocación si todavía no fue iniciada. Si la cancelación resulta exitosa el método devuelve true, sino false. El parámetro mayInterruptIfRunning controla, en caso de que no pueda detenerse la invocación, si el bean destino tiene visibilidad del pedido de cancelación del cliente.
+* cancel(boolean mayInterruptIfRunning) - intenta cancelar la ejecución del método asincrónico. El contenedor intentará cancelar la invocación si todavía no fue iniciada. Si la cancelación resulta exitosa el método devuelve true, sino false. 
+El parámetro mayInterruptIfRunning controla, en caso de que no pueda detenerse la invocación, si el bean destino tiene visibilidad del pedido de cancelación del cliente.
 
 * get() - retorna el resultado del método cuando termina. Este método tiene dos versiones sobrecargadas, una que se bloquea hasta que termine la ejecución, y la otra que recibe un timeout como parámetro.
 
@@ -196,7 +199,8 @@ public interface ByeLocal {
 } 
 ```
 
-### Del Lado del cloente
+Del Lado del cliente
+
  ```java
 //Client
 @Stateless
