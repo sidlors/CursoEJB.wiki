@@ -1,6 +1,14 @@
+
 ##Nuestro progreso
 
 ![](http://snag.gy/jfV8j.jpg)
+
+##Tipos de Contenedores
+
+An EJB container can be implemented as one of the following:
+* Full Implementation: A complete Java EE implementation
+* EJB Lite: A trimmed-down version to support Java EE profiles
+* Embeddable: Minimal, but useful for unit testing ([ejemplo]())
 
 
 ##Identidad
