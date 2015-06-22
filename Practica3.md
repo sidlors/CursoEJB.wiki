@@ -8,7 +8,8 @@ Luego buscamos Maven Module
 
 ![](http://snag.gy/MJ2ln.jpg)
 
-New Maven Module (Darle palomita en _create a simple project_) con el nombre jee-ejb-api
+New Maven Module (Darle palomita en _create a simple project_) con el nombre:
+###jee-ejb-api
 
 ![](http://snag.gy/hhrH8.jpg)
 
@@ -17,7 +18,7 @@ Damos finish
 Y en el recién creado modulo creamos la clase _Person_
 
 
-2.- Vamos a agregar esta dependencia en el modulo jee-ejb
+2.- Vamos a agregar este modulo como dependencia al modulo ###jee-ejb
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -64,7 +65,81 @@ Y en el recién creado modulo creamos la clase _Person_
 
 ```
 
-3.- Clase Modelo
+4.- **En el módulo jee-ejb**  Crearemos una clase llamada PersonEJB
+
+![](http://snag.gy/BfSZr.jpg)
+
+```java
+package mx.certificatic.ejb.practica3.service;
+
+import javax.annotation.PostConstruct;
+import javax.annotation.PreDestroy;
+import javax.ejb.Local;
+import javax.ejb.LocalBean;
+import javax.ejb.Remote;
+import javax.ejb.Stateless;
+
+import mx.certificatic.ejb.practica3.model.Person;
+
+/**
+ * Session Bean implementation class PersonEJB
+ */
+@Stateless
+@LocalBean
+@Remote(PersonEJBRemote.class)
+@Local(PersonEJBLocal.class)
+public class PersonEJB{
+	
+	@PostConstruct
+	private void init(){
+		System.out.println("Se inicia PersonEJB" );
+	}
+	
+
+
+	public void addPerson(Person person) {
+		
+		person.setId(2);
+		System.out.println(person.getId());
+		
+	}
+
+	@PreDestroy
+	private void clean(){
+		System.out.println("se termino..." );
+	}
+
+}
+
+```
+Vamos a tener unos errores, que vammos a corregir con lo siguiente
+
+
+5) creamos en el modulo **jee.ejb.api** las interfaces _PersonEJBLocal.java_ y __PersonEJBRemote.java__ 
+
+####PersonEJBLocal.java
+```java
+
+package mx.certificatic.ejb.practica3.service;
+
+public interface PersonEJBLocal {
+
+}
+
+```
+
+####PersonEJBRemote.java
+```java
+package mx.certificatic.ejb.practica3.service;
+import mx.certificatic.ejb.practica3.model.Person;
+
+public interface PersonEJBRemote {
+	
+	void addPerson(Person person);
+}
+```
+
+4.- Creamos luego la Clase de Modelo:
 
 ```java
 package mx.certificatic.ejb.practica3.model;
@@ -127,54 +202,18 @@ public class Person implements Serializable{
 }
 ```
 
+6.- Limpiamos, Compilamos e instalamos con Maven:
 
-4.- **En el módulo jee-ejb**  Crearemos un servicio con un ejb llamado PersonEJB (palomeamos interfaces)
+$) mvn clean compile install 
 
+o
 
-```java
-package mx.certificatic.ejb.practica3.service;
-
-import javax.annotation.PostConstruct;
-import javax.annotation.PreDestroy;
-import javax.ejb.Local;
-import javax.ejb.LocalBean;
-import javax.ejb.Remote;
-import javax.ejb.Stateless;
-
-import mx.certificatic.ejb.practica3.model.Person;
-
-/**
- * Session Bean implementation class PersonEJB
- */
-@Stateless
-@LocalBean
-@Remote(PersonEJBRemote.class)
-@Local(PersonEJBLocal.class)
-public class PersonEJB{
-	
-	@PostConstruct
-	private void init(){
-		System.out.println("Se inicia PersonEJB" );
-	}
-	
+![](http://snag.gy/lq6ms.jpg)
 
 
-	public void addPerson(Person person) {
-		
-		person.setId(2);
-		System.out.println(person.getId());
-		
-	}
 
-	@PreDestroy
-	private void clean(){
-		System.out.println("se termino..." );
-	}
 
-}
-
-```
-____________________________________________________________________________________
+________________________________________________________________________________
 
 ###Llamadas Asincronas a un ejb
 
