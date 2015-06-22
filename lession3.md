@@ -70,29 +70,29 @@ ________________________________________________________________________________
 
 ### Empaquetado  de un proyecto JEE
 
-Empaquetado de EJB simplificado
+Los ejbs que definamos para nuestra aplicación deberá ir en un archivo ejb-jar (i.e. un archivo .jar). Antes de EJB 3.1 todos los _beans_ de la aplicación (.ear) tenían que estar empaquetados en estos archivos. Como una buena parte de todas las aplicaciones Java EE contienen un front-end Web con jsp's, servlets, jsf's, librerias js, etc... y un back-end con EJB, esto significa que debe crearse un .ear que contenga a la aplicación con dos módulos: un war y un ejb-jar. Esto es una buena práctica en el sentido que se crea una separación estructural clara entre el front-end y el back-end. Pero para las aplicaciones simples resulta demasiado.
 
-Un archivo ejb-jar es un módulo que empaqueta EJBs. Antes de EJB 3.1 todos los beans tenían que estar empaquetados en estos archivos. Como una buena parte de todas las aplicaciones Java EE contienen un front-end web y un back-end con EJB, esto significa que debe crearse un ear que contenga a la aplicación con dos módulos: un war y un ejb-jar. Esto es una buena práctica en el sentido que se crea una separación estructural clara entre el front-end y el back-end. Pero para las aplicaciones simples resulta demasiado.
 
-EAR con WAR y JAR
 
-EJB 3.1 permite empaquetar EJBs dentro de un archivo war. Las clases pueden incluirse en el directorio WEB-INF/classes o en un archivo jar dentro de WEB-INF/lib. El war puede contener como máximo un archivo ejb-jar.xml, el cual puede estar ubicado en WEB-INF/ejb-jar.xml o en el directorio META-INF/ejb-jar.xml de un archivo jar.
+###EAR con WAR y JAR
+
+![](http://www.dosideas.com/images/stories/java/ejb31-ear-con-war.gif)
+
+Quedando así el directorio de la aplicación JEE 6:
 
 ![](http://snag.gy/TBLUH.jpg)
 
-WAR con EJB
 
-Cabe destacar que este empaquetado simplificado sólo debería usarse en aplicaciones simples. El resto de las aplicaciones se verá 
+###WAR con EJB
+
+EJB 3.1 permite empaquetar EJBs dentro de un archivo war. Las clases pueden incluirse en el directorio WEB-INF/classes o en un archivo jar dentro de WEB-INF/lib. El war puede contener como máximo un archivo ejb-jar.xml, el cual puede estar ubicado en WEB-INF/ejb-jar.xml o en el directorio META-INF/ejb-jar.xml de un archivo jar.
+
+![](http://www.dosideas.com/images/stories/java/ejb31-war-con-jar.gif)
+
+Quedando así el directorio de la aplicación JEE 6:
 
 ![](http://snag.gy/pqfq1.jpg)
 
-
-
-<resource-ref> <description>My data source</description> <res-ref-name>jdbc/mydb</res-ref-name> <res-type>javax.sql.DataSource</res-type> <res-auth>Container</res-auth> </resource-ref>
-You can now do a lookup like the following not only in web container components like Servlets but also inside EJBs packaged inside the WAR:
-
-// Looking up my data source. DataSource ds = (DataSource) envCtx.lookup("java:comp/env/jdbc/mydb");
-What are your thoughts on this? There is one more reason I really like the simplified packaging enhancement—it goes hand-in-hand with EJB Lite. EJB Lite is a very minimal sub-set of EJB features designed for use in stripped-down applications. I'll talk more about EJB Lite in a later article in the series. One interesting possibility is that many vendors will likely start implementing EJB Lite on top of Servlet containers like Tomcat or Jetty, with EJBs directly deployable to WAR files, completely by-passing Java EE EARs. I see JBoss AS Express, GlassFish Express or Tomcat+OpenEJB as possibilities that are difficult to ignore, especially given Java EE 6 Profiles. What do you think of these possibilities?
 
 ##Reglas generales para este capítulo
 
