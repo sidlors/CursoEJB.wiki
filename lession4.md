@@ -68,17 +68,25 @@ El JNDI es un directorio que agiliza la localización de recursos dentro de un _
 Su estructura es como un árbol 
 ![](http://snag.gy/hQhFS.jpg)
 
-Y la forma típica de extraer un recurso es realizando los siguientes pasos:
+Cada proveedor de servidores tiene su propia implementación de JNDI, por lo tanto, el contexto depende totalmente del servidor de aplicaciones que estemos utilizando. Esto da razón a un constructor de InitialContext que recibe como parámetro un objeto properties que configura el contexto.
 
-1)  Iniciar el Contexto (Asociado al _Application Server_)
+
+la _"receta"_ para extraer un recurso en el JNDI es realizando los siguientes pasos:
+
+1)  Iniciar el Contexto por medio de un _properties_ (Asociado al _Application Server_)
+
 ```java
-Context context= new InitialContext();
+Context context= new InitialContext(prop);
 ```
-2)  Hacer _lookup_ sobre el contexto
+
+2)  Hacer _lookup_ sobre el contexto previamente instanciado
+
 ```java
 Object object=context.lookUp("ejb/Ejemplo");
 ```
-3)  Realizar el _casteo_ correspondiente
+
+3)  Realizar el _casteo_ al objeto correspondiente
+
 ```java
 EjemploEJB miEjb=(EjemploEJB)object;
 ```
@@ -179,8 +187,13 @@ java:\<type\>[/\<app-name\>]/\<module- name\>/\<bean-name\>
     </tbody>
 </table>
 
+Si un bean expone sólo una vista entonces el contenedor también tiene que dejar esa vista disponible no sólo bajo el nombre JNDI anterior, sino también en la siguiente ubicación:
 
-Cada proveedor de servidores tiene su propia implementación de JNDI, por lo tanto, el contexto depende totalmente del servidor de aplicaciones que estemos utilizando. Esto da razón a un constructor de InitialContext que recibe como parámetro un objeto properties que configura el contexto.
+java:global[/]//
+
+java:app es usado por los clientes que se ejecutan en la misma aplicación que el bean destino. El nombre del módulo es opcional para módulos individuales. 
+
+java:module es usado por los clientes que se ejecutan en el mismo módulo que el bean destino.
 
 ###Consumir un ejb por Anotación @EJB y @Resource
 
