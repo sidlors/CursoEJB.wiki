@@ -110,7 +110,7 @@ public class PersonEJB{
 Vamos a tener unos errores, que vammos a corregir con lo siguiente
 
 
-4.- Creamos en el modulo **jee.ejb.api** las interfaces _PersonEJBLocal.java_ y _PersonEJBRemote.java_
+4.- Creamos en el modulo **jee-ejb-api** las interfaces _PersonEJBLocal.java_ y _PersonEJBRemote.java_
 
 PersonEJBLocal.java
 
