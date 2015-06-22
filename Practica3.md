@@ -15,9 +15,6 @@ New Maven Module (Darle palomita en _create a simple project_) con el nombre:
 
 Damos finish
 
-Y en el recién creado modulo creamos la clase _Person_
-
-
 2.- Vamos a agregar este modulo como dependencia al modulo ###jee-ejb
 
 ```xml
