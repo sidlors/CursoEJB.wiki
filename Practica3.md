@@ -65,9 +65,7 @@ Y en el recién creado modulo creamos la clase _Person_
 
 ```
 
-4.- **En el módulo jee-ejb**  Crearemos una clase llamada PersonEJB
-
-![](http://snag.gy/BfSZr.jpg)
+3.- **En el módulo jee-ejb**  Crearemos una clase llamada PersonEJB
 
 ```java
 package mx.certificatic.ejb.practica3.service;
@@ -115,7 +113,7 @@ public class PersonEJB{
 Vamos a tener unos errores, que vammos a corregir con lo siguiente
 
 
-5) creamos en el modulo **jee.ejb.api** las interfaces _PersonEJBLocal.java_ y __PersonEJBRemote.java__ 
+4) creamos en el modulo **jee.ejb.api** las interfaces _PersonEJBLocal.java_ y _PersonEJBRemote.java_
 
 ####PersonEJBLocal.java
 ```java
@@ -139,7 +137,7 @@ public interface PersonEJBRemote {
 }
 ```
 
-4.- Creamos luego la Clase de Modelo:
+5.- Creamos luego la Clase de Modelo:
 
 ```java
 package mx.certificatic.ejb.practica3.model;
@@ -206,9 +204,14 @@ public class Person implements Serializable{
 
 $) mvn clean compile install 
 
-o
+ó
 
 ![](http://snag.gy/lq6ms.jpg)
+
+Y lo __deployamos__, ya sea por consola (http://localhost:4848)
+
+
+7.- Si todo funciono correctamente vamos a crear un cliente de esta arquitectura definida y desarrollada
 
 
 
