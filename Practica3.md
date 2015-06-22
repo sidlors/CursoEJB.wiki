@@ -113,9 +113,10 @@ public class PersonEJB{
 Vamos a tener unos errores, que vammos a corregir con lo siguiente
 
 
-4) creamos en el modulo **jee.ejb.api** las interfaces _PersonEJBLocal.java_ y _PersonEJBRemote.java_
+4.- Creamos en el modulo **jee.ejb.api** las interfaces _PersonEJBLocal.java_ y _PersonEJBRemote.java_
 
-####PersonEJBLocal.java
+PersonEJBLocal.java
+
 ```java
 
 package mx.certificatic.ejb.practica3.service;
@@ -126,7 +127,8 @@ public interface PersonEJBLocal {
 
 ```
 
-####PersonEJBRemote.java
+PersonEJBRemote.java
+
 ```java
 package mx.certificatic.ejb.practica3.service;
 import mx.certificatic.ejb.practica3.model.Person;
@@ -137,7 +139,7 @@ public interface PersonEJBRemote {
 }
 ```
 
-5.- Creamos luego la Clase de Modelo:
+5.- Creamos luego la Clase de Modelo Person.java:
 
 ```java
 package mx.certificatic.ejb.practica3.model;
@@ -217,9 +219,102 @@ Vamos a crear un proyecto maven nuevo
 
 ![](http://snag.gy/UThuR.jpg)
 
+create a simple maven project
+
+![](http://snag.gy/jIWhI.jpg)
+
+groupId: mx.certificatic.curso.ejb.practicas
+ArtefactId: practica3-client
+version: 0.0.1-SNAPSHOT
+package: jar
+
+![](http://snag.gy/PiWYR.jpg)
+
+Vamos a dar clic derecho sobre el proyecto maven recién creado y en propiedades...  nos vamos a la siguiente pantalla:
+
+![](http://snag.gy/M1oZN.jpg)
+
+Ahi damos clic sobre el boton _Add External Jars..._ buscamos la libreria gf-client que se encuantra en C:\glassfish3\glassfish\lib
 
 
+En el pom del proyecto colocamos lo siguiente:
 
+```xml
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>mx.certificatic.curso.ejb.practicas</groupId>
+	<artifactId>practica3-client</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<dependencies>
+		<dependency>
+			<groupId>mx.certificatic.curso.ejb.practicas</groupId>
+			<artifactId>jee-ejb-api</artifactId>
+			<version>1.0-SNAPSHOT</version>
+		</dependency>
+	</dependencies>
+	<build>
+		<plugins>
+			<plugin>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>2.3.2</version>
+				<configuration>
+					<source>1.7</source>
+					<target>1.7</target>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+</project>
+```
+
+Nota que agregamos la dependencia del jee-ejb-api que ya esta en nuestro repositorio maven local
+
+8.- Creamos la clase que sera el cliente de nuestro servicio
+
+```java
+package mx.com.certificatic.practica3.client;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Properties;
+
+import javax.naming.InitialContext;
+import javax.naming.NamingException;
+
+import mx.certificatic.ejb.practica3.model.Person;
+import mx.certificatic.ejb.practica3.service.PersonEJBRemote;
+
+public class App {
+
+
+	public static void main(String[] args) {
+		Properties prop = new Properties();
+        InitialContext ctx= null;
+        List<Double>datos=new ArrayList<Double>();
+        prop.put("org.omg.CORBA.ORBInitialHost","localhost");
+        prop.put("org.omg.CORBA.ORBInitialPort","3700");
+        prop.put("java.naming.factory.initial","com.sun.enterprise.naming.SerialInitContextFactory");
+        prop.put("java.naming.factory.url.pkgs","com.sun.enterprise.naming");
+        prop.put("java.naming.factory.state","com.sun.corba.ee.impl.presentation.rmi.JNDIStateFactoryImpl");
+        try {
+            ctx = new InitialContext(prop);
+            PersonEJBRemote personEjb=(PersonEJBRemote)ctx.lookup("java:global/jee-ear-1.0-SNAPSHOT/jee-ejb-1.0-SNAPSHOT/PersonEJB!mx.certificatic.ejb.practica3.service.PersonEJBRemote");
+            Person persona=new Person();
+            persona.setId(1);
+           personEjb.addPerson(persona);
+           System.out.println(persona.getId());
+        } catch (NamingException e) {
+            System.err.println(e.getMessage());
+        }
+	}
+
+}
+
+```
+
+
+9.- Finalmente corremos este archivo y validamos que los mensajes del ejb invocado esten siendo pintados en la consola de glassfish de manera correcta.
 ________________________________________________________________________________
 
 ###Llamadas Asincronas a un ejb
