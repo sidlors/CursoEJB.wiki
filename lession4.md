@@ -132,11 +132,8 @@ Cada proveedor de servidores tiene su propia implementación de JNDI, por lo tan
 
 Para inyectar dependencias el contenedor EJB usa registro en JNDI para localizar la dependencia
 
-__@EJB__ es usada tipícamente para inyectar otras dependencias
+__@EJB__ es la forma mas comun y facil para inyectar EJB's ([ejemplo](practica1#inyecci%C3%B3n-por-anotaci%C3%B3n))
 
-__@Resource__ es usada tipícamente para inyectar recursos _singleton_ como sessionContext, Datasource o timerServices
-
-Desde la versión 3.0 de ejb es posible  (de una manera mucho mas fácil :disappointed_relieved:) inyectar ejb para su consumo con la anotacion @EJB:
-
+__@Resource__ es usada tipícamente para inyectar recursos _singleton_ como sessionContext, Datasource o timerServices, pero tambien puede inyectar ejb's :disappointed_relieved:
 
 
