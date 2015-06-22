@@ -18,6 +18,7 @@
 * [¿Qué es un EJB?](./lession3#que-es-un-ejb)
 * [¿Cuándo usar un EJB?](./lession3#cuando-usar-un-ejb)
 * [¿Cómo programamos un EJB?](lession3#como-definimos-los-distintos-tipos-de-ejb)
+* [Empaquetado de una aplicación con EJB's](lession3#empaquetado-de-un-proyecto-jee)
 
 ###Práctica 1
 
