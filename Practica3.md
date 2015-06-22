@@ -17,7 +17,54 @@ Damos finish
 Y en el recién creado modulo creamos la clase _Person_
 
 
-1) Clase Modelo
+1) Vamos a agregar esta dependencia en el modulo jee-ejb
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<artifactId>practica3-ear</artifactId>
+		<groupId>mx.certificatic.curso.ejb.practicas</groupId>
+		<version>1.0-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>jee-ejb</artifactId>
+	<packaging>ejb</packaging>
+
+
+	<dependencies>
+		<dependency>
+			<groupId>mx.certificatic.curso.ejb.practicas</groupId>
+			<artifactId>jee-ejb-api</artifactId>
+			<version>1.0-SNAPSHOT</version>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-ejb-plugin</artifactId>
+				<version>2.3</version>
+				<configuration>
+					<ejbVersion>3.1</ejbVersion>
+					<archive>
+						<manifest>
+							<addClasspath>true</addClasspath>
+						</manifest>
+					</archive>
+				</configuration>
+			</plugin>
+		</plugins>
+
+	</build>
+</project>
+
+```
+
+2) Clase Modelo
 
 ```java
 package mx.certificatic.ejb.practica3.model;
@@ -80,59 +127,8 @@ public class Person implements Serializable{
 }
 ```
 
-2) Vamos a agregar esta dependencia en el modulo jee-ejb
 
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-	<modelVersion>4.0.0</modelVersion>
-	<parent>
-		<artifactId>practica3-ear</artifactId>
-		<groupId>mx.certificatic.curso.ejb.practicas</groupId>
-		<version>1.0-SNAPSHOT</version>
-	</parent>
-
-	<artifactId>jee-ejb</artifactId>
-	<packaging>ejb</packaging>
-
-
-	<dependencies>
-		<dependency>
-			<groupId>mx.certificatic.curso.ejb.practicas</groupId>
-			<artifactId>jee-ejb-api</artifactId>
-			<version>1.0-SNAPSHOT</version>
-		</dependency>
-	</dependencies>
-
-	<build>
-		<plugins>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-ejb-plugin</artifactId>
-				<version>2.3</version>
-				<configuration>
-					<ejbVersion>3.1</ejbVersion>
-					<archive>
-						<manifest>
-							<addClasspath>true</addClasspath>
-						</manifest>
-					</archive>
-				</configuration>
-			</plugin>
-		</plugins>
-
-	</build>
-</project>
-
-```
-
-
-
-
-2) Ahora en el modulo jee-ejb  Crearemos un servicio con un ejb llamado PersonEJB (palomeamos interfaces)
-
-
+3) **En el módulo jee-ejb**  Crearemos un servicio con un ejb llamado PersonEJB (palomeamos interfaces)
 
 
 ```java
