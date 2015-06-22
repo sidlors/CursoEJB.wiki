@@ -3,6 +3,24 @@
 ![](http://snag.gy/jfV8j.jpg)
 
 _____________________________
+###Identidad
+
+Un cliente de alguna interface del bean puede testear A client of the stateful session bean business interface can determine if two business interface 
+references refer to the same session object by use of the equals method. 
+
+Un stateful session tiene  un único odentificador ue es asignado por el conteneddor al tiempo de que el objeto es creado . 
+For example, 
+
+@EJB Cart cart1;
+@EJB Cart cart2;
+...
+if (cart1.equals(cart1)) { // this test must return true
+...
+}
+...
+if (cart1.equals(cart2)) { // this test must return false
+...
+}
 
 ###_CallBacks_
 
