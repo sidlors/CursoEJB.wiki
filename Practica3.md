@@ -15,7 +15,7 @@ New Maven Module (Darle palomita en _create a simple project_) con el nombre:
 
 Damos finish
 
-2.- Vamos a agregar este modulo como dependencia al modulo ###jee-ejb
+2.- Vamos a agregar este modulo como dependencia al modulo **jee-ejb**
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
