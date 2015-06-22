@@ -101,7 +101,7 @@ public interface DLocal {
 }
  ```
 
-**El tipo de retorno de un método asincrónico debe ser void o Future<V>, siendo V el tipo del valor del resultado.**
+**El tipo de retorno de un método asincrónico debe ser void o Future\<V\>, siendo V el tipo del valor del resultado.**
 
 **Si se usa void, entonces el método no puede declarar excepciones.**
 
