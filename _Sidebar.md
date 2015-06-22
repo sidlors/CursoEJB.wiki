@@ -56,7 +56,7 @@
 ###Práctica 3
 
 * [Practica 3](Practica3#practica-3)
-    +[Llamadas Asincronas](Practica3#Asincrono)
+    + [Llamadas Asíncronas](Practica3#Asíncronas)
 
 ###Lección 6 Desarrollo de EJB Singleton
 
@@ -84,7 +84,7 @@
 ###Práctica 5
 
  * [Prerequisitos](Practica5)
-    + Nuestra BD
+    + [Nuestra BD](Practica5)
  * [Entity from Table](Practica5)
 
 
