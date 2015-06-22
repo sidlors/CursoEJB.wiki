@@ -123,7 +123,7 @@ java:global[/\<app-name\>]/\<module- name\>/\<bean-name\>
 La siguiente es la tabla que resume los elementos en la sintaxis general ([ejemplo](Practica2#cliente-remoto))
 
 
-java:\<type\>[/\<app-name\>]/\<module- name\>/\<bean-name\>
+java:\<type\>[/\<app-name\>]/\<module- name\>/\<bean-name\>!\<Fully-qualified-interface-name\>
 
 
 <table width="644" cellspacing="0" cellpadding="4" bordercolor="#000000" border="1">
