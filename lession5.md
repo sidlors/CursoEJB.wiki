@@ -31,3 +31,187 @@ EJB- Ciclo de vida de un Stateless
 * __@Remove__ solo existe con Stateful y se manda a llamar antes que  __@PreDestroy__
 
 ![](http://snag.gy/GH3wT.jpg)
+
+
+###Invocaciones asincrónicas
+
+Las invocaciones asincrónicas de métodos de un Session Bean es una de las características más interesantes de esta nueva versión. Puede utilizarse en todos los tipos de beans, en todas las vistas. Las especificación define que una invacación asincrónica tiene que retornar al cliente antes de que el contenedor entregue la invocación a la instancia del bean. Esto eleva la utilización de los Session Bean a un nuevo nivel, permitiendo que los desarrolladores se beneficien de invocaciones asincrónicas a los beans, lanzando así flujos de procesos en paralelo.
+
+Un método se marca como asincrónico usando la anotación Asynchronous, **la cual puede aplicarse a un método o a una clase**. Los siguientes ejemplos ilustran distintos casos de uso de esta anotación. El Bean A hace que todos sus métodos de negocio sean asincrónicos. El Singleton B define al método flushBy como asincrónico. Para el bean stateless C todos los métodos invocados desde su interfaz local Clocal son asincrónicos, pero si se invocan desde su interfaz remota son sincrónicos. Por lo tanto la invocación del mismo método puede comportarse diferente dependiendo de la interfaz que se utilice. Por último, el método flushBy del bean D se invoca de manera asincrónica cuando se lo accede a través de la interfaz local.
+
+###Bean A
+
+ ```java
+
+@Stateless
+@Asynchronous
+public class A { (...) }
+ 
+```
+
+###Bean B
+
+ ```java
+@Singleton
+public class B { 
+(...) 
+    @Asynchronous
+    public void flushBye() { (...) }
+(...)
+}
+ ```
+###Bean C Implementa 
+ ```java
+ 
+@Stateless
+public class C implements CLocal, CRemote { 
+ 
+    public void flushBye() { (...) }
+ 
+}
+
+ ```
+### Interface CLocal
+ ```java
+@Local
+@Asynchronous
+public interface CLocal { 
+    public void flushBye();
+} 
+
+###
+ ```java
+@Remote
+public interface CRemote { 
+    public void flushBye();
+} 
+ ```
+ ```java
+ 
+@Stateless
+public class D implements DLocal { (...) }
+ ```
+ ```java
+@Local
+public interface DLocal {
+(...) 
+    @Asynchronous
+    public void flushBye();
+(...)
+}
+ ```
+
+**El tipo de retorno de un método asincrónico debe ser void o Future<V>, siendo V el tipo del valor del resultado.**
+
+**Si se usa void, entonces el método no puede declarar excepciones.**
+
+La interfaz Future se agregó a Java 5 y brinda cuatro métodos:
+
+* cancel(boolean mayInterruptIfRunning) - intenta cancelar la ejecución del método asincrónico. El contenedor intentará cancelar la invocación si todavía no fue iniciada. Si la cancelación resulta exitosa el método devuelve true, sino false. El parámetro mayInterruptIfRunning controla, en caso de que no pueda detenerse la invocación, si el bean destino tiene visibilidad del pedido de cancelación del cliente.
+
+* get() - retorna el resultado del método cuando termina. Este método tiene dos versiones sobrecargadas, una que se bloquea hasta que termine la ejecución, y la otra que recibe un timeout como parámetro.
+
+* isCancelled() - indica si el método fue cancelado.
+
+* isDone() - indica si el método terminó exitosamente.
+
+La especificación indica que el contenedor debe proveer la clase AsyncResult, que consiste en una implementación de la interfaz Future que toma el valor de resultado como parámetro del constructor.
+
+ ```java
+@Asynchronous
+public Future<String> sayBye() {
+    String bye = executeLongQuery();
+    return new AsyncResult<String>(bye);
+}
+ ```
+ 
+El uso del tipo de retorno Future sólo tiene que ser visible desde el punto de vista del cliente. Entonces, si el método m sólo está definido como asincrónico en la interfaz, entonces sólo la declaración del método en la interfaz debe devolver Future, y la declaración en la clase del bean (o en cualquier interfaz de negocio) puede ser definida como tipo de retorno V.
+
+  ```java
+@Stateless
+public class ByeEJB implements ByeLocal, ByeRemote { 
+ 
+    public String sayBye() { (...) }
+ 
+}
+  ```
+
+ ```java
+@Local
+@Asynchronous
+public interface sayBye { 
+    public Future<String> flushBye();
+} 
+ ``` 
+
+ ```java
+@Remote
+public interface ByeRemote { 
+    public String sayBye();
+} 
+```
+
+La interfaz SessionContext está mejorada para incluir al método wasCancelCalled, el cual retorna true si el cliente invoca al método Future.cancel con el parámetro mayInterruptIfRunning en true.
+
+ ```java
+@Resource
+SessionContext ctx;
+ 
+@Asynchronous
+public Future<String> sayBye() {
+    String bye = executeFirstLongQuery();
+    if (!ctx.wasCancelCalled()){
+        bye += executeSecondLongQuery();
+    }
+    return new AsyncResult<String>(bye);
+}
+```
+
+Nótese que el método get de la interfaz Future declara una ExceutionException. Si el método asincrónico lanza una excepción de aplicación, entonces esta excepción se propagará al cliente a través de una ExecutionException. La excepción original estará disponible usando el método getCause.
+
+ ```java
+@Stateless
+public class ByeEJB implements ByeLocal { 
+ 
+    public String sayBye() throws MyException { 
+        throw new MyException();
+    }
+ 
+}
+```
+
+```java
+@Local
+@Asynchronous
+public interface ByeLocal { 
+    public Future<String> sayBye();
+} 
+```
+
+### Del Lado del cloente
+ ```java
+//Client
+@Stateless
+public class ClientEJB { 
+ 
+    @EJB
+    ByeLocal byeEjb;
+ 
+    public void invokeSayBye() { 
+        try {
+            Future<String> futStr = byeEjb.sayBye();
+        } catch(ExecutionException ee) {
+            String originalMsg = ee.getCause().getMessage();
+            System.out.println("Mensaje original del error:" + originalMsg);
+        }
+    }
+ 
+}
+``` 
+**El contexto de la transacción del cliente no se propaga a la ejecución del método asincrónico**. Por lo tanto podemos concluir que:
+
+Si el método m se define con transacción REQUIRED, entonces va a funcionar como REQUIRES_NEW.
+Si el método m se define con transacción MANDATORY, entonces siempre se lanzará una TransactionRequiredException.
+Si el método m se define con transacción SUPPORTS, entonces nunca va a ejecutarse en un contexto transaccional.
+En cuanto a la propagación de seguridad, la misma funciona igual que con métodos sincrónicos.
+
