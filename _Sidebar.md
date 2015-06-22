@@ -30,7 +30,7 @@
 ###Lección 4 Consumiendo Session Beans
 
 * [Posibles interfaces de un EJB](lession4#objetivos-a-cubrir)
-* [JNDI](lession4#objetivos-a-cubrir)
+* [JNDI](lession4#jndi)
 * [@Resource y @EJB](lession4#objetivos-a-cubrir)
 
 ###Práctica 2
