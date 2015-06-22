@@ -37,9 +37,8 @@ EJB- Ciclo de vida de un Stateless
 
 Las invocaciones asincrónicas de métodos de un Session Bean es una de las características más interesantes de esta nueva versión. Puede utilizarse en todos los tipos de beans, en todas las vistas. Las especificación define que una invacación asincrónica tiene que retornar al cliente antes de que el contenedor entregue la invocación a la instancia del bean. Esto eleva la utilización de los Session Bean a un nuevo nivel, permitiendo que los desarrolladores se beneficien de invocaciones asincrónicas a los beans, lanzando así flujos de procesos en paralelo.
 
-Un método se marca como asincrónico usando la anotación Asynchronous, **la cual puede aplicarse a un método o a una clase**. Los siguientes ejemplos ilustran distintos casos de uso de esta anotación. El Bean A hace que todos sus métodos de negocio sean asincrónicos. El Singleton B define al método flushBy como asincrónico. Para el bean stateless C todos los métodos invocados desde su interfaz local Clocal son asincrónicos, pero si se invocan desde su interfaz remota son sincrónicos. Por lo tanto la invocación del mismo método puede comportarse diferente dependiendo de la interfaz que se utilice. Por último, el método flushBy del bean D se invoca de manera asincrónica cuando se lo accede a través de la interfaz local.
+Un método se marca como asincrónico usando la anotación Asynchronous, **la cual puede aplicarse a un método o a una clase**. Los siguientes ejemplos ilustran distintos casos de uso de esta anotación. 
 
-###Stateless Bean A
 
  ```java
 
@@ -49,7 +48,7 @@ public class A { (...) }
  
 ```
 
-###Singleton Bean B
+El Bean A hace que todos sus métodos de negocio sean asincrónicos.
 
  ```java
 @Singleton
@@ -60,7 +59,10 @@ public class B {
 (...)
 }
  ```
-###Bean C Implementa  Clocal & CRemote
+
+ El Singleton B define al método flushBye como asincrónico.
+
+
 ```java
 @Stateless
 public class C implements CLocal, CRemote { 
@@ -84,7 +86,9 @@ public interface CRemote {
 } 
  ```
 
-###Stateless D 
+Para el bean stateless C todos los métodos invocados desde su interfaz local Clocal son asincrónicos, pero si se invocan desde su interfaz remota son sincrónicos. Por lo tanto la invocación del mismo método puede comportarse diferente dependiendo de la interfaz que se utilice
+
+
  ```java
  
 @Stateless
@@ -99,6 +103,11 @@ public interface DLocal {
 (...)
 }
  ```
+
+Por último, el método flushBy del bean D se invoca de manera asincrónica cuando se lo accede a través de la interfaz local.
+
+
+###Reglas
 
 **El tipo de retorno de un método asincrónico debe ser void o Future\<V\>, siendo V el tipo del valor del resultado.**
 
@@ -209,8 +218,8 @@ public class ClientEJB {
 ``` 
 **El contexto de la transacción del cliente no se propaga a la ejecución del método asincrónico**. Por lo tanto podemos concluir que:
 
-Si el método m se define con transacción REQUIRED, entonces va a funcionar como REQUIRES_NEW.
-Si el método m se define con transacción MANDATORY, entonces siempre se lanzará una TransactionRequiredException.
-Si el método m se define con transacción SUPPORTS, entonces nunca va a ejecutarse en un contexto transaccional.
+* Si el método m se define con transacción REQUIRED, entonces va a funcionar como REQUIRES_NEW.
+* Si el método m se define con transacción MANDATORY, entonces siempre se lanzará una TransactionRequiredException.
+* Si el método m se define con transacción SUPPORTS, entonces nunca va a ejecutarse en un contexto transaccional.
 En cuanto a la propagación de seguridad, la misma funciona igual que con métodos sincrónicos.
 
