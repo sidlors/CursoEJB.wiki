@@ -246,3 +246,18 @@ public class ClientEJB {
 * Si el método m se define con transacción MANDATORY, entonces siempre se lanzará una TransactionRequiredException.
 * Si el método m se define con transacción SUPPORTS, entonces nunca va a ejecutarse en un contexto transaccional.
 En cuanto a la propagación de seguridad, la misma funciona igual que con métodos sincrónicos.
+
+
+###Advanced Session Bean Configuration
+
+There are a number of different ways to explicitly provide configuration information:
+* Specify values for @Stateless, @Stateful or @Singletonannotation name-value pairs
+
+###Resumen del Capitulo
+
+1. EJB components run in an EJB container.
+2. The identity equality of session beans can be determined through the equals method.
+3. Session beans can receive notification of lifecycle transitions through lifecycle callbacks.
+4. A session facade can be created using JNDI or dependency injection.
+5. Session beans support asynchronous processing through the @Asynchronous annotation.
+6. Fine-grained control of an EJB can be performed using attributes or a deployment descriptor
