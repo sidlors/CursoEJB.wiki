@@ -3,6 +3,7 @@
 
 ![](http://snag.gy/jfV8j.jpg)
 
+______________________________________________________________
 ##Tipos de Contenedores
 
 Un contenedor EJB puede ser implementado de alguna de las siguientes formas:
@@ -11,7 +12,7 @@ Un contenedor EJB puede ser implementado de alguna de las siguientes formas:
 * EJB Lite: Una versión recortada para dar soporte a [Java EE profiles]()
 * Embeddable: Mínimo, pero útil para hacer pruebas unitarias([ejemplo]())
 
-
+______________________________________________________________
 ##Identidad
 
 Un cliente EJB de alguna interface del bean puede  determinar si dos interfaces hacen referencia al mismo objeto de sesion usando el metodo equals.
@@ -54,8 +55,8 @@ if (cart1.equals(cart2)) { // this test must return false
 
 *Stateful session bean references ... to different session bean instances will not have the same identity.*
 
-
-###Ciclo de Vida del un EJB
+______________________________________________________________
+###Ciclo de vida del un EJB
 
 Todo Session EJB tiene los siguientes estados durante la vida de la aplicación en el contenedor
 
@@ -66,12 +67,6 @@ Todo Session EJB tiene los siguientes estados durante la vida de la aplicación 
 business methods. 
 * Ready: A session bean transitions to the “ready” state after the @PostConstruct callback is executed and no exceptions occur. When a session bean is in the ready state, it can perform methods on behalf of the client, including participating in transactions.
 * @PreDestroycallback: When a stateless session bean transitions from the “ready” state to the “does not exist” state, its @PreDestroylifecycle callback is invoked
-
-
-
-###_CallBacks_
-
-_Callback_ es el mecanismo con el que cuenta el container para interceptar el ciclo de vida de los EJB's y asi informar, si se desea, al cliente acerca de los momentos en el ciclo de vida del ejb. La especificación EJB 3.1  nos provee de anotaciones para manejar los métodos que tienen esta tarea. el contenedor EJB Container  llama a estros métodos que podemos definir dentro del ejb mismo o si se prefiere en una clase separada
 
 ###Ciclo de Vida de un EJB Stateless
 
@@ -101,6 +96,9 @@ EJB- Ciclo de vida de un Stateless
 
 ![](http://snag.gy/GH3wT.jpg)
 
+###_CallBacks_
+
+_Callback_ es el mecanismo con el que cuenta el container para interceptar el ciclo de vida de los EJB's y asi informar, si se desea, al cliente acerca de los momentos en el ciclo de vida del ejb. La especificación EJB 3.1  nos provee de anotaciones para manejar los métodos que tienen esta tarea. el contenedor EJB Container  llama a estros métodos que podemos definir dentro del ejb mismo o si se prefiere en una clase separada
 
 ###Reglas Para definir Callbacks
 
@@ -110,10 +108,10 @@ La estructura para definir un callback es a siguiente
 
 *Callback methods can throw runtime exceptions*
 *Callback methods must not throw application exceptions*
+_________________________________________________________
+###Invocaciones asíncronas a un EJB
 
-###Invocaciones asincrónicas a un EJB
-
-Las invocaciones asincrónicas de métodos de un Session Bean es una de las características más interesantes de esta nueva versión. Puede utilizarse en todos los tipos de beans, en todas las vistas. Las especificación define que una invocación asincrónica tiene que retornar al cliente antes de que el contenedor entregue la invocación a la instancia del bean. Esto eleva la utilización de los Session Bean a un nuevo nivel, permitiendo que los desarrolladores se beneficien de invocaciones asincrónicas a los beans, lanzando así flujos de procesos en paralelo.
+Las invocaciones asíncronas de métodos de un Session Bean es una de las características más interesantes de esta nueva versión. Puede utilizarse en todos los tipos de beans, en todas las vistas. Las especificación define que una invocación asíncronas tiene que retornar al cliente antes de que el contenedor entregue la invocación a la instancia del bean. Esto eleva la utilización de los Session Bean a un nuevo nivel, permitiendo que los desarrolladores se beneficien de invocaciones asíncronas a los beans, lanzando así flujos de procesos en paralelo.
 
 Un método se marca como asincrónico usando la anotación Asynchronous, **la cual puede aplicarse a un método o a una clase**. 
 
