@@ -112,83 +112,28 @@ La estructura para definir un callback es a siguiente
 
 Las invocaciones asincrónicas de métodos de un Session Bean es una de las características más interesantes de esta nueva versión. Puede utilizarse en todos los tipos de beans, en todas las vistas. Las especificación define que una invocación asincrónica tiene que retornar al cliente antes de que el contenedor entregue la invocación a la instancia del bean. Esto eleva la utilización de los Session Bean a un nuevo nivel, permitiendo que los desarrolladores se beneficien de invocaciones asincrónicas a los beans, lanzando así flujos de procesos en paralelo.
 
-Un método se marca como asincrónico usando la anotación Asynchronous, **la cual puede aplicarse a un método o a una clase**. Los siguientes ejemplos ilustran distintos casos de uso de esta anotación. 
+Un método se marca como asincrónico usando la anotación Asynchronous, **la cual puede aplicarse a un método o a una clase**. 
 
+>Asynchronous methods are typically used for long-running operations, for processor-intensive 
+tasks, for background tasks, to increase application throughput, or to improve application 
+response time if the method invocation result is not required immediately
 
- ```java
-
-@Stateless
-@Asynchronous
-public class A { (...) }
- 
-```
-
-El Bean A hace que todos sus métodos de negocio sean asincrónicos.
-
- ```java
-@Singleton
-public class B { 
-(...) 
-    @Asynchronous
-    public void flushBye() { (...) }
-(...)
-}
- ```
-
- El Singleton B define al método flushBye como asincrónico.
-
-
-```java
-@Stateless
-public class C implements CLocal, CRemote { 
- 
-    public void flushBye() { (...) }
- 
-}
- ```
- ```java
-@Local
-@Asynchronous
-public interface CLocal { 
-    public void flushBye();
-} 
-
-
- ```java
-@Remote
-public interface CRemote { 
-    public void flushBye();
-} 
- ```
-
-Para el bean stateless C todos los métodos invocados desde su interfaz local Clocal son asincrónicos, pero si se invocan desde su interfaz remota son sincrónicos. Por lo tanto la invocación del mismo método puede comportarse diferente dependiendo de la interfaz que se utilice
-
-
- ```java
- 
-@Stateless
-public class D implements DLocal { (...) }
- ```
- ```java
-@Local
-public interface DLocal {
-(...) 
-    @Asynchronous
-    public void flushBye();
-(...)
-}
- ```
-
-Por último, el método flushBy del bean D se invoca de manera asincrónica cuando se lo accede a través de la interfaz local.
-
-
-
+Es posible que la invocación del mismo método puede comportarse diferente dependiendo de la interfaz que se utilice
 
 **El tipo de retorno de un método asincrónico debe ser void o Future\<V\>, siendo V el tipo del valor del resultado.**
 
 **Si se usa void, entonces el método no puede declarar excepciones.**
 
+En el caso de que el método en cuestión regrese algún objeto
+
+As part EJB 3.1, a utility class known as AsyncResult can be used to represent a Future.
+* The javax.ejb.AsyncResult<V> class is a concrete implementation of the 
+Future<V>interface provided as a helper class for returning asynchronous results
+
+
 ###Future Interface
+
+El uso del tipo de retorno Future sólo tiene que ser visible desde el punto de vista del cliente. Entonces, si el método m sólo está definido como asincrónico en la interfaz, entonces sólo la declaración del método en la interfaz debe devolver Future, y la declaración en la clase del bean (o en cualquier interfaz de negocio) puede ser definida como tipo de retorno V.
 
 La interfaz Future se agregó a Java 5 y brinda cuatro métodos:
 
@@ -211,7 +156,7 @@ public Future<String> sayBye() {
 }
  ```
  
-El uso del tipo de retorno Future sólo tiene que ser visible desde el punto de vista del cliente. Entonces, si el método m sólo está definido como asincrónico en la interfaz, entonces sólo la declaración del método en la interfaz debe devolver Future, y la declaración en la clase del bean (o en cualquier interfaz de negocio) puede ser definida como tipo de retorno V.
+
 
   ```java
 @Stateless
