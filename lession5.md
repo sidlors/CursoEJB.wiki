@@ -5,10 +5,11 @@
 
 ##Tipos de Contenedores
 
-An EJB container can be implemented as one of the following:
-* Full Implementation: A complete Java EE implementation
-* EJB Lite: A trimmed-down version to support Java EE profiles
-* Embeddable: Minimal, but useful for unit testing ([ejemplo]())
+Un contenedor EJB puede ser implementado de alguna de las siguientes formas:
+
+* EJB Full Implementation: Una  implementacion completa de Java EE
+* EJB Lite: Una versión recortada para dar soporte a [Java EE profiles]()
+* Embeddable: Mínimo, pero útil para hacer pruebas unitarias([ejemplo]())
 
 
 ##Identidad
@@ -31,7 +32,7 @@ if (cart1.equals(cart2)) { // this test must also return true
 ```
 ###Conclusión
 
-*All business object references of the same interface type for the same stateless session bean have the same object identity...*
+*Todos los objetos de negocio referencian la misma All business object references of the same interface type for the same stateless session bean have the same object identity...*
 
 
 ###Stateful Identity
@@ -58,7 +59,7 @@ if (cart1.equals(cart2)) { // this test must return false
 
 Todo Session EJB tiene los siguientes estados durante la vida de la aplicación en el contenedor
 
-* Does not exist: Un SB esta en estado de no existenia despues de que haya sido _deployado_ en el EJB Container pero antes de  but before an instance of the EJB object and session bean object have been created.
+* Does not exist: Un SB esta en estado de no existenia despues de que haya sido _deployado_ en el EJB Container pero antes de que una instania del EJB y el session bean haya sido creado.
 
 * Instantiation: Even though a session bean is a server-side extension of the client, the client is not directly responsible for instantiating the bean. After loading the bean’s class, the container invokes newInstanceon the class to perform the instantiation.
 * @PostConstruct callback: When a session bean transitions from the “instantiation” state to the “ready” state, it transitions through the @PostConstructphase. The @PostConstructlifecycle callback is invoked after the container performs its container-specific initialization of the bean and before the container executes any 
@@ -91,10 +92,11 @@ EJB- Ciclo de vida de un Stateless
 * PostConstruct
 * En el estado ready se pueden mandan a llamar los métodos del bean
 * PrePassivate
-* En el estado ready se pueden mandan a llamar los métodos del bean
 * PostActivate
 * __@Remove__ solo existe con Stateful y se manda a llamar antes que  __@PreDestroy__
 * PreDestroy
+
+**El metodo anotado con @Remove, debe ser publico, si se llama dos veces al mismo método se tendría la excepción javax.ejb.NoSuchEJBException**
 
 ![](http://snag.gy/GH3wT.jpg)
 
