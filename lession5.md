@@ -99,6 +99,15 @@ EJB- Ciclo de vida de un Stateless
 ![](http://snag.gy/GH3wT.jpg)
 
 
+###Reglas Para definir Callbacks
+
+La estructura para definir un callback es a siguiente
+
+  > @Annotation anyAccessModifier void methodName()
+
+*Callback methods can throw runtime exceptions*
+*Callback methods must not throw application exceptions*
+
 ###Invocaciones asincrónicas a un EJB
 
 Las invocaciones asincrónicas de métodos de un Session Bean es una de las características más interesantes de esta nueva versión. Puede utilizarse en todos los tipos de beans, en todas las vistas. Las especificación define que una invocación asincrónica tiene que retornar al cliente antes de que el contenedor entregue la invocación a la instancia del bean. Esto eleva la utilización de los Session Bean a un nuevo nivel, permitiendo que los desarrolladores se beneficien de invocaciones asincrónicas a los beans, lanzando así flujos de procesos en paralelo.
