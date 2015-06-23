@@ -70,7 +70,9 @@
 
 * [Practica 4](Practica4#practica-4)
 
-###Leccion 7  CDI
+###Leccion 7  JMS
+*[Objetivos](Lesson7)
+ 
 
 ###Leccion 8 JPA
 
