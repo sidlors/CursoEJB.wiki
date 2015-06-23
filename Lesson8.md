@@ -1,4 +1,34 @@
 ##JPA & Transactions
+Objetivos
+
+Después de completar esta lección, usted debería ser capaz de:
+* Describir el papel de Java Persistence API (JPA) en una aplicación Java EE
+* Definir Object-Relational Mapping (ORM) y cómo APP proporciona un marco para apoyar ORM
+* Utilice JPA para crear, leer, actualizar y eliminar entidades de base de datos (CRUD operations)
+* Crear y utilizar consultas en JPA
+
+##JPA
+
+###Ventajas de usar JPA 2.0
+
+
+* No es necesario para crear objetos de acceso a datos complejos (DAO).
+* La API le ayuda a gestionar las transacciones. Código que interactúa con cualquier 
+* Usted escribe basados en estándares base de datos relacional, liberándole de código específico del proveedor.
+* Usted puede evitar SQL y en su lugar utilizar un lenguaje de consulta que utiliza sus nombres y propiedades de la clase.
+* Puede usar y administrar POJOs.
+* Puede utilizar JPA para la persistencia en una aplicación de escritorio
+
+>- Se necesita un proveedor de JPA para utilizar la API de persistencia de Java.
+- Dos proveedores populares de JPA son EclipseLink e Hibernate
+___________________________________________
+###Caracteristicas de JPA
+
+![](http://snag.gy/HtQI0.jpg)
+
+
+_____________________________________
+##Transacciones
 
 Una Transacción representa un grupo de actividades que deberán ser realizadas como una sola unidad de trabajo, esto da a la transacción un "_valor binario_" ; exitoso si y solo si todos las actividades miembro del grupo son exitosas y si una de dichas operaciones miembro del grupo falla entonces la transacción completa sera fallida también. 
 
