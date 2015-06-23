@@ -62,11 +62,14 @@ Todo Session EJB tiene los siguientes estados durante la vida de la aplicación 
 
 * Does not exist: Un SB esta en estado de no existenia despues de que haya sido _deployado_ en el EJB Container pero antes de que una instania del EJB y el session bean haya sido creado.
 
-* Instantiation: Even though a session bean is a server-side extension of the client, the client is not directly responsible for instantiating the bean. After loading the bean’s class, the container invokes newInstanceon the class to perform the instantiation.
-* @PostConstruct callback: When a session bean transitions from the “instantiation” state to the “ready” state, it transitions through the @PostConstructphase. The @PostConstructlifecycle callback is invoked after the container performs its container-specific initialization of the bean and before the container executes any 
-business methods. 
-* Ready: A session bean transitions to the “ready” state after the @PostConstruct callback is executed and no exceptions occur. When a session bean is in the ready state, it can perform methods on behalf of the client, including participating in transactions.
-* @PreDestroycallback: When a stateless session bean transitions from the “ready” state to the “does not exist” state, its @PreDestroylifecycle callback is invoked
+* Instantiation: A pesar de que un SB es una extensión del lado del servidor para el cliente, el cliente no es directamente responsable de crear instancias. Después de cargar la clase del bean, el contenedor hace el new de la Instancia de la clase para llevar a cabo la creación de instancias.
+
+* @PostConstruct callback: Cuando un bean va la transiccion del estado _"Instantiation"_ a _"Ready"_, la llamada al método anotado con PostConstructphase es invocado por el contenedor. la llamada @PostConstruct se invoca después de que el contenedor realiza su inicialización del bean (*especifica de cada contenedor*) y antes de que el bean ejecute cualquiera de sus métodos de negocio.
+
+* Ready: La transiciones de un SB esta en estado "listo" después de la devolución del callBack @PostConstruct siempre que se ejecuta y **no se produzca excepciones**. Cuando un bean de sesión está en el estado listo, se puede realizar métodos del lado del cliente, incluyendo la participación en las transacciones.
+
+* @PreDestroy callback: Cuando un SB trasciende del estado _"Ready"_ a “does not exist” state su Metodo @PreDestroy  es invocado.
+
 
 ###Ciclo de Vida de un EJB Stateless
 
@@ -83,7 +86,6 @@ EJB- Ciclo de vida de un Stateless
 ###Ciclo de Vida de un EJB Stateful
 
 * El contenedor decide si lo remueve o lo crea dependiendo del pool de beans
-
 * PostConstruct
 * En el estado ready se pueden mandan a llamar los métodos del bean
 * PrePassivate
@@ -92,22 +94,20 @@ EJB- Ciclo de vida de un Stateless
 * PreDestroy
 
 **El metodo anotado con @Remove, debe ser publico, si se llama dos veces al mismo método se tendría la excepción javax.ejb.NoSuchEJBException**
-**The method with @Remove is the only lifecycle event handler method that is under the control of the client**
+
+**El método anotado con @Remove es el único método controlador de eventos del ciclo de vida que está bajo el control del cliente**
 
 ![](http://snag.gy/GH3wT.jpg)
 
-###_CallBacks_
-
-_Callback_ es el mecanismo con el que cuenta el container para interceptar el ciclo de vida de los EJB's y asi informar, si se desea, al cliente acerca de los momentos en el ciclo de vida del ejb. La especificación EJB 3.1  nos provee de anotaciones para manejar los métodos que tienen esta tarea. el contenedor EJB Container  llama a estros métodos que podemos definir dentro del ejb mismo o si se prefiere en una clase separada
 
 ###Reglas Para definir Callbacks
 
 La estructura para definir un callback es a siguiente
 
-  > @Annotation anyAccessModifier void methodName()
+  > @Annotation cualquierModificadorAcceso void nombreMetodo()
 
-*Callback methods can throw runtime exceptions*
-*Callback methods must not throw application exceptions*
+*Los métodos Callback pueden lanzar runtime exceptions*
+*Los métodos Callback no deben lanzar application exceptions*
 _________________________________________________________
 ###Invocaciones asíncronas a un EJB
 
@@ -115,9 +115,7 @@ Las invocaciones asíncronas de métodos de un Session Bean es una de las caract
 
 Un método se marca como asincrónico usando la anotación Asynchronous, **la cual puede aplicarse a un método o a una clase**. 
 
->Asynchronous methods are typically used for long-running operations, for processor-intensive 
-tasks, for background tasks, to increase application throughput, or to improve application 
-response time if the method invocation result is not required immediately
+>Métodos asíncronos se utilizan normalmente para operaciones de larga duración, para las tareas de uso intensivo del procesador, para las tareas de _back-end_, para mejorar _performance_ de aplicaciones, o para mejorar el tiempo de respuesta de la aplicación si el resultado invocación de método no se requiere de inmediato.
 
 Es posible que la invocación del mismo método puede comportarse diferente dependiendo de la interfaz que se utilice
 
@@ -127,9 +125,7 @@ Es posible que la invocación del mismo método puede comportarse diferente depe
 
 En el caso de que el método en cuestión regrese algún objeto
 
-As part EJB 3.1, a utility class known as AsyncResult can be used to represent a Future.
-* The javax.ejb.AsyncResult<V> class is a concrete implementation of the 
-Future<V>interface provided as a helper class for returning asynchronous results
+Como parte de EJB 3.1, una clase de utileria conocida como javax.ejb.AsyncResult<V> puede ser usada como la implementacion de la  interface Future<V> para regresar resultados asíncronos.
 
 
 ###Future Interface
@@ -156,18 +152,13 @@ public Future<String> sayBye() {
     return new AsyncResult<String>(bye);
 }
  ```
- 
-
 
   ```java
 @Stateless
 public class ByeEJB implements ByeLocal, ByeRemote { 
- 
     public String sayBye() { (...) }
- 
 }
   ```
-
  ```java
 @Local
 @Asynchronous
@@ -255,10 +246,8 @@ There are a number of different ways to explicitly provide configuration informa
 * Specify values for @Stateless, @Stateful or @Singletonannotation name-value pairs
 
 ###Resumen del Capitulo
-
-1. EJB components run in an EJB container.
-2. The identity equality of session beans can be determined through the equals method.
-3. Session beans can receive notification of lifecycle transitions through lifecycle callbacks.
-4. A session facade can be created using JNDI or dependency injection.
-5. Session beans support asynchronous processing through the @Asynchronous annotation.
-6. Fine-grained control of an EJB can be performed using attributes or a deployment descriptor
+1. Los componentes EJB  se ejecutan en un contenedor EJB. (Recuerda que hay varios tipos)
+2. La igualdad identidad de beans de sesión puede ser determinado a través del método de __equals__.
+3. Los beans de sesión pueden recibir notificación de las transiciones del ciclo de vida a través de callbacks asociadas a su ciclo de vida.
+4. Los beans de sesión apoyan el procesamiento asincrónico través de la anotaciónAsynchronous.
+5. Control fino de un EJB se puede realizar utilizando atributos o un descriptor de despliegue(ejb-.xml).
