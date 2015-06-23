@@ -97,6 +97,7 @@ EJB- Ciclo de vida de un Stateless
 * PreDestroy
 
 **El metodo anotado con @Remove, debe ser publico, si se llama dos veces al mismo método se tendría la excepción javax.ejb.NoSuchEJBException**
+**The method with @Remove is the only lifecycle event handler method that is under the control of the client**
 
 ![](http://snag.gy/GH3wT.jpg)
 
