@@ -247,6 +247,11 @@ public class DataLoaderBean implements DataLoaderLocal {
 En el ejemplo anterior, tenemos métodos para cargar datos de una recurso no transaccional como lo es un archivo del file system,  por lo tanto le hemos dado el atributo ‘Never’.
 
 
+###Restricciones
+
+![](http://snag.gy/gzQg2.jpg) 
+
+
 ###Bean Managed transactions in EJB 3.0
 
 Ahora veamos como se usa Bean Managed Transaccions (BMT) en el uso practico sigue habiendo escenarios donde el control explicito en el manejo de las transacciones se requiere a nivel aplicativo este control incluye iniciar una transacción, confirmar transacción en caso de éxito o realizar un _rollback_ en un escenario fallido.
@@ -328,7 +333,12 @@ It is important to understand the effect of exceptions when dealing with transac
 
 ###System Exception
 
-The default behaviour of the EJB Container is to rollback the transaction whenever a System exception occurs. Any Exception that is a subclass of RuntimeException or RemoteException will be classified and treated as a System exception. This is the default exception handling when the transaction is managed by the container. When a system error is encountered, the calling client will always perceive that exception as a instance of EJBException or RemoteException. However in the case of Bean managed transactions, it is upto the application as how to handle the system exception, though it is considered as a bad programming practice to catch a system exception and not performing a rollback. For example, consider the following code snippet
+![](http://snag.gy/jiFQt.jpg)
+
+
+El comportamiento predeterminado del EJB Container es hacer _rollback_ siempre que se produce una excepción de sistema. Cualquier excepción que es una subclase de RuntimeException o RemoteException será clasificado y tratado como una excepción del sistema. Este es el manejo por default de excepciones con las transacciones CMT. Cuando se encuentra un error en el sistema, el cliente siempre percibirá esa excepción como una instancia de EJBException o RemoteException. 
+
+Sin embargo en el caso de transacciones BMT, le corresponde a la aplicación la forma de como manejar la excepción del sistema, a pesar de que es considerado como una mala práctica de programación cachar una excepción del sistema y no realizar _rollback_.
 
 ```java
 @Resource
@@ -346,11 +356,16 @@ public void someBizMethod(){
 }
 ```
 
-In the above exception, even through NullPointerException is a system exception (because NullPointerException is an instance of RuntimeException), we are making a commit by calling the transaction’s commit() method.
+En la excepción anterior, aunque NullPointerException es una excepción del sistema (NullPointerException es una instancia de RuntimeException), estamos haciendo una confirmación llamando al método commit() de la transacción y eso es una pésima mal practica.
 
 ###Application Exception
 
-Application exceptions are generally thrown when the attempt is made to execute a business method results in an error because during the course of the execution it is identified that some business logic went wrong. For example, while performing money transfer between two accounts it is mandatory that sufficient funds have to be present in the source account. An application error can be thrown during the execution of this business method because of insufficient funds. By default when an application error is thrown, the container won’t rollback the transaction as opposed to System exceptions. Also the exception will be reached its client in its regular form, i.e unlike System exceptions, where the source of the exception will be wrapped as either EJBException or RemoteException.
+Excepciones de aplicación generalmente se tiran cuando se hizo el intento de ejecutar un método de negocio produce un error debido a que durante el curso de la ejecución se identifica que un poco de lógica de negocio que salió mal.
+De forma predeterminada, cuando se lanza un error de aplicación, el contenedor no deshacer la transacción en contraste con las excepciones del sistema. También se llegó a la excepción de su cliente en su forma regular, es decir, diferente de las excepciones del sistema, donde la fuente de la excepción será envuelto, ya sea como error EJBException o RemoteException.
+
+
+![](http://snag.gy/tvKNL.jpg)
+
 There can be cases where we want to make the transaction rollback for an application exception. In the case of a Bean managed transaction, this scenario is straight-forward, as the application has the control over the UserTransaction. Rolling the transaction would be as simple to call the method rollback(). However, in the case of the Container managed transactions, the situation becomes quite tricky and the annotation @ApplicationException comes to the rescue. For example, let us consider that in the example of money transfer, if sufficient amount is not available in the source account, then we want to throw a customized exception called InsufficientFundsException and also to rollback the transaction.
 
 
