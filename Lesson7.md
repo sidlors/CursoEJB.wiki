@@ -35,6 +35,6 @@ Para un servidor de aplicaciones que soportar la tecnología JMS, debe colocar l
 ![](http://snag.gy/jYmES.jpg)
 
 * Destinos: Estos son los puntos de distribución de mensajes. Destinos de recibir, mantener y distribuir mensajes. Destinos dividen en dos categorías: de _Queue_ (Cola) y _Topics_.
-- **Queue** de implementar el protocolo de mensajería punto a punto.
-- **Topics** implementan el protocolo de publicación / suscripción de mensajería.
-* fábricas de conexión: Estos son utilizados por un cliente de la API de JMS (cliente JMS) para crear un conexión a un destino API JMS (destino JMS). Fábricas de conexiones se dividen en dos Categorías: Colas y Topics
+**Queue** de implementar el protocolo de mensajería punto a punto.
+**Topics** implementan el protocolo de publicación / suscripción de mensajería.
+* Fábricas de conexión: Estos son utilizados por un cliente de la API de JMS (cliente JMS) para crear un conexión a un destino API JMS (destino JMS). Fábricas de conexiones se dividen en dos Categorías: Colas y Topics
