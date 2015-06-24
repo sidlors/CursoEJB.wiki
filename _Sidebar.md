@@ -57,6 +57,7 @@
 ###Práctica 3
 
 * [Practica 3](Practica3#practica-3)
+    + [Implementando Callbacks](Practica3#callbacks)
     + [Llamadas Asíncronas](Practica3#Asíncronas)
 
 ###Lección 6 Desarrollo de EJB Singleton
