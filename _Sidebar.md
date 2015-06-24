@@ -71,7 +71,9 @@
 * [Practica 4](Practica4#practica-4)
 
 ###Leccion 7  JMS
-*[Objetivos](Lesson7)
+* [Objetivos](Lesson7#objetivos)
+* [JMS](Lesson7#jms)
+* [Objetos Administrados en un JEE Application Server](Lesson7#objetivos-administrados)
  
 
 ###Leccion 8 JPA
