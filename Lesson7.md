@@ -38,6 +38,12 @@ Para un servidor de aplicaciones que soportar la tecnología JMS, debe colocar l
   + **Queue**  que implementa el protocolo de mensajería punto a punto.
   + **Topics** que implementan el protocolo de publicación / suscripción de mensajería.
 * Fábricas de conexión: Estos son utilizados por un cliente de la API de JMS (cliente JMS) para crear un conexión a un destino API JMS (destino JMS)
-  + ConnectionFactory
-  + QueueConnectionFactory
-  + TopicConnectionFactory
+  + ConnectionFactory: Esto funciona como una fábrica abstracta. En él se describen los tipos específicos de fábricas de conexiones en términos generalizados y unificadas.
+  + QueueConnectionFactory: Esto se utiliza para establecer una conexión física a un destino de cola que se encuentra en el sistema de mensajería.
+  + TopicConnectionFactory: Esto se utiliza para establecer una conexión física a un destino tema que se encuentra en el sistema de mensajería
+
+```java
+     @Resource(mappedName="jms/ConnectionFactory")
+     private ConnectionFactory connectionFactory;
+```
+
