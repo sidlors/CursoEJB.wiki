@@ -24,6 +24,17 @@ Cinco conceptos clave están involucrados en una solución de mensajería.
 
 ![](http://snag.gy/iBJS7.jpg)
 
-Roles de los participantes dentro del sistema de mensajeria
+Roles de los participantes dentro del sistema de mensajería
 ![](http://snag.gy/szFh4.jpg)
 
+Para un servidor de aplicaciones que soportar la tecnología JMS, debe colocar los objetos administrados
+(fábricas de conexiones, Queue y Topic) en el JNDI del servidor de aplicaciones. Utilice la herramienta administrativa suministrada por el servidor de aplicaciones para llevar a cabo esta tarea.
+
+###Objetos Administrados
+
+![](http://snag.gy/jYmES.jpg)
+
+* Destinos: Estos son los puntos de distribución de mensajes. Destinos de recibir, mantener y distribuir mensajes. Destinos dividen en dos categorías: de _Queue_ (Cola) y _Topics_.
+- **Queue** de implementar el protocolo de mensajería punto a punto.
+- **Topics** implementan el protocolo de publicación / suscripción de mensajería.
+* fábricas de conexión: Estos son utilizados por un cliente de la API de JMS (cliente JMS) para crear un conexión a un destino API JMS (destino JMS). Fábricas de conexiones se dividen en dos Categorías: Colas y Topics
