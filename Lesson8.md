@@ -274,39 +274,36 @@ public class BillPaymentBeanBean implements BillPaymentBeanLocal {
  
     public void payBill() throws Exception{
         try{
-
             userTransaction.begin();
- 
             provideBillDetailsInfo();
             identifyCustomerAccount();
             makeBillPayment();
             userTransaction.commit();
         }catch (IncorrectBillDetailsException exception){
             userTransaction.rollback();
-
         }catch (InvalidCustomerAccountException exception){
-
             userTransaction.rollback();
         }catch (PaymentException exception){
             userTransaction.rollback();
         }
-
     }
 
-    private void identifyCustomerAccount()
-        throws InvalidCustomerAccountException {
+    private void identifyCustomerAccount()throws InvalidCustomerAccountException {
     }
  
     private void makeBillPayment() throws PaymentException{
+
     }
 
-    private void provideBillDetailsInfo()
-        throws IncorrectBillDetailsException{
+    private void provideBillDetailsInfo() throws IncorrectBillDetailsException{
+
     }
 }
 ```
 
-@TransactionManagement(BEAN) le indica al contenedor que las transacciones seran manejadas por el Bean. The above example shows how to use BMT with the help of UserTransaction interface. UserTransaction provides a single entry point for managing bean managed transactions and to obtain a valid reference to this interface, the annotation @Resource can be used. This makes sure that the container populates the UserTransaction reference and makes it available. To signal the logical beginning of a transaction, the method begin() can be used. Similarly there are commit() and rollback() signaling that the transaction is successful or failure respectively. Note that in the above example case, whenever we encounter a exception scenario, we indicate that the transaction is a failure by calling the rollback() method. The code snippet for the related exception classes are given below.
+@TransactionManagement(BEAN) le indica al contenedor que las transacciones seran manejadas por el Bean. 
+
+El ejemplo anterior muestra cómo utilizar BMT con la ayuda de la interfaz UserTransaction. UserTransaction proporciona un único punto de entrada para la gestión de transacciones por bean  y para obtener una referencia válida a esta interfaz se usa la anotación @Resource. Para indicar el comienzo lógico de una transacción, el método begin () es llamado, del mismo modo hay commit () y rollback () indicando que la operación tiene éxito o el fracaso, respectivamente. Ten en cuenta que en el caso anterior, cada vez que nos encontramos con un escenario de excepción, se indica que la operación es un fracaso llamando al método rollback(). El fragmento de código para las clases de excepciones relacionadas se dan a continuación
 
 ```java
 package net.javabeat.articles.ejb.txnmgmt.bean;
@@ -329,7 +326,7 @@ public class PaymentException extends Exception{
 ```
 ###Handling Exceptions in EJB 3.0
 
-It is important to understand the effect of exceptions when dealing with transactional business methods. In the context of Enterprise beans, exceptions can be either classified as System Exception or Application Exception.
+Es importante entender el efecto de excepciones cuando se trata de métodos de negocio transaccionales. En el contexto de los granos de la empresa, las excepciones pueden clasificarse ya sea como excepción del sistema o de excepción de aplicación.
 
 ###System Exception
 
@@ -366,7 +363,7 @@ De forma predeterminada, cuando se lanza un error de aplicación, el contenedor 
 
 ![](http://snag.gy/tvKNL.jpg)
 
-There can be cases where we want to make the transaction rollback for an application exception. In the case of a Bean managed transaction, this scenario is straight-forward, as the application has the control over the UserTransaction. Rolling the transaction would be as simple to call the method rollback(). However, in the case of the Container managed transactions, the situation becomes quite tricky and the annotation @ApplicationException comes to the rescue. For example, let us consider that in the example of money transfer, if sufficient amount is not available in the source account, then we want to throw a customized exception called InsufficientFundsException and also to rollback the transaction.
+Puede haber casos en los que queremos hacer _rollback_ de transacciones para una excepción de aplicación. En el caso de una transacción gestionada Bean, este escenario es directa ya que la aplicación tiene el control sobre el Transacción con solo llamar al método rollback (). Sin embargo, CMT la situación se vuelve muy complicada y la anotación viene al rescate @ApplicationException. Por ejemplo, consideremos que en el ejemplo de la transferencia de dinero, si la cantidad suficiente no está disponible en la cuenta de origen, entonces queremos lanzar una excepción personalizada llamada InsufficientFundsException y también para _rollback_ a la transacción.
 
 
 ```java
@@ -430,7 +427,7 @@ public class ApplicationFacade implements ApplicationFacadeRemote {
     }
 }
 ```
-Note that the entity manager reference is injected by the container as it is annotated with @PersistenceContext annotation. If the persistent unit name is not specified as part of the annotation, then by default, the file name persistence.xml will be looked up for finding the persistence name. The contents of the persistence.xml is given below
+Tenga en cuenta que la referencia gestor de la entidad se inyecta por el contenedor, ya que se anota con la anotación @PersistenceContext . Si el nombre de la unidad persistente no se especifica como parte de la anotación, por default, se toma el archivo persistence.xml para encontrar el nombre de la persistencia. El contenido del persistence.xml es la siguiente
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -446,6 +443,4 @@ Note that the entity manager reference is injected by the container as it is ann
 </persistence>
 ```
 
-###Conclusion
-
-This article started by exploring the various techniques of managing transactions in an EJB environment – namely the Container Managed transactions and Bean managed transactions. The various transactional attributes that are applicable for contained managed transactions are given a healthier discussion under the section ‘Transactional attributes’. Also for easier understanding, many sample code snippets were presented for illustration. Then the article went on with discussing the usage the Bean managed transactions. Because it is essential to understand the impact of exception handling with respect to transactions, the final section of the article explained the exception handling mechanisms for System Exceptions and Application Exceptions.
+###Conclusión
