@@ -42,8 +42,34 @@ Para un servidor de aplicaciones que soportar la tecnología JMS, debe colocar l
   + QueueConnectionFactory: Esto se utiliza para establecer una conexión física a un destino de cola que se encuentra en el sistema de mensajería.
   + TopicConnectionFactory: Esto se utiliza para establecer una conexión física a un destino tema que se encuentra en el sistema de mensajería
 
+
+###La Receta
+
+1) Lookup Sobre JNDI ó Inyeccion por medio de @Resource
+
 ```java
      @Resource(mappedName="jms/ConnectionFactory")
      private ConnectionFactory connectionFactory;
 ```
+
+2) Usar el objecto ConnectionFactory para crear una conexión:
+
+```java
+@Resource(mappedName="jms/ConnectionFactory")
+private ConnectionFactory connectionFactory;
+Connection connection = 
+connectionFactory.createConnection()
+```
+
+###Clientes de mensajería
+
+
+Clientes JMS las aplicaciones que producen mensajes, consumen mensajes, o ambos.
+
+* JMS clientes envían mensajes hacia y recuperar mensajes de destinos.
+* Un cliente JMS que produce mensajes es conocido como un productor de mensajes.
+* Un cliente JMS que consume mensajes se conoce como un consumidor de mensajes.
+* Las interacciones entre un cliente de mensajería y el sistema de mensajería se realizan en el contexto de una sesión
+
+![](http://snag.gy/1LlXt.jpg)
 
