@@ -75,8 +75,9 @@
 * [JMS](Lesson7#jms)
 * [Objetos Administrados en un JEE Application Server](Lesson7#objetos-administrados)
  
+###Práctica 5
 
-###Leccion 8 JPA
+###Lección 8 JPA
 
 * [JPA & Transactions] (Lesson8#jpa--transactions)
    + [Requiered](Lesson8#required)
@@ -86,18 +87,20 @@
    + [Mandatory](Lesson8#mandatory)
    + [Never](Lesson8#never)
 
-###Práctica 5
-
-###Leccion 9 Timer Services
-
-* [Timer Services] (Lesson9)
-
-###Práctica
+###Práctica 6
 
  * [Prerequisitos](Practica5)
     + [Nuestra BD](Practica5)
  * [Entity from Table](Practica5)
 
+
+###Lección 9 Timer Services
+
+* [Timer Services] (Lesson9)
+
+###Práctica 7
+
+###Lección 10 Implementando Clases Interceptor  y Métodos
 
 [Bibliografía](bibliografía)
 
