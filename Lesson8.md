@@ -19,8 +19,8 @@ Después de completar esta lección, usted debería ser capaz de:
 * Puede usar y administrar POJOs.
 * Puede utilizar JPA para la persistencia en una aplicación de escritorio
 
->- Se necesita un proveedor de JPA para utilizar la API de persistencia de Java.
-- Dos proveedores populares de JPA son EclipseLink e Hibernate
+>Se necesita un proveedor de JPA para utilizar la API de persistencia de Java, dos populares proveedores de JPA son [Hibernate](http://hibernate.org/) y [EclipseLink](https://eclipse.org/eclipselink/)
+
 ___________________________________________
 ###Caracteristicas de JPA
 
