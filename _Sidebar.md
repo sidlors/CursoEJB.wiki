@@ -73,7 +73,7 @@
 ###Leccion 7  JMS
 * [Objetivos](Lesson7#objetivos)
 * [JMS](Lesson7#jms)
-* [Objetos Administrados en un JEE Application Server](Lesson7#objetivos-administrados)
+* [Objetos Administrados en un JEE Application Server](Lesson7#objetos-administrados)
  
 
 ###Leccion 8 JPA
