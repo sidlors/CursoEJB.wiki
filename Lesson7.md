@@ -75,3 +75,10 @@ Clientes JMS las aplicaciones que producen mensajes, consumen mensajes, o ambos.
 1. Los contenedores pueden crear un pool con varias instancias de Messege drive beans para dar servicio al mismo destino mensaje. 
 2. Las operaciones de estos casos son independientes el uno del otro. 
 3. Cuando un mensaje llega a un destino de mensaje, el contenedor escoge la siguiente instancia disponible asociado a ese destino al servicio del mensaje
+
+Los MDB **NO**
+
+* Tiene componente remoto o interfaces de componentes locales
+* Proporcionar componentes Java EE con una interfaz de cliente directo. Clientes de tecnología Java EE se comunican con un grano mediante el envío de un mensaje al destino (cola o tema) para el cual el grano es el objeto MessageListener.
+* Tener la identidad del cliente visible. Ellos no tienen cliente estado conversacional. son anónima a los clientes.
+* Participar en la transacción de un cliente porque no tienen ningún cliente. Transacción y seguridad contextos del remitente del mensaje no están disponibles a un bean controlado por mensajes. En consecuencia, beans controlados por mensajes deben iniciar su propia transacción y seguridad contexto
