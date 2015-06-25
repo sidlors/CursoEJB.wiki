@@ -7,7 +7,7 @@ Después de completar esta lección, usted debería ser capaz de:
 * Escriba un navegador cola de mensajes
 * Crear un consumidor synchronous message
 * Haga una lista de las capacidades y limitaciones de la empresa componentes como clientes de mensajería
-
+_________________
 ###JMS 
 
 • La API de JMS se compone de un conjunto de interfaces y clases.
@@ -27,7 +27,7 @@ Cinco conceptos clave están involucrados en una solución de mensajería.
 
 Para un servidor de aplicaciones que soportar la tecnología JMS, debe colocar los objetos administrados
 (fábricas de conexiones, Queue y Topic) en el JNDI del servidor de aplicaciones. Utilice la herramienta administrativa suministrada por el servidor de aplicaciones para llevar a cabo esta tarea.
-
+_________________
 ###Objetos Administrados
 
 ![](http://snag.gy/jYmES.jpg)
@@ -40,7 +40,7 @@ Para un servidor de aplicaciones que soportar la tecnología JMS, debe colocar l
   + QueueConnectionFactory: Esto se utiliza para establecer una conexión física a un destino de cola que se encuentra en el sistema de mensajería.
   + TopicConnectionFactory: Esto se utiliza para establecer una conexión física a un destino tema que se encuentra en el sistema de mensajería
 
-
+_________________
 ###La Receta
 
 1) Lookup Sobre JNDI ó Inyeccion por medio de @Resource
@@ -58,7 +58,7 @@ private ConnectionFactory connectionFactory;
 Connection connection = 
 connectionFactory.createConnection()
 ```
-
+_________________
 ###Clientes de mensajería
 
 
@@ -82,7 +82,17 @@ Los MDB **NO**
 * Proveen componentes Java EE con una interfaz de cliente directo. Clientes de tecnología Java EE se comunican con un grano mediante el envío de un mensaje al destino (cola o tema) para el cual el grano es el objeto MessageListener.
 * Ellos no tienen estado conversacional con el cliente. para los clientes ellos son anónima.
 * Participar en la transacción de un cliente porque no tienen ningún cliente. los contextos de transacción y seguridad del remitente del mensaje no están disponibles a un MDB. En consecuencia, los MDB deben iniciar su propia transacción y seguridad contexto.
-
+_________________
 ###Ciclo de vida
 
 ![](http://snag.gy/QTllx.jpg)
+
+
+_________________
+###Crear un MDB
+
+Para crear una clase bean controlado por mensajes, realizar los dos pasos siguientes:
+1. Implementar la clase del bean controlado por mensajes.
+2. Configure el bean controlado por mensajes.
+
+
