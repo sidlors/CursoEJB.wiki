@@ -81,6 +81,21 @@ El segundo argumento especifica el modo de acuse de recibo. Tres posibles métod
 * Session.CLIENT_ACKNOWLEDGE: Un cliente reconoce un mensaje llamando al mensaje reconocer método.
 * Session.DUPS_OK_ACKNOWLEDGE: Esta opción indica a la sesión de reconocer perezosamente la entrega de mensajes. Este modo se debe utilizar solamente por los consumidores que pueden tolerar mensajes duplicados.
 
+###Mensaje
+
+![](http://snag.gy/zEuhh.jpg)
+
+Las tres características siguientes se aplican a los mensajes:
+
+* El encabezado contiene información estándar para identificar y encaminar un mensaje.
+* Propiedades proporcionan un mecanismo para la clasificación de los mensajes.
+  - Las propiedades son pares nombre-valor.
+  - Puede configurar o leer el valor de cualquier propiedad.
+  - Se puede personalizar la lista de propiedades mediante la adición de un par nombre-valor.
+  - Propiedades permiten destinos para filtrar mensajes basándose en los valores de propiedad.
+  - Propiedades también proporcionan interoperabilidad con algunos proveedores de servicios de mensajes.
+* El cuerpo contiene el mensaje real en uno de varios formatos estándar
+
 _________________
 ###Clientes de mensajería
 
