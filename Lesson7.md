@@ -75,3 +75,7 @@ Clientes JMS las aplicaciones que producen mensajes, consumen mensajes, o ambos.
 
 ![](http://snag.gy/1LlXt.jpg)
 
+
+1. Los contenedores pueden crear un pool con varias instancias de Messege drive beans para dar servicio al mismo destino mensaje. 
+2. Las operaciones de estos casos son independientes el uno del otro. 
+3. Cuando un mensaje llega a un destino de mensaje, el contenedor escoge la siguiente instancia disponible asociado a ese destino al servicio del mensaje
