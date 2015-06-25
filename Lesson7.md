@@ -124,28 +124,9 @@ Clientes JMS las aplicaciones que producen mensajes, consumen mensajes, o ambos.
 
 ![](http://snag.gy/1LlXt.jpg)
 
-__________________________________________
+###Queue 
 
-
-
-Los MDB **NO**
-
-* Tiene componente remoto o interfaces de componentes locales
-* Proveen componentes Java EE con una interfaz de cliente directo. Clientes de tecnología Java EE se comunican con un grano mediante el envío de un mensaje al destino (cola o tema) para el cual el grano es el objeto MessageListener.
-* Ellos no tienen estado conversacional con el cliente. para los clientes ellos son anónima.
-* Participar en la transacción de un cliente porque no tienen ningún cliente. los contextos de transacción y seguridad del remitente del mensaje no están disponibles a un MDB. En consecuencia, los MDB deben iniciar su propia transacción y seguridad contexto.
-
-__________________________________________________________________________
-
-###Ciclo de vida
-
-![](http://snag.gy/QTllx.jpg)
-
-
-
-1. Los contenedores pueden crear un pool con varias instancias de Messege drive beans para dar servicio al mismo destino mensaje. 
-2. Las operaciones de estos casos son independientes el uno del otro. 
-3. Cuando un mensaje llega a un destino de mensaje, el contenedor escoge la siguiente instancia disponible asociado a ese destino al servicio del mensaje
+![](http://snag.gy/2QnUE.jpg)
 
 
 * Colas adoptan una estrategia de entrega persistente. 
@@ -167,7 +148,7 @@ Una cola de mensajes puede tener varios consumidores. Cuando un consumidor consu
 * La API de JMS apoya el concepto de un suscriptor duradero. Un topic retiene todos los mensajes de posterior entrega a los suscriptores inactivo duraderos
 
 
-_________________
+__________________________________________
 ###Crear un MDB
 
 Para crear una clase bean controlado por mensajes, realizar los dos pasos siguientes:
@@ -204,3 +185,23 @@ El bean controlado por mensajes será anotado con @MessageDriven.
  public void onMessage(Message inMessage) { }
  }
 ```
+
+Los MDB **NO**
+
+* Tiene componente remoto o interfaces de componentes locales
+* Proveen componentes Java EE con una interfaz de cliente directo. Clientes de tecnología Java EE se comunican con un grano mediante el envío de un mensaje al destino (cola o tema) para el cual el grano es el objeto MessageListener.
+* Ellos no tienen estado conversacional con el cliente. para los clientes ellos son anónima.
+* Participar en la transacción de un cliente porque no tienen ningún cliente. los contextos de transacción y seguridad del remitente del mensaje no están disponibles a un MDB. En consecuencia, los MDB deben iniciar su propia transacción y seguridad contexto.
+
+
+###Ciclo de vida
+
+![](http://snag.gy/QTllx.jpg)
+
+
+
+1. Los contenedores pueden crear un pool con varias instancias de Messege drive beans para dar servicio al mismo destino mensaje. 
+2. Las operaciones de estos casos son independientes el uno del otro. 
+3. Cuando un mensaje llega a un destino de mensaje, el contenedor escoge la siguiente instancia disponible asociado a ese destino al servicio del mensaje
+
+_________________
