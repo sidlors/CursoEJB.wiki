@@ -110,13 +110,24 @@ El bean controlado por mensajes será anotado con @MessageDriven.
 
 
 ```java
-package com.example;
-import javax.ejb.*;
-import javax.jms.*;
-@MessageDriven
-public class MDBExample implements MessageListener {
- public void onMessage(Message message) {
-         System.out.print("Consumed message.");
+ import javax.ejb.*;
+ import javax.jms.*;
+ import javax.annotation.*;
+
+ @MessageDriven(mappedName = "jms/myQueue", activationConfig = {
+               @ActivationConfigProperty(propertyName = "destinationType",
+               propertyValue = "javax.jms.Queue")
+ })
+ public class MessageBean {
+
+ @Resource private MessageDrivenContext mdc;
+
+ public MessageBean() { } // constructor
+
+ @PostConstruct void obtainResources() { }
+
+ @PreDestroy void releaseResources() { }
+
+ public void onMessage(Message inMessage) { }
  }
-}
 ```
