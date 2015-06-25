@@ -75,10 +75,11 @@ Session session = connection.createSession (falso,Session.AUTO_ACKNOWLEDGE);
 ```
 
 El primer argumento especificado en la llamada createSession denota si la sesión es tramitado. Si una sesión se tramita (verdadero), no se enviarán los mensajes hasta que cierre la sesión. Si la sesión no se tramita (falso), los mensajes se envían inmediatamente.
+
 El segundo argumento especifica el modo de acuse de recibo. Tres posibles métodos reconocer se puede utilizar para especificar cómo la sesión maneja mensaje de confirmación.
-   • Session.AUTO_ACKNOWLEDGE: La sesión reconoce automáticamente la recepción de un cliente de un mensaje o bien cuando el cliente ha regresado con éxito de una llamada para recibir o cuando el MessageListener devuelve correctamente.
-• Session.CLIENT_ACKNOWLEDGE: Un cliente reconoce un mensaje llamando al mensaje reconocer método.
-• Session.DUPS_OK_ACKNOWLEDGE: Esta opción indica a la sesión de reconocer perezosamente la entrega de mensajes. Este modo se debe utilizar solamente por los consumidores que pueden tolerar mensajes duplicados.
+   * Session.AUTO_ACKNOWLEDGE: La sesión reconoce automáticamente la recepción de un cliente de un mensaje o bien cuando el cliente ha regresado con éxito de una llamada para recibir o cuando el MessageListener devuelve correctamente.
+* Session.CLIENT_ACKNOWLEDGE: Un cliente reconoce un mensaje llamando al mensaje reconocer método.
+* Session.DUPS_OK_ACKNOWLEDGE: Esta opción indica a la sesión de reconocer perezosamente la entrega de mensajes. Este modo se debe utilizar solamente por los consumidores que pueden tolerar mensajes duplicados.
 
 _________________
 ###Clientes de mensajería
