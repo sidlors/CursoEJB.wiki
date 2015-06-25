@@ -45,7 +45,7 @@ _________________
 
 _________________
 
-###La Receta
+###La Receta para enviar mensajes
 
 1) Lookup Sobre JNDI ó Inyeccion por medio de @Resource
 
@@ -62,6 +62,24 @@ private ConnectionFactory connectionFactory;
 Connection connection = 
 connectionFactory.createConnection()
 ```
+
+3) Una sesión es un contexto de un único subproceso que se utiliza para producir y consumir mensajes.
+
+* Sesiones tienen una vida útil que encapsula la interacción entre:
+   - El productor de mensajes y el sistema de mensajería
+   - El consumidor de mensajes y el sistema de mensajería
+* Una sesión puede apoyar las operaciones transaccionales, lo que le permite agrupar un conjunto de mensaje envía o recibe como una operación atómica.
+* Después de crear un objeto de conexión, lo usa para crear una sesión:
+```java
+Session session = connection.createSession (falso,Session.AUTO_ACKNOWLEDGE);
+```
+
+El primer argumento especificado en la llamada createSession denota si la sesión es tramitado. Si una sesión se tramita (verdadero), no se enviarán los mensajes hasta que cierre la sesión. Si la sesión no se tramita (falso), los mensajes se envían inmediatamente.
+El segundo argumento especifica el modo de acuse de recibo. Tres posibles métodos reconocer se puede utilizar para especificar cómo la sesión maneja mensaje de confirmación.
+   • Session.AUTO_ACKNOWLEDGE: La sesión reconoce automáticamente la recepción de un cliente de un mensaje o bien cuando el cliente ha regresado con éxito de una llamada para recibir o cuando el MessageListener devuelve correctamente.
+• Session.CLIENT_ACKNOWLEDGE: Un cliente reconoce un mensaje llamando al mensaje reconocer método.
+• Session.DUPS_OK_ACKNOWLEDGE: Esta opción indica a la sesión de reconocer perezosamente la entrega de mensajes. Este modo se debe utilizar solamente por los consumidores que pueden tolerar mensajes duplicados.
+
 _________________
 ###Clientes de mensajería
 
