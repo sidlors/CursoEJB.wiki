@@ -100,5 +100,23 @@ _________________
 Para crear una clase bean controlado por mensajes, realizar los dos pasos siguientes:
 1. Implementar la clase del bean controlado por mensajes.
 2. Configure el bean controlado por mensajes.
+El bean controlado por mensajes será anotado con @MessageDriven.
+* Pasos para crear un bean controlado por mensajes:
+  + 1.Cree una clase que implementa la interfaz javax.jms.MessageListener.
+  + 2.La interface MessageListener  declara un solo método, **onMessage(Mensaje m)**. Este método es el método de "notificación" que JMS invoca.
+3. Opcionalmente, puede inyección por @Resource para obtener una instancia MessageDrivenContext.
+4. Incluir un constructor público  vacío sin argumentos.
+5. No definir un método finalize.
 
 
+```java
+package com.example;
+import javax.ejb.*;
+import javax.jms.*;
+@MessageDriven
+public class MDBExample implements MessageListener {
+ public void onMessage(Message message) {
+         System.out.print("Consumed message.");
+ }
+}
+```
