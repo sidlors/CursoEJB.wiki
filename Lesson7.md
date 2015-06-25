@@ -47,6 +47,9 @@ _________________
 
 ###La Receta para enviar mensajes a un destino
 
+
+![](http://snag.gy/kFSDe.jpg)
+
 1) Lookup Sobre JNDI ó Inyeccion por medio de @Resource para obtener una instancia _connectionFactory_
 
 ```java
@@ -120,6 +123,9 @@ Clientes JMS las aplicaciones que producen mensajes, consumen mensajes, o ambos.
 * Las interacciones entre un cliente de mensajería y el sistema de mensajería se realizan en el contexto de una sesión
 
 ![](http://snag.gy/1LlXt.jpg)
+
+__________________________________________
+
 
 
 Los MDB **NO**
