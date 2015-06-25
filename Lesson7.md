@@ -76,10 +76,6 @@ Clientes JMS las aplicaciones que producen mensajes, consumen mensajes, o ambos.
 ![](http://snag.gy/1LlXt.jpg)
 
 
-1. Los contenedores pueden crear un pool con varias instancias de Messege drive beans para dar servicio al mismo destino mensaje. 
-2. Las operaciones de estos casos son independientes el uno del otro. 
-3. Cuando un mensaje llega a un destino de mensaje, el contenedor escoge la siguiente instancia disponible asociado a ese destino al servicio del mensaje
-
 Los MDB **NO**
 
 * Tiene componente remoto o interfaces de componentes locales
@@ -92,6 +88,31 @@ __________________________________________________________________________
 ###Ciclo de vida
 
 ![](http://snag.gy/QTllx.jpg)
+
+
+
+1. Los contenedores pueden crear un pool con varias instancias de Messege drive beans para dar servicio al mismo destino mensaje. 
+2. Las operaciones de estos casos son independientes el uno del otro. 
+3. Cuando un mensaje llega a un destino de mensaje, el contenedor escoge la siguiente instancia disponible asociado a ese destino al servicio del mensaje
+
+
+* Colas adoptan una estrategia de entrega persistente. 
+  + Esto significa que un mensaje entregado a la cola será retenido en la cola hasta que se consume.
+  + La cola elimina un mensaje una vez que ha recibido el reconocimiento del éxito el procesamiento por parte del consumidor mensaje o una vez que el mensaje haya expirado.
+* No hay dependencias temporales entre el emisor y el receptor.
+  + Un receptor recibe todos los mensajes que se enviaron a la cola, incluso los que eran enviado antes de la creación del receptor.
+
+Una cola de mensajes puede tener varios consumidores. Cuando un consumidor consume un mensaje de la cola, el mensaje se marca como consumido. Otros consumidores no pueden consumir la misma mensaje después de que se consume por uno.
+
+###Topic Queue
+
+![](http://snag.gy/Mq2IC.jpg)
+
+* Un Topic puede tener varios consumidores. Normalmente hay una relación de uno a varios entre el mensaje y el consumidor. En otras palabras, cualquier mensaje solo será manejado por cero, uno, o muchos consumidores.
+* Los productores de mensajes publican mensajes a un topic.
+* El topic retiene los mensajes hasta que los mensajes se distribuyen a **todos** los consumidores.
+* Existe una dependencia temporal entre los editores y suscriptores. Es decir, los suscriptores no reciben los mensajes que se enviaron antes de su suscripción al tema o mientras que el abonado está inactiva.
+* La API de JMS apoya el concepto de un suscriptor duradero. Un topic retiene todos los mensajes de posterior entrega a los suscriptores inactivo duraderos
 
 
 _________________
