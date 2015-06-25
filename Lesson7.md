@@ -148,6 +148,53 @@ Una cola de mensajes puede tener varios consumidores. Cuando un consumidor consu
 * La API de JMS apoya el concepto de un suscriptor duradero. Un topic retiene todos los mensajes de posterior entrega a los suscriptores inactivo duraderos
 
 
+```java
+package com.example;
+
+import java.io.IOException;
+import javax.annotation.Resource;
+import javax.jms.*;
+import javax.servlet.*;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+
+ @WebServlet("/JMSAddServlet")
+ public class JMSAddServlet extends HttpServlet {
+	 
+			 @Resource(mappedName = "jms/myQueueFactory")
+			 javax.jms.QueueConnectionFactory queueConnectionFactory;
+			 @Resource(mappedName = "jms/myQueue")
+			 javax.jms.Queue queue;
+			 
+			 protected void processRequest(HttpServletRequest request, HttpServletResponse response)throws ServletException, IOException {
+
+					 String text = request.getParameter("text");
+					 try {
+						 Connection connection = 
+						 queueConnectionFactory.createConnection();
+						 Session session = connection.createSession(false,  Session.AUTO_ACKNOWLEDGE);
+
+						 TextMessage message = session.createTextMessage(text);
+						 MessageProducer producer = session.createProducer(queue);
+						 producer.send(message);
+
+						 producer.close();
+						 session.close();
+						 connection.close();
+						 response.sendRedirect("JMSListServlet");
+
+					 } catch (JMSException ex) {
+						 request.setAttribute("exception", ex);
+						 RequestDispatcher dispatcher = 
+						 request.getRequestDispatcher("jms_error.jsp");
+						 dispatcher.forward(request, response);
+					 }
+			 }
+ // doGet and doPost appear here ...
+ }
+```
+
+
 __________________________________________
 ###Crear un MDB
 
