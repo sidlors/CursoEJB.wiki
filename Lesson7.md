@@ -7,7 +7,8 @@ Después de completar esta lección, usted debería ser capaz de:
 * Escriba un navegador cola de mensajes
 * Crear un consumidor synchronous message
 * Haga una lista de las capacidades y limitaciones de la empresa componentes como clientes de mensajería
-_________________
+
+______________________________________
 
 ###JMS 
 
