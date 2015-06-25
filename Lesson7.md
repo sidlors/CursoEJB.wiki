@@ -79,6 +79,6 @@ Clientes JMS las aplicaciones que producen mensajes, consumen mensajes, o ambos.
 Los MDB **NO**
 
 * Tiene componente remoto o interfaces de componentes locales
-* Proporcionar componentes Java EE con una interfaz de cliente directo. Clientes de tecnología Java EE se comunican con un grano mediante el envío de un mensaje al destino (cola o tema) para el cual el grano es el objeto MessageListener.
-* Tener la identidad del cliente visible. Ellos no tienen cliente estado conversacional. son anónima a los clientes.
+* Proveen componentes Java EE con una interfaz de cliente directo. Clientes de tecnología Java EE se comunican con un grano mediante el envío de un mensaje al destino (cola o tema) para el cual el grano es el objeto MessageListener.
+* Ellos no tienen estado conversacional con el cliente. para los clientes ellos son anónima.
 * Participar en la transacción de un cliente porque no tienen ningún cliente. Transacción y seguridad contextos del remitente del mensaje no están disponibles a un bean controlado por mensajes. En consecuencia, beans controlados por mensajes deben iniciar su propia transacción y seguridad contexto
