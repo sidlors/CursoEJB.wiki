@@ -45,14 +45,26 @@ _________________
 
 _________________
 
-###La Receta para enviar mensajes
+###La Receta para enviar mensajes a un destino
 
-1) Lookup Sobre JNDI ó Inyeccion por medio de @Resource
+1) Lookup Sobre JNDI ó Inyeccion por medio de @Resource para obtener una instancia _connectionFactory_
 
 ```java
      @Resource(mappedName="jms/ConnectionFactory")
      private ConnectionFactory connectionFactory;
 ```
+
+Fábricas de conexión son utilizados por un cliente JMS para crear una conexión a un destino JMS Una conexión es una representación de una conexión física a la implementación de JMS subyacente. 
+* El API JMS define tres tipos de fábricas de conexiones: 
+  - ConnectionFactory Esto funciona como una fábrica abstracta. En él se describen los tipos específicos de
+fábricas de conexiones en términos generalizados y unificadas
+  - QueueConnectionFactory Esto se utiliza para establecer una conexión física a un destino de cola que se encuentra en el sistema de mensajería
+  - TopicConnectionFactory Esto se utiliza para establecer una conexión física a un destino tema que se encuentra en el sistema de mensajería
+
+Recuperar una fábrica de conexiones es tan simple como incluir la anotación para la inyección de dependencia.
+
+>@Resource(mappedName="jms/ConnectionFactory")
+private ConnectionFactory connectionFactory;
 
 2) Usar el objecto ConnectionFactory para crear una conexión:
 
