@@ -76,6 +76,8 @@
 * [JMS](Lesson7#jms)
 * [Objetos administrados en un JEE Application Server](Lesson7#objetos-administrados)
 * [Receta para enviar mensajes](Lesson7#la-receta-para-enviar-mensajes)
+
+
 ###Práctica 5
 
 ###Lección 8 JPA
