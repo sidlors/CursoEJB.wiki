@@ -8,6 +8,7 @@ Después de completar esta lección, usted debería ser capaz de:
 * Crear un consumidor synchronous message
 * Haga una lista de las capacidades y limitaciones de la empresa componentes como clientes de mensajería
 _________________
+
 ###JMS 
 
 • La API de JMS se compone de un conjunto de interfaces y clases.
@@ -28,6 +29,7 @@ Cinco conceptos clave están involucrados en una solución de mensajería.
 Para un servidor de aplicaciones que soportar la tecnología JMS, debe colocar los objetos administrados
 (fábricas de conexiones, Queue y Topic) en el JNDI del servidor de aplicaciones. Utilice la herramienta administrativa suministrada por el servidor de aplicaciones para llevar a cabo esta tarea.
 _________________
+
 ###Objetos Administrados
 
 ![](http://snag.gy/jYmES.jpg)
@@ -41,6 +43,7 @@ _________________
   + TopicConnectionFactory: Esto se utiliza para establecer una conexión física a un destino tema que se encuentra en el sistema de mensajería
 
 _________________
+
 ###La Receta
 
 1) Lookup Sobre JNDI ó Inyeccion por medio de @Resource
