@@ -22,11 +22,7 @@ Cinco conceptos clave están involucrados en una solución de mensajería.
 * Destino: Esto indica la ubicación de entrega para un mensaje.
 * consumidor de mensajes: Este es el destinatario final del mensaje
 
-###Flujo de un sistema de servicios de Mensajería
-
-![](http://snag.gy/iBJS7.jpg)
-
-Roles de los participantes dentro del sistema de mensajería
+###Roles de los participantes dentro del sistema de mensajería
 ![](http://snag.gy/szFh4.jpg)
 
 Para un servidor de aplicaciones que soportar la tecnología JMS, debe colocar los objetos administrados
