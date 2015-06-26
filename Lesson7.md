@@ -196,6 +196,16 @@ import javax.servlet.http.*;
 
 
 __________________________________________
+###MDB
+
+Son ejb`s que pueden **consumir** mensajes asíncronos.
+
+• La comunicación entre un cliente y un MDB siempre se produce mediante JMS.
+• JMS tiene muchas implementaciones: MQseries de IBM, Jboss MQ, sonicMQ.. etc. También se les llaman Brokers
+• JMS tiene dos subtipos de sistema de mensajes: Point-to-Point (P2P) y Publish-and-Subscribe.
+• JEE 6 implementa JMS 1.1
+
+
 ###Crear un MDB
 
 Para crear una clase bean controlado por mensajes, realizar los dos pasos siguientes:
