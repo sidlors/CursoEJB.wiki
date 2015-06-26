@@ -101,7 +101,7 @@ Singleton B no define cualquier estrategia de concurrencia, lo que significa que
 
 Singleton C utiliza bloqueos de lectura para todos los métodos. Lo mismo para singleton D, con la diferencia de que el método sayBye tendrá un bloqueo de escritura. Por último, singleton E hace uso de cerraduras de escritura a todos los métodos pertinentes, y cualquier cliente bloqueado recibirá una ConcurrentAccessTimeoutException después de estar en espera durante 10 segundos.
 
-
+```java
 @Singleton
 @ConcurrencyManagement(CONTAINER) 
 public class A { (...) }
@@ -125,6 +125,11 @@ public class D {
 public String sayBye() { (...) }
 (...)
  }
+
+@Singleton
+@AccessTimeout(10000)
+public class E { (...) }
+```
 
 Example:
 
@@ -196,10 +201,6 @@ public class SistemaDeLog {
 }
 ```
 
-
-@Singleton
-@AccessTimeout(10000)
-public class E { (...) }
 
 
 En caso de clustering, habrá una instancia del singleton por cada JVM donde la aplicación se despliega. Hasta EJB 3, cualquier excepción sistema lanzado por un EJB causaría la instancia respectiva a ser descartada. Esto no se aplica a Singletons, ya que deben permanecer activa hasta el cierre de la aplicación.
