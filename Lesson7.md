@@ -22,7 +22,7 @@ Cinco conceptos clave están involucrados en una solución de mensajería.
 
 * Sistema de Mensajería: Se trata de la entidad conocida a nivel mundial que se encarga de recibir y entregar mensajes. [Java Message Oriented Middleware (MOM)](https://en.wikipedia.org/wiki/Message_oriented_middleware)
 * [Mensaje](#mensaje): Un mensaje encapsula los datos que se pasa durante la comunicación.
-* [Los productores de mensajes](la-receta-para-enviar-mensajes-a-un-destino): Estas son las entidades en una solución de mensajería que generan mensajes.
+* [Los productores de mensajes](#la-receta-para-enviar-mensajes-a-un-destino): Estas son las entidades en una solución de mensajería que generan mensajes.
 * [Destino](#queue): Esto indica la ubicación de entrega para un mensaje.
 * [Consumidor de mensajes](#mdb): Este es el destinatario final del mensaje
 
