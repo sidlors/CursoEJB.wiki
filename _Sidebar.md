@@ -79,6 +79,9 @@
 
 
 ###Práctica 5
+* [Prerequisitos](Practica5)
+    + [Nuestra Factoy en GF](Practica5)
+
 
 ###Lección 8 JPA
 
@@ -92,9 +95,9 @@
 
 ###Práctica 6
 
- * [Prerequisitos](Practica5)
-    + [Nuestra BD](Practica5)
- * [Entity from Table](Practica5)
+ * [Prerequisitos](Practica6)
+    + [Nuestra BD](Practica6)
+ * [Entity from Table](Practica6)
 
 
 ###Lección 9 Timer Services
