@@ -200,10 +200,13 @@ __________________________________________
 
 Son ejb`s que pueden **consumir** mensajes asíncronos.
 
-• La comunicación entre un cliente y un MDB siempre se produce mediante JMS.
-• JMS tiene muchas implementaciones: MQseries de IBM, Jboss MQ, sonicMQ.. etc. También se les llaman Brokers
-• JMS tiene dos subtipos de sistema de mensajes: Point-to-Point (P2P) y Publish-and-Subscribe.
-• JEE 6 implementa JMS 1.1
+* La comunicación entre un cliente y un MDB siempre se produce mediante JMS.
+* JMS tiene muchas implementaciones: MQseries de IBM, Jboss MQ, sonicMQ.. etc. También se les llaman Brokers
+  + ![](http://ecx.images-amazon.com/images/I/41e3X4NNm1L._SY344_BO1,204,203,200_.jpg)
+  + ![](http://opensourcearchitect.co/shop/55-large_default/red-hat-jboss-a-mq.jpg)
+  + ![](http://bestning.com/Small%20Standard%20business%20htm/XMLEdge1.files/sonic_k.jpg)
+* JMS tiene dos subtipos de sistema de mensajes: Point-to-Point (P2P) y Publish-and-Subscribe.
+* JEE 6 implementa JMS 1.1
 
 
 ###Crear un MDB
