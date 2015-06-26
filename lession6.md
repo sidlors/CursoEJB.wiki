@@ -13,11 +13,11 @@
 
 Todos los beans de sesión experimentan las siguientes transiciones del ciclo de vida:
 
-• Does not exist
-• Instantiation
-• @PostConstructcallback
-• Ready
-• @PreDestroycallback
+* Does not exist
+* Instantiation
+* @PostConstructcallback
+* Ready
+* @PreDestroycallback
 
 
 La vida de un singleton empieza cuando el contenedor realiza su instanciacion (que no es otra cosa que instanciar, inyectar dependencia y ejecutar los callsbacks de PostContruct), el comportamiento por default el contenedor es decidir cada vez que se crea un singleton, pero el desarrollador puede forzar al contenedor para inicializar el singleton bean durante el inicio de la aplicación, mediante la anotación de inicio. Por otra parte, los permisos de anotación de inicio definir dependencias en otros granos únicos. El recipiente debe inicializar todos los singleton de inicio antes de comenzar a entregar todas las solicitudes de los clientes.
