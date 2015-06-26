@@ -130,78 +130,7 @@ public String sayBye() { (...) }
 @AccessTimeout(10000)
 public class E { (...) }
 ```
-
-Example:
-
-```java
-import java.io.FileWriter; 
-import java.io.IOException; 
-import java.text.SimpleDateFormat; 
-import java.util.Date; 
-import javax.annotation.PostConstruct; 
-import javax.annotation.PreDestroy; 
-import javax.ejb.Lock; 
-import javax.ejb.LockType; 
-import javax.ejb.Singleton; 
-
-@Singleton 
-public class SistemaDeLog { 
-    private FileWriter writer; 
-
-    private enum Nivel { 
-        DEBUG, INFO, ERROR 
-    } 
-
-    @PostConstruct 
-    protected void inicializar() throws IOException { 
-        writer = new FileWriter("aplicacion.log", true); 
-    } 
-     
-    @PreDestroy 
-    protected void detener() throws IOException { 
-        writer.flush(); 
-        writer.close(); 
-    } 
-
-    @Lock(LockType.WRITE) 
-    public void debug(String mensaje) { 
-        escribirMensajeEnArchivo(Nivel.DEBUG, mensaje); 
-    } 
-
-    @Lock(LockType.WRITE) 
-    public void info(String mensaje) { 
-        escribirMensajeEnArchivo(Nivel.INFO, mensaje); 
-    } 
-
-    @Lock(LockType.WRITE) 
-    public void error(String mensaje) { 
-        escribirMensajeEnArchivo(Nivel.ERROR, mensaje); 
-    } 
-
-    private void escribirMensajeEnArchivo(Nivel nivel, String mensaje) { 
-        String cabecera = generarCabecera(nivel); 
-        try { 
-            writer.write(cabecera + mensaje + "\n"); 
-        } catch (IOException ioe) { 
-            throw new RuntimeException(ioe); 
-        } 
-    } 
-     
-    private String generarCabecera(Nivel nivel) { 
-        String fechaMasHoraActual = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new Date()); 
-        StringBuilder cabecera = new StringBuilder(); 
-        cabecera.append("["); 
-        cabecera.append(nivel.name()); 
-        cabecera.append("] "); 
-        cabecera.append(fechaMasHoraActual); 
-        cabecera.append(" - "); 
-         
-        return cabecera.toString(); 
-    } 
-}
-```
-
-
+###Comentarios Arquitectonicos
 
 En caso de clustering, habrá una instancia del singleton por cada JVM donde la aplicación se despliega. Hasta EJB 3, cualquier excepción sistema lanzado por un EJB causaría la instancia respectiva a ser descartada. Esto no se aplica a Singletons, ya que deben permanecer activa hasta el cierre de la aplicación.
 
