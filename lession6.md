@@ -68,6 +68,10 @@ Las dependencias de inicio se consideran durante este proceso, es decir, si A de
 
 Un bean singleton mantiene el estado entre invocaciones de cliente, pero este estado no sobrevive apagado o un crash de la aplicación en el contenedor.
 
+Concurrencia se gestiona a través javax.ejb.ConcurrencyManagementannotation.
+* c oncurrencia gestionada por bean: javax.ejb.ConcurrencyManagementType.BEAN
+*  Concurrencia gestionada por contenedor: javax.ejb.ConcurrencyManagementType.CONTAINER
+
 Con el fin de hacer frente a las invocaciones de cliente simultáneas el desarrollador debe definir una estrategia de concurrencia. La especificación define dos enfoques:
 
 ###Container-managed concurrency (CMC)
@@ -89,19 +93,14 @@ Como de costumbre, el valor definido en el nivel de clase se aplica a todos los 
 
 Los clientes en espera esperarán indefinidamente, a menos que se utiliza la anotación AccessTimeout, que permite definir un tiempo máximo (en milisegundos) que un cliente va a esperar, lanzando una ConcurrentAccessTimeoutException tan pronto como se alcance el tiempo de espera.
 
-the container takes no intervention in managing concurrency, allowing concurrent access to the bean, and deferring client invocation synchronization to the developer. With BMCs it is legal to use synchronization primitives like synchronized and volatile in order to coordinate multiple threads from different clients.
-Most of the times CMC will be the choice. The container manages concurrency using locking metadata. Each method is associated to a read or a write lock. A read lock indicates that the method can be accessed by many concurrent invocations. A write lock indicates that the method can only be invoked by one client at a time.
+###Ejemplo
 
-By default the value of the locking attribute is write. This can be changed by using the Lock annotation, which can be applied to a class, a business interface, or to a method. As usual, the value defined at the class level applies to all relevant methods unless a method has its own annotation.
+Después se presenta una serie de ejemplos, que ilustran el uso de los granos únicos CMC. Singleton A se define explícitamente como CMC, aunque no es necesario debido a que es la estrategia de concurrencia predeterminada.
 
-Whenever a method with write locking has concurrent accesses, the container allows one of them to execute it and holds the other ones until the method becomes available. The clients on hold will wait indefinitely, unless the AccessTimeout annotation is used, which allows to define a maximum time (in milliseconds) that a client will wait, throwing a ConcurrentAccessTimeoutException as soon as the timeout is reached.
+Singleton B no define cualquier estrategia de concurrencia, lo que significa que es una CMC, y define que los métodos expuestos hacen uso de bloqueos de escritura. Al igual que ocurre con singleton A, B singleton no necesitaría el uso de la anotación Lock porque por defecto todos los CMC utilizan un bloqueo de escritura.
 
+Singleton C utiliza bloqueos de lectura para todos los métodos. Lo mismo para singleton D, con la diferencia de que el método sayBye tendrá un bloqueo de escritura. Por último, singleton E hace uso de cerraduras de escritura a todos los métodos pertinentes, y cualquier cliente bloqueado recibirá una ConcurrentAccessTimeoutException después de estar en espera durante 10 segundos.
 
-
-
-
-
-Following is presented a number of examples, illustrating the use of CMC singleton beans. Singleton A is explicitly defined as a CMC, even though it is not necessary because that is the default concurrency strategy. Singleton B does not define any concurrency strategy, which means that it is a CMC, and defines that the exposed methods make use of write locks. Like it happens with singleton A, singleton B would not need the use of the Lock annotation because by default all CMCs use a write lock. Singleton C uses read locks for all methods. The same for singleton D, with the difference that the method sayBye will have a write lock. Finally, singleton E makes use of write locks to all relevant methods, and any blocked client will get a ConcurrentAccessTimeoutException after being on hold for 10 seconds.
 
 @Singleton
 @ConcurrencyManagement(CONTAINER) 
