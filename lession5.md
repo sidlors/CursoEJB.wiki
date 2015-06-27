@@ -242,8 +242,41 @@ En cuanto a la propagación de seguridad, la misma funciona igual que con métod
 
 ###Advanced Session Bean Configuration
 
-There are a number of different ways to explicitly provide configuration information:
-* Specify values for @Stateless, @Stateful or @Singletonannotation name-value pairs
+Hay varias formas de configurar ejb de forma explicita
+
+* Por pares de nombre-valor en @Stateless, @Stateful or @Singletonannotation
+
+Ejemplo:
+
+```java
+@Stateful(name=”ShoppingCart”)
+public class ShoppingCartBean implements ShoppingCart {
+private float total;
+private List productCodes;
+public int someShoppingMethod(){...}
+```
+* Crear un archivo deployment descriptor (DD) con los componentes session  bean. ejb-jar.xml
+
+```xml
+ <ejb-jar>
+ <enterprise-beans>
+ <session>
+ <ejb-name>ReportBean</ejb-name>
+ <business-remote>services.Report</business-remote>
+ <ejb-class>services.ReportBean</ejb-class>
+ <session-type>Stateful</session-type>
+ <transaction-type>Container</transaction-type>
+ </session>
+ <!-- Deployment information for additional beans goes here-->
+ </enterprise-beans>
+
+ <assembly-descriptor>
+ <!-- Add assembly information here-->
+ </assembly-descriptor>
+ </ejb-jar>
+```
+
+* Configurar los bean usando consola administración
 
 ###Resumen del Capitulo
 1. Los componentes EJB  se ejecutan en un contenedor EJB. (Recuerda que hay varios tipos)
