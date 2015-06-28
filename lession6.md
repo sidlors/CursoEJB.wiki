@@ -69,7 +69,7 @@ Las dependencias de inicio se consideran durante este proceso, es decir, si A de
 Un bean singleton mantiene el estado entre invocaciones de cliente, pero este estado no sobrevive apagado o un crash de la aplicación en el contenedor.
 
 Concurrencia se gestiona a través javax.ejb.ConcurrencyManagementannotation.
-* c oncurrencia gestionada por bean: javax.ejb.ConcurrencyManagementType.BEAN
+*  Concurrencia gestionada por bean: javax.ejb.ConcurrencyManagementType.BEAN
 *  Concurrencia gestionada por contenedor: javax.ejb.ConcurrencyManagementType.CONTAINER
 
 Con el fin de hacer frente a las invocaciones de cliente simultáneas el desarrollador debe definir una estrategia de concurrencia. La especificación define dos enfoques:
