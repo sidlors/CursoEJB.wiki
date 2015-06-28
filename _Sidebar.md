@@ -49,7 +49,6 @@
 * [Identidades de los EJB's](lession5)
     + Stateless
     + Stateful
-    + Singleton
 * [Llamas Asíncronas a un EJB](lession5)
 * [Configuraciones avanzadas de los EJB's](lession5)
 
@@ -83,7 +82,7 @@
 
 ###Práctica 5
 * [Prerequisitos](Practica5)
-    + [Nuestra Factoy en GF](Practica5)
+    + [Nuestra Factory en GF](Practica5)
 
 
 ###Lección 8 JPA
