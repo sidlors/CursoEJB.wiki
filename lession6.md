@@ -3,9 +3,9 @@
 
 ###Uso
 
-* Estado tiene que ser compartida a través de la aplicación 
-* Una empresa solo grano necesita ser visitada por múltiples hilos simultáneamente 
-* La aplicación necesita un bean enterprise para realizar tareas sobre inicio de la aplicación y el apagado 
+* Cuando el estado tiene que ser compartido a través de la aplicación 
+* Cuando un bean necesita ser accedido por múltiples hilos simultáneamente
+* La aplicación necesita un Singleton Enterprise Bean para realizar tareas en el inicio de la aplicación y shoutdown 
 * El bean implementa un servicio web
 
 
