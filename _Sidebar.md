@@ -52,7 +52,7 @@
     + Singleton
 * [Llamas Asíncronas a un EJB](lession5)
 * [Configuraciones avanzadas de los EJB's](lession5)
-* [Singleton](lession5)
+
 
 ###Práctica 3
 
@@ -62,8 +62,11 @@
 
 ###Lección 6 Desarrollo de EJB Singleton
 
+* [Singleton Bean](lession6)
 * [Ciclo de vida](lession6)
 * [Estrategias de inicialización](lession6)
+  + Eager  -> @StartUp
+  * Lazy
 * [Identidad](lession6)
 * [Manejo de la concurrencia](lession6)
 
