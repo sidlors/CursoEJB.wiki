@@ -130,7 +130,7 @@ public String sayBye() { (...) }
 @AccessTimeout(10000)
 public class E { (...) }
 ```
-###Comentarios Arquitectonicos
+###Comentarios Arquitectónicos
 
 En caso de clustering, habrá una instancia del singleton por cada JVM donde la aplicación se despliega. Hasta EJB 3, cualquier excepción sistema lanzado por un EJB causaría la instancia respectiva a ser descartada. Esto no se aplica a Singletons, ya que deben permanecer activa hasta el cierre de la aplicación.
 
