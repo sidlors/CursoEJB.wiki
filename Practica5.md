@@ -82,3 +82,94 @@ public class TestQueueMdb implements MessageListener {
  }
 }
 ```
+
+In the @MessageDriven annotation you have to provide two activation properties, **destinationType** and **destination**. Also the mapped name property is where you will use the name of the resources to which the MDB is listening to.
+
+When this MDB is deployed in the Glassfish server, it will start listening to the TestQueue. As soon as a message arrives in the TestQueue, it will execute the onMessage method of this bean. In this method you can receive the message and process the message according to your requirements. For the simplicity, I am using the TextMessage, but you can use more complex message types exectly in the same way. Here I am simply extracting the text from the TextMessage object and printing it out to the console.
+
+Now we need to create a JMS Client that will send a message to this Queue to see this in action.
+
+###Producer Client
+
+```java
+package jms;
+ 
+import java.util.Properties;
+ 
+import javax.jms.Connection;
+import javax.jms.DeliveryMode;
+import javax.jms.MessageProducer;
+import javax.jms.Queue;
+import javax.jms.QueueConnectionFactory;
+import javax.jms.Session;
+import javax.jms.TextMessage;
+import javax.naming.Context;
+import javax.naming.InitialContext;
+ 
+public class TestJMSQueue {
+  
+ public static void main(String a[]) throws Exception {
+   
+  // Commands to create Queue 
+  // asadmin --port 4848 create-jms-resource --restype javax.jms.Queue TestQueue
+  // asadmin --port 4848 create-jms-resource --restype javax.jms.QueueConnectionFactory TestQueueConnectionFactory
+   
+  String msg = "Hello from remote JMS Client";
+   
+  TestJMSQueue test = new TestJMSQueue();
+   
+  System.out.println("==============================");
+  System.out.println("Sending message to Queue");
+  System.out.println("==============================");
+  System.out.println();
+  test.sendMessage2Queue(msg);
+  System.out.println();
+  System.out.println("==============================");
+  System.exit(0);
+ }
+  
+ private void sendMessage2Queue(String msg) throws Exception{
+   
+  // Provide the details of remote JMS Client
+  Properties props = new Properties();
+  props.put(Context.PROVIDER_URL, "mq://localhost:7676");
+   
+  // Create the initial context for remote JMS server
+  InitialContext cntxt = new InitialContext(props);
+  System.out.println("Context Created");
+   
+  // JNDI Lookup for QueueConnectionFactory in remote JMS Provider
+  QueueConnectionFactory qFactory = (QueueConnectionFactory)cntxt.lookup("TestQueueConnectionFactory");
+   
+  // Create a Connection from QueueConnectionFactory
+  Connection connection = qFactory.createConnection();
+  System.out.println("Connection established with JMS Provide ");
+   
+  // Initialise the communication session 
+  Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
+   
+  // Create the message
+  TextMessage message = session.createTextMessage();
+  message.setJMSDeliveryMode(DeliveryMode.NON_PERSISTENT);
+  message.setText(msg);
+   
+  // JNDI Lookup for the Queue in remote JMS Provider
+  Queue queue = (Queue)cntxt.lookup("TestQueue");
+   
+  // Create the MessageProducer for this communication 
+  // Session on the Queue we have
+  MessageProducer mp = session.createProducer(queue);
+   
+  // Send the message to Queue
+  mp.send(message);
+  System.out.println("Message Sent: " + msg);
+   
+  // Make sure all the resources are released 
+  mp.close();
+  session.close();
+  cntxt.close();
+   
+ }
+  
+}
+```
