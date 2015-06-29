@@ -21,14 +21,14 @@ Acabamos de crear una JMS Queue QueueConnectionFactory en nuestro Glassfish.
 1)  De nuestra practica 3 lo vamos a tomar como un nuevo arquetipo (ya tiene el modulo jee-api) 
 
 >$> C:\Users\juanmanuel\PracticasEJB\CursoEJB\05-AdvanceSB\practica3-ear
->$> mvn archetype:create-from-project -Darchetype.filteredExtensions=java
->$> cd target/generated-sources/archetype/
->$> mvn install
+$> mvn archetype:create-from-project -Darchetype.filteredExtensions=java
+$> cd target/generated-sources/archetype/
+$> mvn install
 
 Listo un arquetipo con el modulo jee-api ya esta creado
 
 >$> cd C:\Users\juanmanuel\PracticasEJB\CursoEJB\09-Messaging\
->$> mvn archetype:generate -DarchetypeCatalog=local
+$> mvn archetype:generate -DarchetypeCatalog=local
 
 Vamos a elegir la opcion 2, con los siguientes properties:
 
