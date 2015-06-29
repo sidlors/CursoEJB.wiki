@@ -273,9 +273,8 @@ asadmin> create-jms-resource --restype javax.jms.TopicConnectionFactory TestTopi
 Connector resource TestTopicConnectionFactory created.
 Command create-jms-resource executed successfully.
 asadmin>
-
+```
 Y comprobamos con el comando __list-jms-resources__
-
 
 ```
 asadmin> list-jms-resources
@@ -495,4 +494,3 @@ Message Sent: Hello from remote JMS Client
 y en el QBrowser
 
 8)  Hacemos un Redeploy del proyecto con los nuevos MDB Tipic
-
