@@ -61,7 +61,7 @@ Define value for property 'package':  mx.certificatic.curso.ejb.practicas: :
 2)  Ahora tenemos que crear un MDB que va a escuchar esta cola para cualquier mensaje entrante. Todo lo que necesitamos hacer es crear una clase que implemente _MessageListener_ e implementar el método _onMessage()_ de MessageListener. También es necesario utilizar la anotación _@MessageDriven_ con los properties que parametrizan  los recursos del que MDB está escuchando.
 
 ```java
-package mx.certificatic.curso.ejb.practica5.mdb;
+package mx.certificatic.curso.ejb.practica5.mdb.queue;
  
 import javax.ejb.ActivationConfigProperty;
 import javax.ejb.MessageDriven;
@@ -119,7 +119,7 @@ copiamos en dicho proyecto el siguiente código
 
 
 ```java
-package mx.certificatic.curso.ejb.practica5.jms.client;
+package mx.certificatic.curso.ejb.practica5.jms.client.producer.queue;
  
 import java.util.Properties;
  
@@ -255,4 +255,244 @@ Unos segundos despues del deploy un mensaje debemos ver en la consola de escritu
 >Información: Hello from remote JMS Client
 
 Y si regresamos a QBrowser El mensaje desapareció!!
+
+###Topic Queue
+
+
+Ahora vamos a ver cómo se transmiten los mensajes JMS a varios consumidores. Creación de un topic no es muy diferente a la creación de una Queue en Glassfish. 
+
+Repitiendo el mismo procedimiento que hicimos antes, ahora creamos un tema y un TopicConnectionFactory. Creación de recursos JMS Lo primero que tenemos que hacer es crear los recursos JMS en Glassfish. 
+
+Abrimos el símbolo del asadmin como se describe anteriormente y escriba los siguientes comandos para crear los recursos JMS, a continuación es el resultado de mi computadora cuando creé estos recursos.
+
+```
+asadmin> create-jms-resource --restype javax.jms.Topic TestTopic
+Administered object TestTopic created.
+Command create-jms-resource executed successfully.
+asadmin> create-jms-resource --restype javax.jms.TopicConnectionFactory TestTopicConnectionFactory
+Connector resource TestTopicConnectionFactory created.
+Command create-jms-resource executed successfully.
+asadmin>
+
+Y comprobamos con el comando __list-jms-resources__
+
+
+```
+asadmin> list-jms-resources
+TestQueue
+TestTopic
+TestQueueConnectionFactory
+TestTopicConnectionFactory
+Command list-jms-resources executed successfully.
+asadmin>
+```
+Ahora tenemos que crear un par de MDB que se suscriban a este topic de los mensajes transmitidos. Al igual que antes, todo lo que tiene que hacer es crear una clase que implementa MessageListener y reemplazar el método onMessage de MessageListener proporcionar su propia implementación. También es necesario utilizar la anotaciónMessageDriven que proporciona los detalles de los cuales los recursos del MDB está escuchando. 
+
+Ya que estamos experimentando con la emisión, donde puede haber múltiples oyentes, es mejor crear dos MDB para ilustrar el funcionamiento de un publicación-suscripción correctamente. 
+
+A continuación se muestra el código para los dos de las clases, en el fondo ambos son idénticos en realidad.
+
+```java
+package mx.certificatic.curso.ejb.practica5.mdb.topic;
+
+import javax.ejb.ActivationConfigProperty;
+import javax.ejb.MessageDriven;
+import javax.jms.Message;
+import javax.jms.MessageListener;
+import javax.jms.TextMessage;
+ 
+/**
+ * Message-Driven Bean implementation class for: TestTopicMdb1
+ */
+@MessageDriven(
+  activationConfig = { 
+    @ActivationConfigProperty(propertyName = "destinationType", propertyValue = "javax.jms.Topic"), 
+    @ActivationConfigProperty(propertyName = "destination", propertyValue = "TestTopic")}, 
+  mappedName = "TestTopic")
+public class TestTopicMdb1 implements MessageListener {
+ 
+ /**
+     * @see MessageListener#onMessage(Message)
+     */
+    public void onMessage(Message message) {
+      
+     try {
+   message.acknowledge();
+  } catch (Exception e) {
+   e.printStackTrace();
+  }
+      
+     TextMessage txtMessage = (TextMessage) message;
+      
+     try {
+   System.out.println("First Listener: " + txtMessage.getText());
+  } catch (Exception e) {
+   e.printStackTrace();
+  }
+    }
+ 
+}
+```
+
+El segundo es este:
+
+```java
+package mx.certificatic.curso.ejb.practica5.mdb.topic;
+import javax.ejb.ActivationConfigProperty;
+import javax.ejb.MessageDriven;
+import javax.jms.Message;
+import javax.jms.MessageListener;
+import javax.jms.TextMessage;
+ 
+/**
+ * Message-Driven Bean implementation class for: TestTopicMdb2
+ */
+@MessageDriven(
+  activationConfig = { 
+    @ActivationConfigProperty(propertyName = "destinationType", propertyValue = "javax.jms.Topic"), 
+    @ActivationConfigProperty(propertyName = "destination", propertyValue = "TestTopic")}, 
+  mappedName = "TestTopic")
+public class TestTopicMdb2 implements MessageListener {
+ 
+ /**
+     * @see MessageListener#onMessage(Message)
+     */
+    public void onMessage(Message message) {
+      
+     try {
+   message.acknowledge();
+  } catch (Exception e) {
+   e.printStackTrace();
+  }
+      
+     TextMessage txtMessage = (TextMessage) message;
+      
+     try {
+   System.out.println("Second Listener: " + txtMessage.getText());
+  } catch (Exception e) {
+   e.printStackTrace();
+  }
+    }
+ 
+}
+```
+
+En la anotación @MessageDriven tenemos que proporcionar dos propiedades de activación, destinoTipo y destino.
+
+También la propiedad de nombre asignado es donde se va a utilizar el nombre de los recursos a los que el MDB está escuchando. Cuando este BMD están desplegados en el servidor Glassfish, van a suscribirse a la TestTopic. Tan pronto como llega un mensaje en el TestTopic, van a ejecutar el método onMessage. Aquí estamos simplemente extrayendo el texto del objeto TextMessage e imprimiendolo en la consola. 
+
+###Producer Topic Msg
+
+Ahora tenemos que crear un cliente JMS que enviará un mensaje a este tema para ver esto en acción. en nuestro proyecto practica5-client  agregamos la siguiente clase
+
+
+```java
+
+package mx.certificatic.curso.ejb.practica5.jms.client.producer.topic;
+import java.util.Properties;
+ 
+import javax.jms.Connection;
+import javax.jms.DeliveryMode;
+import javax.jms.MessageProducer;
+import javax.jms.Session;
+import javax.jms.TextMessage;
+import javax.jms.Topic;
+import javax.jms.TopicConnectionFactory;
+import javax.naming.Context;
+import javax.naming.InitialContext;
+ 
+public class TestJMSTopic {
+  
+ public static void main(String a[]) throws Exception {
+   
+  // Commands to create Topic
+  // asadmin --port 4848 create-jms-resource --restype javax.jms.Topic TestTopic
+  // asadmin --port 4848 create-jms-resource --restype javax.jms.TopicConnectionFactory TestTopicConnectionFactory
+   
+  String msg = "Hello from remote JMS Client";
+   
+  TestJMSTopic test = new TestJMSTopic();
+   
+  System.out.println("==============================");
+  System.out.println("Publishig message to Topic");
+  System.out.println("==============================");
+  System.out.println();
+  test.sendMessage2Topic(msg);
+  System.out.println();
+  System.out.println("==============================");
+  System.exit(0);
+ }
+  
+  
+ private void sendMessage2Topic(String msg) throws Exception{
+   
+  // Provide the details of remote JMS Client
+  Properties props = new Properties();
+  props.put(Context.PROVIDER_URL, "mq://localhost:7676");
+   
+  // Create the initial context for remote JMS server
+  InitialContext cntxt = new InitialContext(props);
+  System.out.println("Context Created");
+   
+  // JNDI Lookup for TopicConnectionFactory in remote JMS Provider
+  TopicConnectionFactory qFactory = (TopicConnectionFactory)cntxt.lookup("TestTopicConnectionFactory");
+   
+   
+  // Create a Connection from TopicConnectionFactory
+  Connection connection = qFactory.createConnection();
+  System.out.println("Connection established with JMS Provide ");
+   
+  // Initialise the communication session 
+  Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
+   
+  // Create the message
+  TextMessage message = session.createTextMessage();
+  message.setJMSDeliveryMode(DeliveryMode.NON_PERSISTENT);
+  message.setText(msg);
+   
+  // JNDI Lookup for the Topic in remote JMS Provider
+  Topic topic = (Topic)cntxt.lookup("TestTopic");
+   
+  // Create the MessageProducer for this communication 
+  // Session on the Topic we have
+  MessageProducer mp = session.createProducer(topic);
+   
+  // Broadcast the message to Topic
+  mp.send(message);
+  System.out.println("Message Sent: " + msg);
+   
+  // Make sure all the resources are released 
+  mp.close();
+  session.close();
+  cntxt.close();
+ }
+}
+```
+Este cliente es más o menos igual que el cliente que escribimos para la comunicación a través de JMS MessageQueue. La única diferencia es que ahora tenemos una TopicConnectionFactory utilizando el nombre JNDI y lo enviamos a un topic. Así es como se transmite el mensaje Topic.
+
+Al correr la clase, tendremos una salida asi:
+
+```
+==============================
+Publishig message to Topic
+==============================
+
+Context Created
+jun 29, 2015 1:01:20 AM org.hibernate.validator.internal.util.Version <clinit>
+INFO: HV000001: Hibernate Validator 4.3.0.Final
+jun 29, 2015 1:01:21 AM com.sun.messaging.jms.ra.ResourceAdapter start
+INFORMACIÓN: MQJMSRA_RA1101: GlassFish MQ JMS Resource Adapter: Version:  4.5.2 Patch 1  (Build 3-d) Compile:  Thu Jun  7 10:46:15 PDT 2012
+jun 29, 2015 1:01:21 AM com.sun.messaging.jms.ra.ResourceAdapter start
+INFORMACIÓN: MQJMSRA_RA1101: GlassFish MQ JMS Resource Adapter starting: broker is REMOTE, connection mode is TCP
+jun 29, 2015 1:01:21 AM com.sun.messaging.jms.ra.ResourceAdapter start
+INFORMACIÓN: MQJMSRA_RA1101: GlassFish MQ JMS Resource Adapter Started:REMOTE
+Connection established with JMS Provide 
+Message Sent: Hello from remote JMS Client
+
+==============================
+```
+
+y en el QBrowser
+
+8)  Hacemos un Redeploy del proyecto con los nuevos MDB Tipic
 
