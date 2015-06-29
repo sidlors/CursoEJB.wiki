@@ -40,7 +40,8 @@ $> Define value for property 'groupId': : mx.certificatic.curso.ejb.practicas
 Define value for property 'artifactId': : practica5-jms
 Define value for property 'version':  1.0-SNAPSHOT: :
 Define value for property 'package':  mx.certificatic.curso.ejb.practicas: :
-``
+```
+
 ###MDB (Consumer-Client)
 
 
