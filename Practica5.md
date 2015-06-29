@@ -6,6 +6,7 @@ Glassfish tiene un proveedor [Open MQ](https://mq.java.net/)  integrado que prop
 
 0) Para esta practica sera necesario dar de alta los Objetos Administrados de JMS que vimos en la teoria, para ellos entramos ala consola de glassfish3  y ubicamos lo siguientes componentes
 
+Adicionalmente vamos a descargar ![QBrowser](http://sourceforge.net/projects/qbrowserv2/) una pequeña herramienta para monitoriar colas de mensajes en GF
 
 ###Consola de  administración de Glassfish
 
@@ -205,4 +206,34 @@ __________________________________________________
 >Haciendo uso de un MessageProducer de la cola enviamos un mensaje a esta cola. Después de enviar el mensaje es el momento para liberar los recursos.
 
 _________________________________________________________
+
+Corremos la clase con el main TestJMSQueue
+
+```java
+==============================
+Sending message to Queue
+==============================
+
+Context Created
+jun 29, 2015 12:22:19 AM org.hibernate.validator.internal.util.Version <clinit>
+INFO: HV000001: Hibernate Validator 4.3.0.Final
+jun 29, 2015 12:22:19 AM com.sun.messaging.jms.ra.ResourceAdapter start
+INFORMACIÓN: MQJMSRA_RA1101: GlassFish MQ JMS Resource Adapter: Version:  4.5.2 Patch 1  (Build 3-d) Compile:  Thu Jun  7 10:46:15 PDT 2012
+jun 29, 2015 12:22:19 AM com.sun.messaging.jms.ra.ResourceAdapter start
+INFORMACIÓN: MQJMSRA_RA1101: GlassFish MQ JMS Resource Adapter starting: broker is REMOTE, connection mode is TCP
+jun 29, 2015 12:22:19 AM com.sun.messaging.jms.ra.ResourceAdapter start
+INFORMACIÓN: MQJMSRA_RA1101: GlassFish MQ JMS Resource Adapter Started:REMOTE
+Connection established with JMS Provide 
+Message Sent: Hello from remote JMS Client
+
+==============================
+```
+
+5)  Abrimos QBrowser con la conexión a nuestro GlassFish
+
+![](http://snag.gy/WRxdv.jpg)
+
+6) Y ahora Vamos ha hacer un deploy de nuestra practica5-jms en Glassfish, para esto el mensaje ya esta en la cola y espera algun MDB que lo consuma.
+
+
 
