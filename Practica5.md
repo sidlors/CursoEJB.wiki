@@ -15,7 +15,7 @@ Adicionalmente vamos a descargar [QBrowser](http://sourceforge.net/projects/qbro
 Microsoft Windows [Version 6.1.7601]
 Copyright (c) 2009 Microsoft Corporation.  All rights reserved.
  
-C:\Users\raza.abidi>cd \glassfish\glassfish\bin
+C:\Users\user>cd \glassfish\glassfish\bin
  
 C:\glassfish\glassfish\bin>asadmin
 Use "exit" to exit and "help" for online help.
@@ -34,7 +34,7 @@ Acabamos de crear una JMS Queue QueueConnectionFactory en nuestro Glassfish.
 1)  De nuestra practica 3 lo vamos a tomar como un nuevo arquetipo (ya tiene el modulo jee-api) 
 
 ```
-$> C:\Users\juanmanuel\PracticasEJB\CursoEJB\05-AdvanceSB\practica3-ear
+$> C:\Users\user\PracticasEJB\CursoEJB\05-AdvanceSB\practica3-ear
 $> mvn archetype:create-from-project -Darchetype.filteredExtensions=java
 $> cd target/generated-sources/archetype/
 $> mvn install
@@ -240,10 +240,19 @@ Message Sent: Hello from remote JMS Client
 
 ==============================
 ```
+Esto indica que un mensaje fue entregado a la cola
+
+
 
 5)  Abrimos QBrowser con la conexión a nuestro GlassFish
 
 ![](http://snag.gy/WRxdv.jpg)
 
-6) Y ahora Vamos ha hacer un deploy de nuestra practica5-jms en Glassfish, para esto el mensaje ya esta en la cola y espera algun MDB que lo consuma.
+6) Y ahora Vamos ha hacer un deploy de nuestra practica5-jms en Glassfish, para esto el mensaje ya esta en la cola y espera algún MDB que lo consuma.
+
+
+Unos segundos despues del deploy un mensaje debemos ver en la consola de escritura de GF:
+>Información: Hello from remote JMS Client
+
+Y si regresamos a QBrowser El mensaje desapareció!!
 
