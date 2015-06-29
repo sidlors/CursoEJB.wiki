@@ -1,4 +1,4 @@
-##JMS on Glassfish with Standalone Client
+##JMS Glassfish con un cliente Standalone
 
 JMS en Glassfish con Standalone Client JMS en el servidor de aplicaciones GlassFish El Glassfish tiene un proveedor [Open MQ](https://mq.java.net/)  integrado que proporciona soporte de mensajería full para las aplicaciones desplegadas en Glassfish. Open MQ es un middleware orientado a mensajes completa e implementación de JMS.
 
