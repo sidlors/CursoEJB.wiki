@@ -95,10 +95,18 @@ Cuando se despliega estevMDB en el servidor Glassfish, este empezar a escuchar l
 
 ###Producer Client
 
-3)Ahora tenemos que crear un cliente JMS que enviará un mensaje a esta cola para ver esto en acción.
+3)  Ahora tenemos que crear un cliente JMS que enviará un mensaje a esta cola para ver esto en acción.
+
+
+Creamos un proyecto nuevo Maven, como el siguiente
+
+![](http://snag.gy/t5uO9.jpg)
+
+copiamos en dicho proyecto el siguiente código
+
 
 ```java
-package jms;
+package mx.certificatic.curso.ejb.practica5.jms.client;
  
 import java.util.Properties;
  
@@ -179,13 +187,23 @@ public class TestJMSQueue {
   
 }
 ```
+Y agregammos la libreria de glassfish
+
+![](http://snag.gy/rR3Y5.jpg)
 
 Este productor JMS utiliza JNDI para buscar los recursos JMS en el proveedor de JMS. 
 
-via properties pasado como parámetros al InitialContext proporcionamos la URL del proveedor de JMS con el nombre del servidor y el puerto en el que el proveedor de JMS escucha para las conexiones. 
+
+__________________________________________________
+
+>Via properties pasado como parámetros al InitialContext proporcionamos la URL del proveedor de JMS con el nombre del servidor y el puerto en el que el proveedor de JMS escucha para las conexiones. 
 
 Si el cliente JMS se ejecuta en la misma JVM como proveedor de JMS, entonces no hay necesidad de proporcionar propiedades adicionales al InitialContext y debería funcionar sin problemas. 
 
 Lo primero que tenemos que hacer es conseguir un QueueConnectionFactory utilizando el nombre JNDI y crear una conexión con el ConnectionFactory. Entonces tenemos que inicializar una sesión en la conexión, que es donde se especifica la transacción y acknowledgeMode para esta sesión, no estoy utilizando la transacción, por lo que es falso, y el modo de transacción es AUTO_ACKNOWLEDGE. Ahora usted puede crear un mensaje para esta sesión. Una vez que haya creado correctamente el mensaje JMS entonces usted necesita para enviarlo a un recurso. Una vez más es necesario utilizar la búsqueda JNDI para encontrar la cola. 
 
 Haciendo uso de un MessageProducer de la cola enviamos un mensaje a esta cola. Después de enviar el mensaje es el momento para liberar los recursos.
+
+_________________________________________________________
+
+
