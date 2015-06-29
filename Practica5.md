@@ -1,48 +1,24 @@
-##Preconfiguraciones
+##JMS on Glassfish with Standalone Client
 
-Para esta practica sera necesario dar de alta los Objetos Administrados de JMS que vimos en la teoria, para ellos entramos ala consola de glassfish3  y ubicamos lo siguientes componentes
+JMS en Glassfish con Standalone Client JMS en el servidor de aplicaciones GlassFish El Glassfish tiene un proveedor [Open MQ](https://mq.java.net/)  integrado que proporciona soporte de mensajería full para las aplicaciones desplegadas en Glassfish. Open MQ es un middleware orientado a mensajes completa e implementación de JMS.
 
-###
+###Preconfiguraciones
+
+0) Para esta practica sera necesario dar de alta los Objetos Administrados de JMS que vimos en la teoria, para ellos entramos ala consola de glassfish3  y ubicamos lo siguientes componentes
+
+
+###Consola de  administración de Glassfish
 
 ![](http://snag.gy/fV205.jpg)
 ![](http://snag.gy/WADse.jpg)
 ![](http://snag.gy/XN4Xq.jpg)
 ![](http://snag.gy/JDADB.jpg)
 
-
-JMS on Glassfish with Standalone Client
-
-JMS on Glassfish
-The Glassfish application server has an integrated JMS provider [Open MQ](https://mq.java.net/) providing full messaging support to any applications deployed on Glassfish. Open MQ is a complete message-oriented middleware and JMS implementation.
-
-Creating JMS Resources
-First thing that we need to do is to create the JMS resources in Glassfish. I find it easiest to use the AS Admin CLI to create the server resources. For that go to the Glassfish installation directory and type in asadmin, this will open the asadmin prompt. Type in the following commands to create the JMS Resources, below is the output from my computer when I created these resources and it is also showing how to open the ASAdmin prompt.
-
-```
-C:\glassfish\glassfish\bin>asadmin
-Use "exit" to exit and "help" for online help.
-asadmin> create-jms-resource --restype javax.jms.Queue TestQueue
-Administered object TestQueue created.
-Command create-jms-resource executed successfully.
-asadmin> create-jms-resource --restype javax.jms.QueueConnectionFactory TestQueueConnectionFactory
-Connector resource TestQueueConnectionFactory created.
-Command create-jms-resource executed successfully.
-asadmin>
-```
-The create-jms-resource command will create the resource for you and once the resources are created then you can execute the list-jms-resources command to see the existing resources in your server. Below is the output from list-jms-resources command in my system.
-
-```
-asadmin> list-jms-resources
-TestQueue
-TestQueueConnectionFactory
-Command list-jms-resources executed successfully.
-asadmin>
-```
-You have just created the JMS Queue and a QueueConnectionFactory in Glassfish. Now we need to create a MDB that will listen to this Queue for any incoming messages.
+Acabamos de crear una JMS Queue QueueConnectionFactory en nuestro Glassfish. 
 
 ###MDB Consumer Client
 
-All you need to do is to create a class that implements MessageListener and override the onMessage method of MessageListener to provide your own implementation. Also you need to use the @MessageDriven annotation that provides the details of which resource the MDB is listening to.
+1) Ahora tenemos que crear un MDB que va a escuchar esta cola para cualquier mensaje entrante. Todo lo que necesitamos hacer es crear una clase que implemente _MessageListener_ e implementar el método _onMessage()_ de MessageListener. También es necesario utilizar la anotación _@MessageDriven_ con los properties que parametrizan  los recursos del que MDB está escuchando.
 
 ```java
 package com.test.ejb.mdb;
@@ -85,13 +61,14 @@ public class TestQueueMdb implements MessageListener {
 }
 ```
 
-In the @MessageDriven annotation you have to provide two activation properties, **destinationType** and **destination**. Also the mapped name property is where you will use the name of the resources to which the MDB is listening to.
+En la anotación @MessageDriven tenemos que configurar 2 properties **destinationType** and **destination**, adicionalmente vamos a configurar la propiedad _mappedName_ en la que vamos a decirle a JNDI como vamos a llamar a este recurso.
 
-When this MDB is deployed in the Glassfish server, it will start listening to the TestQueue. As soon as a message arrives in the TestQueue, it will execute the onMessage method of this bean. In this method you can receive the message and process the message according to your requirements. For the simplicity, I am using the TextMessage, but you can use more complex message types exectly in the same way. Here I am simply extracting the text from the TextMessage object and printing it out to the console.
+Cuando se despliega estevMDB en el servidor Glassfish, este empezar a escuchar la testQueue. Tan pronto como llega un mensaje en el testQueue, ejecutará el método onMessage de este bean. En este método recibe el mensaje y procesa el mensaje. Ppr simplicidad, vamos usar el TextMessage, pero puede utilizar los tipos de mensajes que vimos en la leccion. simplemente extraemos el texto del objeto __TextMessage__ e imprimimos en la consola.
 
-Now we need to create a JMS Client that will send a message to this Queue to see this in action.
 
 ###Producer Client
+
+3)Ahora tenemos que crear un cliente JMS que enviará un mensaje a esta cola para ver esto en acción.
 
 ```java
 package jms;
@@ -175,3 +152,14 @@ public class TestJMSQueue {
   
 }
 ```
+
+Este productor JMS utiliza JNDI para buscar los recursos JMS en el proveedor de JMS. 
+
+via properties pasado como parámetros al InitialContext proporcionamos la URL del proveedor de JMS con el nombre del servidor y el puerto en el que el proveedor de JMS escucha para las conexiones. 
+
+Si el cliente JMS se ejecuta en la misma JVM como proveedor de JMS, entonces no hay necesidad de proporcionar propiedades adicionales al InitialContext y debería funcionar sin problemas. 
+
+Lo primero que tenemos que hacer es conseguir un QueueConnectionFactory utilizando el nombre JNDI y crear una conexión con el ConnectionFactory. Entonces tenemos que inicializar una sesión en la conexión, que es donde se especifica la transacción y acknowledgeMode para esta sesión, no estoy utilizando la transacción, por lo que es falso, y el modo de transacción es AUTO_ACKNOWLEDGE. Ahora usted puede crear un mensaje para esta sesión. Una vez que haya creado correctamente el mensaje JMS entonces usted necesita para enviarlo a un recurso. Una vez más es necesario utilizar la búsqueda JNDI para encontrar la cola. 
+
+Haciendo uso de un MessageProducer de la cola enviamos un mensaje a esta cola. Después de enviar el mensaje es el momento para liberar los recursos.
+
