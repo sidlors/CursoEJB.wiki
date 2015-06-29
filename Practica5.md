@@ -16,12 +16,35 @@ JMS en Glassfish con Standalone Client JMS en el servidor de aplicaciones GlassF
 
 Acabamos de crear una JMS Queue QueueConnectionFactory en nuestro Glassfish. 
 
-###MDB Consumer Client
+###Nuevo Arquetipo
 
-1) Ahora tenemos que crear un MDB que va a escuchar esta cola para cualquier mensaje entrante. Todo lo que necesitamos hacer es crear una clase que implemente _MessageListener_ e implementar el método _onMessage()_ de MessageListener. También es necesario utilizar la anotación _@MessageDriven_ con los properties que parametrizan  los recursos del que MDB está escuchando.
+1)  De nuestra practica 3 lo vamos a tomar como un nuevo arquetipo (ya tiene el modulo jee-api) 
+
+>$> C:\Users\juanmanuel\PracticasEJB\CursoEJB\05-AdvanceSB\practica3-ear
+>$> mvn archetype:create-from-project -Darchetype.filteredExtensions=java
+>$> cd target/generated-sources/archetype/
+>$> mvn install
+
+Listo un arquetipo con el modulo jee-api ya esta creado
+
+>$> cd C:\Users\juanmanuel\PracticasEJB\CursoEJB\09-Messaging\
+>$> mvn archetype:generate -DarchetypeCatalog=local
+
+Vamos a elegir la opcion 2, con los siguientes properties:
+
+
+>$> Define value for property 'groupId': : mx.certificatic.curso.ejb.practicas
+Define value for property 'artifactId': : practica5-jms
+Define value for property 'version':  1.0-SNAPSHOT: :
+Define value for property 'package':  mx.certificatic.curso.ejb.practicas: :
+
+###MDB (Consumer-Client)
+
+
+2)  Ahora tenemos que crear un MDB que va a escuchar esta cola para cualquier mensaje entrante. Todo lo que necesitamos hacer es crear una clase que implemente _MessageListener_ e implementar el método _onMessage()_ de MessageListener. También es necesario utilizar la anotación _@MessageDriven_ con los properties que parametrizan  los recursos del que MDB está escuchando.
 
 ```java
-package com.test.ejb.mdb;
+package mx.certificatic.curso.ejb.practica5.mdb;
  
 import javax.ejb.ActivationConfigProperty;
 import javax.ejb.MessageDriven;
@@ -162,4 +185,3 @@ Si el cliente JMS se ejecuta en la misma JVM como proveedor de JMS, entonces no 
 Lo primero que tenemos que hacer es conseguir un QueueConnectionFactory utilizando el nombre JNDI y crear una conexión con el ConnectionFactory. Entonces tenemos que inicializar una sesión en la conexión, que es donde se especifica la transacción y acknowledgeMode para esta sesión, no estoy utilizando la transacción, por lo que es falso, y el modo de transacción es AUTO_ACKNOWLEDGE. Ahora usted puede crear un mensaje para esta sesión. Una vez que haya creado correctamente el mensaje JMS entonces usted necesita para enviarlo a un recurso. Una vez más es necesario utilizar la búsqueda JNDI para encontrar la cola. 
 
 Haciendo uso de un MessageProducer de la cola enviamos un mensaje a esta cola. Después de enviar el mensaje es el momento para liberar los recursos.
-
