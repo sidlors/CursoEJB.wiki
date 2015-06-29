@@ -198,12 +198,11 @@ __________________________________________________
 
 >Via properties pasado como parámetros al InitialContext proporcionamos la URL del proveedor de JMS con el nombre del servidor y el puerto en el que el proveedor de JMS escucha para las conexiones. 
 
-Si el cliente JMS se ejecuta en la misma JVM como proveedor de JMS, entonces no hay necesidad de proporcionar propiedades adicionales al InitialContext y debería funcionar sin problemas. 
+>Si el cliente JMS se ejecuta en la misma JVM como proveedor de JMS, entonces no hay necesidad de proporcionar propiedades adicionales al InitialContext y debería funcionar sin problemas. 
 
-Lo primero que tenemos que hacer es conseguir un QueueConnectionFactory utilizando el nombre JNDI y crear una conexión con el ConnectionFactory. Entonces tenemos que inicializar una sesión en la conexión, que es donde se especifica la transacción y acknowledgeMode para esta sesión, no estoy utilizando la transacción, por lo que es falso, y el modo de transacción es AUTO_ACKNOWLEDGE. Ahora usted puede crear un mensaje para esta sesión. Una vez que haya creado correctamente el mensaje JMS entonces usted necesita para enviarlo a un recurso. Una vez más es necesario utilizar la búsqueda JNDI para encontrar la cola. 
+>Lo primero que tenemos que hacer es conseguir un QueueConnectionFactory utilizando el nombre JNDI y crear una conexión con el ConnectionFactory. Entonces tenemos que inicializar una sesión en la conexión, que es donde se especifica la transacción y acknowledgeMode para esta sesión, no estoy utilizando la transacción, por lo que es falso, y el modo de transacción es AUTO_ACKNOWLEDGE. Ahora usted puede crear un mensaje para esta sesión. Una vez que haya creado correctamente el mensaje JMS entonces usted necesita para enviarlo a un recurso. Una vez más es necesario utilizar la búsqueda JNDI para encontrar la cola. 
 
-Haciendo uso de un MessageProducer de la cola enviamos un mensaje a esta cola. Después de enviar el mensaje es el momento para liberar los recursos.
+>Haciendo uso de un MessageProducer de la cola enviamos un mensaje a esta cola. Después de enviar el mensaje es el momento para liberar los recursos.
 
 _________________________________________________________
-
 
