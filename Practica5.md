@@ -6,15 +6,27 @@ Glassfish tiene un proveedor [Open MQ](https://mq.java.net/)  integrado que prop
 
 0) Para esta practica sera necesario dar de alta los Objetos Administrados de JMS que vimos en la teoria, para ellos entramos ala consola de glassfish3  y ubicamos lo siguientes componentes
 
-Adicionalmente vamos a descargar ![QBrowser](http://sourceforge.net/projects/qbrowserv2/) una pequeña herramienta para monitoriar colas de mensajes en GF
+Adicionalmente vamos a descargar [QBrowser](http://sourceforge.net/projects/qbrowserv2/) una pequeña herramienta para monitoriar colas de mensajes en GF
 
 ###Consola de  administración de Glassfish
 
-![](http://snag.gy/fV205.jpg)
-![](http://snag.gy/WADse.jpg)
-![](http://snag.gy/XN4Xq.jpg)
-![](http://snag.gy/JDADB.jpg)
 
+```
+Microsoft Windows [Version 6.1.7601]
+Copyright (c) 2009 Microsoft Corporation.  All rights reserved.
+ 
+C:\Users\raza.abidi>cd \glassfish\glassfish\bin
+ 
+C:\glassfish\glassfish\bin>asadmin
+Use "exit" to exit and "help" for online help.
+asadmin> create-jms-resource --restype javax.jms.Queue TestQueue
+Administered object TestQueue created.
+Command create-jms-resource executed successfully.
+asadmin> create-jms-resource --restype javax.jms.QueueConnectionFactory TestQueueConnectionFactory
+Connector resource TestQueueConnectionFactory created.
+Command create-jms-resource executed successfully.
+asadmin>
+```
 Acabamos de crear una JMS Queue QueueConnectionFactory en nuestro Glassfish. 
 
 ###Nuevo Arquetipo
@@ -234,6 +246,4 @@ Message Sent: Hello from remote JMS Client
 ![](http://snag.gy/WRxdv.jpg)
 
 6) Y ahora Vamos ha hacer un deploy de nuestra practica5-jms en Glassfish, para esto el mensaje ya esta en la cola y espera algun MDB que lo consuma.
-
-
 
