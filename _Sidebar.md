@@ -115,3 +115,5 @@
 [Apéndice A](ApendiceA)
 
 [Apéndice C Anotaciones](ApendiceC)
+
+[Apéndice B ejemplo ejb-jar.xml](ApendiceB)
