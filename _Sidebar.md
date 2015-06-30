@@ -113,6 +113,8 @@
 [Bibliografía](bibliografía)
 
 [Apéndice A](ApendiceA)
+
 [Apéndice B ejemplo ejb-jar.xml](ApendiceB)
+
 [Apéndice C Anotaciones](ApendiceC)
 
