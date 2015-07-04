@@ -1,12 +1,38 @@
-### Timer-Service
+##Objetivos
+
+• Introducing Timer Services
+• Examining Types of Timers
+• Creating a Timer Object
+• Managing Timer Objects
+• Reviewing the Timer Service
+
+###Justificación
 
 Existen varias aplicaciones que tienen requerimientos guiados por el tiempo. Por mucho tiempo se ignoraron estas necesidades, forzando a los desarrolladores a utilizar soluciones no estándar como Quartz o Flux. EJB 2.1 introdujo el concepto de Timer Service, pero tenía varias limitaciones.
 
+
+### Timer-Service
+
+* Es un método que ejecuta una tarea cada cierto tiempo
+
+* Para implementar un «Time Service» se pueden utilizar en los beans: Steless Bean , Singleton, o MDB
+
+* Se puede crear un «Time Service» con implementando la interfaz **TimedObject** o utilizando las anotación
+
+![](http://snag.gy/n81YK.jpg)
+
+
+
+@Timeout y @Schedule
+
 Con EJB 3.1 la situación cambia para mejor. Hay dos formas de crear timers:
 
-Programáticamente, usando la interfaz TimerService ya existente. La interfaz fue mejorado desde la versión 2.1 para brindar más flexibilidad al crear timers.
-Declarativamente, usando anotaciones o en el descriptor de despliegue. De esta manera se puede definir un timer de manera estática para que sea creado automáticamente durante el inicio de la aplicación.
-La anotación Schedule se utiliza para crear un timer de forma automática, y toma como parámetro el timeout correspondiente a la ejecución. Esta anotación se aplica al método que será utilizado como callback del timeout. En el siguiente ejemplo se definen dos timers, uno que expira cada lunes a la medianoche y el otro que expira el último día de cada mes.
+  1. Programáticamente, usando la interfaz TimerService ya existente. La interfaz fue mejorado desde la versión 2.1 para brindar más flexibilidad al crear timers.
+  
+  2. Declarativamente, usando anotaciones o en el descriptor de despliegue. De esta manera se puede definir un timer de manera estática para que sea creado automáticamente durante el inicio de la aplicación.
+
+
+La anotación @Schedule se utiliza para crear un timer de forma automática, y toma como parámetro el timeout correspondiente a la ejecución. Esta anotación se aplica al método que será utilizado como callback del timeout. En el siguiente ejemplo se definen dos timers, uno que expira cada lunes a la medianoche y el otro que expira el último día de cada mes.
 
 ```java
 @Stateless
@@ -36,13 +62,15 @@ public class MealEJB {
 }
 ```
 
-Tanto los timers automáticos como programáticos pueden ser persistentes (predeterminado) o no-persistentes. Los timers no-persistentes no sobreviven a un apagado de la aplicación o una caida del contenenedor. La persistencia puede definirse usando el atributo persistente de la anotación, o pasando la clase TimerConfig como parámetro del método createTimer en la interfaz TimerService. Se mejoró a la interfaz Timer para incluir el método isPersistent.
+Tanto los timers automáticos como programáticos pueden ser persistentes (predeterminado) o no-persistentes. Los timers 
+  * No-persistentes no sobreviven a un apagado de la aplicación o una caida del contenenedor.
+  * La persistencia puede definirse usando el atributo persistente de la anotación, o pasando la clase TimerConfig como parámetro del método createTimer en la interfaz TimerService. Se mejoró a la interfaz Timer para incluir el método isPersistent.
 
-Cada anotación Schedule para los timers persistentes se corresponde con un único timer, sin importar la cantidad de JVM sobre las cuales está distribuida la aplicación. Esto tiene un impacto importante sobre cómo se usan los timers en un ambiente con clusters. Supongamos que una aplicación necesita mantener un timer activo apuntando al siguiente evento activo. El timer se actualiza a medida que aparecen nuevos eventos. Antes de EJB 3.1 esto era relativamente facil de lograr usando el TimerService, a menos que la aplicación estuviera desplegada en más de una JVM. En ese caso, cuando un timer se creataba en una JVM no era visible en el resto de las JVMs. Esto significaba que debía adoptarse alguna estrategia para hacer visible al timer a las otras JVMs. Y hacer esto ocasionaba que el código tomara conocimiento del entorno en donde era desplegado, lo cual es una mala práctica. Con EJB 3.1 el desarrollador no tiene que preocuparse si la aplicación se despliegue en muchas JVM, ya que la coordinación la realiza el contenedor.
+Cada anotación Schedule para los timers persistentes se corresponde con un único timer, sin importar la cantidad de JVM sobre las cuales está distribuida la aplicación. Esto tiene un impacto importante sobre cómo se usan los timers en un ambiente con clusters. Supongamos que una aplicación necesita mantener un timer activo apuntando al siguiente evento activo. El timer se actualiza a medida que aparecen nuevos eventos. Antes de EJB 3.1 esto era relativamente fácil de lograr usando el TimerService, a menos que la aplicación estuviera desplegada en más de una JVM. En ese caso, cuando un timer se creataba en una JVM no era visible en el resto de las JVMs. Esto significaba que debía adoptarse alguna estrategia para hacer visible al timer a las otras JVMs. Y hacer esto ocasionaba que el código tomara conocimiento del entorno en donde era desplegado, lo cual es una mala práctica. **Con EJB 3.1 el desarrollador no tiene que preocuparse si la aplicación se despliegue en muchas JVM, ya que la coordinación la realiza el contenedor.**
 
 Un timer no-persistente creado automáticamente obtiene un timer nuevo creado para cada JVM sobre el contenedor que está desplegado.
 
-La firma del método callback de timeout puede ser alguno de los siguientes: void (Timer timer) o void ().
+**La firma del método callback de timeout puede ser alguno de los siguientes: void (Timer timer) o void ().**
 
 En cuanto al timer en si mismo hubo muchas mejoras. La expresión de timeout utiliza una sintaxis similar al del comando UNIX cron. Hay ocho atributos que pueden usarse en estas expresiones:
 
@@ -262,4 +290,5 @@ Aquí unos Ejemplos de la sintaxis:
 //Cada 5 minutos de todas las horas, comenzando a las 3pm
 @Schedule(minute = "*/5", hour = "15/1")
 ```
+
 
