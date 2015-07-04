@@ -115,8 +115,7 @@ Las tres características siguientes se aplican a los mensajes:
   - Propiedades también proporcionan interoperabilidad con algunos proveedores de servicios de mensajes.
 * El cuerpo contiene el mensaje real en uno de varios formatos estándar
 
->**Buenas Practicas** Se recomienda que se envié un JSON en String para mejorar el rendimiento 
->Cuidar no enviar una gran cantidad de objetos en el mensaje
+>**Buenas Practicas** Se recomienda que se envié un JSON en String para mejorar el rendimiento y cuidar no enviar una gran cantidad de objetos en el mensaje
 
 _________________
 ###Clientes de mensajería
