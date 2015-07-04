@@ -21,6 +21,16 @@ Existen varias aplicaciones que tienen requerimientos guiados por el tiempo. Por
 
 ![](http://snag.gy/n81YK.jpg)
 
+###Tipos de Time Services
+
+
+  1 Non-interval timer notification
+  2 Interval timer notification
+  3 Calendar-based schedule timer notification (Nuevo en EJB 3.1)
+
+
+
+
 
 
 ###Crear un Timer Service
