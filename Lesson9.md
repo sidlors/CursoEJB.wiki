@@ -1,10 +1,10 @@
 ##Objetivos
 
-• Introducing Timer Services
-• Examining Types of Timers
-• Creating a Timer Object
-• Managing Timer Objects
-• Reviewing the Timer Service
+* Introducción a Servicios de Timers 
+* Examinar los tipos de Timers 
+* Creación de un Objeto Timers
+* Gestión de un Timer  
+* Revisar el servicio Timer
 
 ###Justificación
 
