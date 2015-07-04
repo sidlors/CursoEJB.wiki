@@ -117,9 +117,12 @@ public interface EmployeeServiceRemote {
 File: jndi.properties
 
 ```properties
-java.naming.factory.initial=org.jnp.interfaces.NamingContextFactory
-java.naming.factory.url.pkgs=org.jboss.naming:org.jnp.interfaces
-java.naming.provider.url=localhost:1099
+org.omg.CORBA.ORBInitialHost=localhost
+org.omg.CORBA.ORBInitialPort=3700
+java.naming.factory.initial=com.sun.enterprise.naming.SerialInitContextFactory;
+java.naming.factory.url.pkgs=com.sun.enterprise.naming
+java.naming.factory.state=com.sun.corba.ee.impl.presentation.rmi.JNDIStateFactoryImpl
+
 ```
 
 
