@@ -23,6 +23,12 @@ Existen varias aplicaciones que tienen requerimientos guiados por el tiempo. Por
 
 
 
+###Crear un Timer Service
+
+
+![](http://snag.gy/2vFGt.jpg)
+
+
 @Timeout y @Schedule
 
 Con EJB 3.1 la situación cambia para mejor. Hay dos formas de crear timers:
