@@ -21,7 +21,7 @@ Existen varias aplicaciones que tienen requerimientos guiados por el tiempo. Por
 
 ![](http://snag.gy/n81YK.jpg)
 
-###Tipos de Time Services
+##Tipos de Time Services
 
 
   1. Non-interval timer notification
@@ -29,8 +29,19 @@ Existen varias aplicaciones que tienen requerimientos guiados por el tiempo. Por
   3. Calendar-based schedule timer notification (Nuevo en EJB 3.1)
 
 
+###Non-Interval
 
+El timer Non-Interval se pueden representar mediante el uso de un tiempo absoluto en el futuro (utilizando un objeto java.util.Date) o un intervalo de retardo. Contadores de tiempo de intervalo para no resultan en una sola notificación del método de devolución de llamada del temporizador. Contadores de tiempo de notificación para no intervalo son temporizadores de eventos individuales. Después de que expire un temporizador de eventos, que ya no se considera un contador de tiempo válido en el contexto de un TimerService. Esto significa que después de que expire un temporizador de eventos, no puede ser cambiada o cancelada
 
+###Interval timer notification
+
+Se utiliza este tipo de temporizador cuando la devolución de llamada temporizador debe ser invocado en un momento específico en el futuro. Para crear un timer notificación absoluta de tiempo, se utiliza el método *createTime* de la interface TimerService:
+
+```java
+createTimer (Date caducidad,Serializable info)
+```
+
+###Calendar-based schedule timer notification
 
 
 ###Crear un Timer Service
