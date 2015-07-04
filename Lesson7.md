@@ -94,9 +94,11 @@ Session session = connection.createSession (falso,Session.AUTO_ACKNOWLEDGE);
 El primer argumento especificado en la llamada createSession denota si la sesión es tramitado. Si una sesión se tramita (verdadero), no se enviarán los mensajes hasta que cierre la sesión. Si la sesión no se tramita (falso), los mensajes se envían inmediatamente.
 
 El segundo argumento especifica el modo de acuse de recibo. Tres posibles métodos reconocer se puede utilizar para especificar cómo la sesión maneja mensaje de confirmación.
-   * Session.AUTO_ACKNOWLEDGE: La sesión reconoce automáticamente la recepción de un cliente de un mensaje o bien cuando el cliente ha regresado con éxito de una llamada para recibir o cuando el MessageListener devuelve correctamente.
+   * Session.AUTO_ACKNOWLEDGE: El JMS-provider notifica automáticamente de recibido.
+
+notifica automáticamente de recibido.
 * Session.CLIENT_ACKNOWLEDGE: Un cliente reconoce un mensaje llamando al mensaje reconocer método.
-* Session.DUPS_OK_ACKNOWLEDGE: Esta opción indica a la sesión de reconocer perezosamente la entrega de mensajes. Este modo se debe utilizar solamente por los consumidores que pueden tolerar mensajes duplicados.
+* Session.DUPS_OK_ACKNOWLEDGE: Duplicates okay acknowledgement, el JMS-provider no notifica, por lo que el mensaje se puede mandar mas de una vez.
 
 ###Mensaje
 
@@ -112,6 +114,9 @@ Las tres características siguientes se aplican a los mensajes:
   - Propiedades permiten destinos para filtrar mensajes basándose en los valores de propiedad.
   - Propiedades también proporcionan interoperabilidad con algunos proveedores de servicios de mensajes.
 * El cuerpo contiene el mensaje real en uno de varios formatos estándar
+
+>**Buenas Practicas** Se recomienda que se envié un JSON en String para mejorar el rendimiento 
+>Cuidar no enviar una gran cantidad de objetos en el mensaje
 
 _________________
 ###Clientes de mensajería
