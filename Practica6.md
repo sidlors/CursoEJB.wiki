@@ -5,7 +5,13 @@
 1. [DbVisualizer(Opcionalmente)](https://www.dbvis.com/download/)
 
 
-0.1 Abrimos 
+0.1 Abrimos y creamos la conexion,
+
+
+usuaro:postgres
+bd:postgres
+
+![](http://snag.gy/FPUhB.jpg)
 
 1) Nuestra clase Modelo
 
