@@ -1,4 +1,4 @@
-0. Bajate:
+###Bajate:
 
 1. [postgresql](http://get.enterprisedb.com/postgresql/)
 1. [El scritp de la BD](https://github.com/sidlors/CursoEJB/blob/master/model.sql)
