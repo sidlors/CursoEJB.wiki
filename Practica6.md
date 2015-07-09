@@ -1,3 +1,12 @@
+0. Bajate:
+
+[postgresql](http://get.enterprisedb.com/postgresql/)
+[El scritp de la BD](https://github.com/sidlors/CursoEJB/blob/master/model.sql)
+[DbVisualizer(Opcionalmente)](https://www.dbvis.com/download/)
+
+
+0.1 Abrimos 
+
 1) Nuestra clase Modelo
 
 ```java
