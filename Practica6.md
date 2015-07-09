@@ -1,8 +1,8 @@
 0. Bajate:
 
-[postgresql](http://get.enterprisedb.com/postgresql/)
-[El scritp de la BD](https://github.com/sidlors/CursoEJB/blob/master/model.sql)
-[DbVisualizer(Opcionalmente)](https://www.dbvis.com/download/)
+1. [postgresql](http://get.enterprisedb.com/postgresql/)
+1. [El scritp de la BD](https://github.com/sidlors/CursoEJB/blob/master/model.sql)
+1. [DbVisualizer(Opcionalmente)](https://www.dbvis.com/download/)
 
 
 0.1 Abrimos 
