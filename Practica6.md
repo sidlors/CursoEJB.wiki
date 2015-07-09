@@ -8,10 +8,10 @@
 0.1 Abrimos y creamos la conexion,
 
 
-usuaro:postgres
-bd:postgres
+usuaro: postgres
+bd: postgres
 
-![](http://snag.gy/FPUhB.jpg)
+
 
 1) Nuestra clase Modelo
 
