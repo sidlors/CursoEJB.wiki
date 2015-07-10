@@ -1,18 +1,18 @@
-0.1 Bajate
+###0.1 Bajate
 
 1. [postgresql](http://get.enterprisedb.com/postgresql/)
 1. [El scritp de la BD](https://github.com/sidlors/CursoEJB/blob/master/model.sql)
 1. [DbVisualizer(Opcionalmente)](https://www.dbvis.com/download/)
 
 
-0.2 Abrimos y creamos la conexion
+###0.2 Abrimos y creamos la conexión
 
 
-usuaro: postgres
-bd: postgres
+* usuaro: postgres
+* bd: postgres
 
 
-0.3 Bajamos el Arquetipo 2 
+###0.3 Bajamos el Arquetipo 2 
 
 
 [Certificatic arquetipo 2](https://github.com/sidlors/CursoEJB/tree/master/13-Transactions/archetype-certificatic-final)
