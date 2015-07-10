@@ -22,9 +22,9 @@ Visto programaticamente un EJB es un __POJO__ + __Anotacion @__
 
 * Cuando necesitas escalabilidad (ejb’s pueden distribuirse a través de múltiples servidores y para el cliente es transparente)
 
-* Cuando necesitas manejar [transacciones*]()
+* Cuando necesitas manejar [transacciones](Lesson8#transacciones)
 
-* Cuando el servicio es accedido por diferentes tipos de clientes gracias a sus [interfaces locales y remotas]().
+* Cuando el servicio es accedido por diferentes tipos de clientes gracias a sus [interfaces locales y remotas](lession4#acceso-a-los-ejb-interfaces).
 
 * Cuando quieres delegar la gestión de la concurrencia.
 
