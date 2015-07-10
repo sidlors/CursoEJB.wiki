@@ -12,6 +12,13 @@ usuaro: postgres
 bd: postgres
 
 
+0.3 Bajamos el Arquetipo 2 
+
+
+[Certificatic arquetipo 2](https://github.com/sidlors/CursoEJB/tree/master/13-Transactions/archetype-certificatic-final)
+
+
+
 
 1) Nuestra clase Modelo
 
