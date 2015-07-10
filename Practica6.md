@@ -1,11 +1,11 @@
-0.1 Bajate:
+0.1 Bajate
 
 1. [postgresql](http://get.enterprisedb.com/postgresql/)
 1. [El scritp de la BD](https://github.com/sidlors/CursoEJB/blob/master/model.sql)
 1. [DbVisualizer(Opcionalmente)](https://www.dbvis.com/download/)
 
 
-0.2 Abrimos y creamos la conexion,
+0.2 Abrimos y creamos la conexion
 
 
 usuaro: postgres
