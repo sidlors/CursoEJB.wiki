@@ -7,8 +7,9 @@
 
 ###Cambiar Resolucion de la maquina virtual
 
->cd C:\Program Files\Oracle\VirtualBox
->vboxmanage setextradata "xp-wave" CustomVideoMode1 1024x768x32
+cd C:\Program Files\Oracle\VirtualBox
+
+vboxmanage setextradata "xp-wave" CustomVideoMode1 1024x768x32
 
 
 ***
