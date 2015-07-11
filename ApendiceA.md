@@ -5,6 +5,10 @@
 [Diagramas UML plugin eclipse](http://www.objectaid.com/download)
 
 
+###Cambiar Resolucion de la maquina virtual
+
+>cd C:\Program Files\Oracle\VirtualBox
+>vboxmanage setextradata "xp-wave" CustomVideoMode1 1024x768x32
 
 
 ***
