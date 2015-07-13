@@ -20,7 +20,20 @@
 
 
 
-1) Nuestra clase Modelo
+1) Damos clic derecho sobre el modulo jee-jpa
+
+![](http://snag.gy/qefR2.jpg)
+
+Elegimos la conexion recien creada "certificatic"
+![](http://snag.gy/4pSZu.jpg)
+
+Luego en la pantalla de las relaciones por favor asegurate que las propiedades sean mapeadas en singular
+
+![](http://snag.gy/kyxMB.jpg)
+
+Lo mas importante de esta pantalla es que este seleccionado Auto y ArrayList como estructura para la relación "one to Many"
+
+![](http://snag.gy/Xnz3O.jpg)
 
 ```java
 
