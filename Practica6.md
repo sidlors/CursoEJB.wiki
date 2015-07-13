@@ -42,6 +42,46 @@ package: mx.certificatic.practicas
  Y: :
 ```
 
+###0.5 Importamos a nuestro eclipse el proyecto recien creado, configuramos el run, maven
+
+
+![](http://snag.gy/jujCq.jpg)
+
+Asegurate que cada modulo del proyecto tenga la siguiente estructura de carpetas, crealas de ser necesario
+
+
+![](http://snag.gy/TGJxd.jpg)
+
+Configuramos la construccion por maven desde eclipse:
+
+![](http://snag.gy/CYINR.jpg)
+
+
+Asegurate de tener la siguiente salida:
+
+```
+
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] Arquetipo de Certificatic ......................... SUCCESS [0.143s]
+[INFO] jee-ejb-api ....................................... SUCCESS [0.633s]
+[INFO] jee-ejb ........................................... SUCCESS [0.150s]
+[INFO] jee-jpa ........................................... SUCCESS [0.031s]
+[INFO] jee-war ........................................... SUCCESS [0.299s]
+[INFO] Java Enterprise Application JEE 6 ................. SUCCESS [0.484s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 1.879s
+[INFO] Finished at: Mon Jul 13 11:27:33 CDT 2015
+[INFO] Final Memory: 11M/158M
+[INFO] ------------------------------------------------------------------------
+
+
+```
+
+
+
 1) Damos clic derecho sobre el modulo jee-jpa
 
 ![](http://snag.gy/qefR2.jpg)
@@ -49,7 +89,7 @@ package: mx.certificatic.practicas
 Elegimos la conexion recien creada "certificatic"
 ![](http://snag.gy/4pSZu.jpg)
 
-Luego en la pantalla de las relaciones por favor asegurate que las propiedades sean mapeadas en singular
+Luego en la pantalla de las relaciones por favor asegúrate que las propiedades sean mapeadas en singular
 
 ![](http://snag.gy/kyxMB.jpg)
 
