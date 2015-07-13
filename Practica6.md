@@ -94,6 +94,17 @@ Asegurate que cada modulo del proyecto tenga la siguiente estructura de carpetas
 
 ![](http://snag.gy/TGJxd.jpg)
 
+
+En el modulo jee-jpa vamos a darle clic derecho -> propiedades
+
+![](http://snag.gy/ojnhR.jpg)
+
+Seleccionamos JPA 2.0 (y nos pide algunas configuraciones adicionales)
+
+![](http://snag.gy/gHrw7.jpg)
+
+
+
 Configuramos la construccion por maven desde eclipse:
 
 ![](http://snag.gy/CYINR.jpg)
@@ -135,9 +146,10 @@ Luego en la pantalla de las relaciones por favor asegúrate que las propiedades 
 
 ![](http://snag.gy/kyxMB.jpg)
 
-Lo mas importante de esta pantalla es que este seleccionado Auto y ArrayList como estructura para la relación "one to Many"
+Lo mas importante de esta pantalla es que este seleccionado Auto y ArrayList como estructura para la relación "one to Many"  y el package es mx.certificatic.practica.model
 
-![](http://snag.gy/Xnz3O.jpg)
+
+![](http://snag.gy/IN1g9.jpg)
 
 dale finish a esta pantalla y listo ya tenemos nuestras entities en nuestro proyecto jee-jpa
 
@@ -148,6 +160,86 @@ Quedando mas o menos asi
 
 ![](http://snag.gy/MIvot.jpg)
 
+
+
+Adicionalmente agrega las siguientes librerias que dan el soporte Hibernate
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>mx.certificatic.practicas</groupId>
+		<artifactId>practica-13</artifactId>
+		<version>1.0-SNAPSHOT</version>
+	</parent>
+	<artifactId>jee-jpa</artifactId>
+
+
+	<dependencies>
+
+		<dependency>
+			<groupId>org.hibernate</groupId>
+			<artifactId>hibernate-c3p0</artifactId>
+			<version>4.2.1.Final</version>
+		</dependency>
+		<dependency>
+			<groupId>org.hibernate</groupId>
+			<artifactId>hibernate-entitymanager</artifactId>
+			<version>4.2.1.Final</version>
+		</dependency>
+
+		<dependency>
+			<groupId>postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<version>8.1-404.jdbc3</version>
+		</dependency>
+
+		<dependency>
+			<groupId>commons-dbcp</groupId>
+			<artifactId>commons-dbcp</artifactId>
+			<version>1.2.2</version>
+		</dependency>
+		<dependency>
+			<groupId>commons-logging</groupId>
+			<artifactId>commons-logging</artifactId>
+			<version>1.1.3</version>
+		</dependency>
+		<dependency>
+			<groupId>log4j</groupId>
+			<artifactId>log4j</artifactId>
+			<version>1.2.17</version>
+		</dependency>
+		<dependency>
+			<groupId>org.hibernate</groupId>
+			<artifactId>hibernate-tools</artifactId>
+			<version>4.0.0-CR1</version>
+		</dependency>
+
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-ejb-plugin</artifactId>
+				<version>2.3</version>
+				<configuration>
+					<ejbVersion>3.1</ejbVersion>
+					<archive>
+						<manifest>
+							<addClasspath>true</addClasspath>
+						</manifest>
+					</archive>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+
+</project>
+```
 
 3) Vamos a ver el archivo Persistence que es con el que trabaja JPA, en este caso tenemos ya mapeadas las clases entities, por favor termina de completar el codigo para que te quede de la siguiente forma:
 
