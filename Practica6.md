@@ -42,6 +42,17 @@ Selecciona la base y conexion
 ![](http://snag.gy/x8MZw.jpg)
 
 
+Pega el script para crear las tablas y correlo
+
+![](http://snag.gy/svbgX.jpg)
+
+
+Crea una nueva conexion ahora con los siguientes parametros
+
+![](http://snag.gy/BALLK.jpg)
+
+
+En adelante esta sera nuestra Conexion con la que trabajaremos
 
 ###0.3 Bajamos el Arquetipo 2 
 
