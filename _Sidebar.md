@@ -112,6 +112,8 @@
 
 ###Lección 10 Implementando Clases Interceptor  y Métodos
 
+ [Practica 8](Practica8)
+
 [Bibliografía](bibliografía)
 
 [Apéndice A](ApendiceA)
@@ -119,4 +121,3 @@
 [Apéndice B ejemplo ejb-jar.xml](ApendiceB)
 
 [Apéndice C Anotaciones](ApendiceC)
-
