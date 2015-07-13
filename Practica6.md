@@ -32,9 +32,14 @@ Localizamos el driver [postgresql-8.1-404.jdbc2.jar]http://pkgs.fedoraproject.or
 
 Y finalmente finish
 
-![]()
+Damos clic derecho a la conexion recien creada y Open SQL Scrapbook
+
+![](http://snag.gy/48cy3.jpg)
 
 
+Selecciona la base y conexion 
+
+![](http://snag.gy/x8MZw.jpg)
 
 
 
