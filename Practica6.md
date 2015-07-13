@@ -282,6 +282,70 @@ Elegimos Hibernate
 
 ![](http://snag.gy/MB5EI.jpg)
 
+Abre el icono de jee-jpa
+
+![](http://snag.gy/wU5DZ.jpg)
+
+
+Luego busca el siguiente icono
+
+![](http://snag.gy/M18p1.jpg)
+
+Nueva Configuracion de Hibernate generator
+
+![](http://snag.gy/TKLgQ.jpg)
+
+En console configuration pestaña Main:
+
+ 1. proyecto jee-jpa y el 
+ 1. output directory selecciona \jee-jpa\src\main\java
+ 1. Selecciona Reverse engineer from JDBC Conection
+ 1. package mx.certificatic.practica.persistencia.daos
+![](http://snag.gy/28HiP.jpg)
+
+En la pestana exporters:
+
+ 1. Selecciona DAO code
+![](http://snag.gy/CFwiM.jpg)
+
+Run y checa los nuevos elementos generados por la herramienta
+
+
+
+
+En el componente web de nuestro proyecto  vamos a agregar la siguiente carpeta
+
+![](http://snag.gy/AskoP.jpg)
+
+en el vamos a crear el siguiente archivo llamado glassfish-resources.xml
+
+![](http://snag.gy/kvnif.jpg)
+
+Su contenido es
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE resources PUBLIC "-//GlassFish.org//DTD GlassFish Application Server 3.1 Resource Definitions//EN" "http://glassfish.org/dtds/glassfish-resources_1_5.dtd">
+<resources>
+    <jdbc-connection-pool allow-non-component-callers="false" associate-with-thread="false" connection-creation-retry-attempts="0"
+                          connection-creation-retry-interval-in-seconds="10" connection-leak-reclaim="false" 
+                          connection-leak-timeout-in-seconds="0" connection-validation-method="auto-commit" 
+                          datasource-classname="com.mysql.jdbc.jdbc2.optional.MysqlDataSource" fail-all-connections="false" 
+                          idle-timeout-in-seconds="300" is-connection-validation-required="false" is-isolation-level-guaranteed="true" 
+                          lazy-connection-association="false" lazy-connection-enlistment="false" match-connections="false" 
+                          max-connection-usage-count="0" max-pool-size="32" max-wait-time-in-millis="60000" name="embeddedConnPool" 
+                          non-transactional-connections="false" pool-resize-quantity="2" res-type="javax.sql.DataSource" 
+                          statement-timeout-in-seconds="-1" steady-pool-size="8" validate-atmost-once-period-in-seconds="0" 
+                          validation-table-name="DUAL" wrap-jdbc-objects="false">
+        <property name="URL" value="jdbc:mysql://localhost:3306/mylocal_dev"/>
+        <property name="User" value="root"/>
+        <property name="Password" value="mysql"/>
+    </jdbc-connection-pool>
+    <jdbc-resource jndi-name="java:app/jdbc/embeddedDS" pool-name="embeddedConnPool" enabled="true" />
+</resources>
+```
+
+
 
 
 ```java
