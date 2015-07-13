@@ -18,7 +18,29 @@
 [Certificatic arquetipo 2](https://github.com/sidlors/CursoEJB/tree/master/13-Transactions/archetype-certificatic-final)
 
 
+###0.4 Generamos Proyecto apartir de nuestro arquetipo 2
 
+
+
+>mvn archetype:generate -DarchetypeCatalog=local
+
+```
+[INFO] No archetype defined. Using maven-archetype-quickstart (org.apache.maven.archetypes:maven-archetype-quickstart:1.0)
+Choose archetype:
+1: local -> mx.certificatic.practicas:archetype-certificatic-archetype (archetype-certificatic-archetype)
+2: local -> mx.certificatic.practicas:archetype-certificatic-final-archetype (archetype-certificatic-final-archetype)
+Choose a number or apply filter (format: [groupId:]artifactId, case sensitive contains): : 2
+Define value for property 'groupId': : mx.certificatic.practicas
+Define value for property 'artifactId': : practica-13
+Define value for property 'version':  1.0-SNAPSHOT: :
+Define value for property 'package':  mx.certificatic.practicas: :
+Confirm properties configuration:
+groupId: mx.certificatic.practicas
+artifactId: practica-13
+version: 1.0-SNAPSHOT
+package: mx.certificatic.practicas
+ Y: :
+```
 
 1) Damos clic derecho sobre el modulo jee-jpa
 
