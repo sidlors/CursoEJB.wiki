@@ -35,6 +35,59 @@ Lo mas importante de esta pantalla es que este seleccionado Auto y ArrayList com
 
 ![](http://snag.gy/Xnz3O.jpg)
 
+dale finish a esta pantalla y listo ya tenemos nuestras entities en nuestro proyecto jee-jpa
+
+![](http://snag.gy/ibS1d.jpg)
+
+
+Quedando mas o menos asi
+
+![](http://snag.gy/MIvot.jpg)
+
+
+3) Vamos a ver el archivo Persistence que es con el que trabaja JPA, en este caso tenemos ya mapeadas las clases entities, por favor termina de completar el codigo para que te quede de la siguiente forma:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.0" xmlns="http://java.sun.com/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
+	<persistence-unit name="jee-jpa"  transaction-type="RESOURCE_LOCAL">
+	 <provider>org.hibernate.ejb.HibernatePersistence</provider>
+      <jta-data-source> java:app/jdbc/certificatic</jta-data-source>
+		<class>mx.certificatic.practica.model.Alumno</class>
+		<class>mx.certificatic.practica.model.Curso</class>
+		<class>mx.certificatic.practica.model.Grupo</class>
+		<class>mx.certificatic.practica.model.Horario</class>
+		<class>mx.certificatic.practica.model.Instructor</class>
+		<properties>
+			<property name="hibernate.connection.username" value="postgres"/>
+			<property name="hibernate.connection.password" value="Semeolvid0"/>
+			<property name="hibernate.connection.url" value="jdbc:postgresql://localhost:5432/certificatic"/>
+			<property name="hibernate.connection.driver_class" value="org.postgresql.Driver"/>
+			<property name="hibernate.dialect" value="org.hibernate.dialect.Ingres9Dialect"/>
+		</properties>
+	</persistence-unit>
+</persistence>
+```
+
+En el archivo de configuración de JPA persistence.xml anterior le estamos diciendo a JPA que las Transacciones seran manejadas por JTA, que el proveedor que implementa JPA es Hibernate, y que los datos de conexion son los que estan en las properties, adicional le estamos diciendo que una vez deployado el proyecto lo vamos a referenciar el data soruces con jdbc/certificatic.
+
+
+Vamos pues a ver los detalles de como funciona todo en conjunto.
+
+
+4) En un escenario típico es necesario crear una capa de acceso a los datos, también conocido como DAO's (Vease el patrón de diseño DAOS) 
+
+
+Hibernate con el uso de Jboss Tools que instalamos en la practica 2, tiene incorporado una utileria que facilita esta labor, ve a Window -> Open Perspective -> Other...
+
+![](http://snag.gy/K0Jez.jpg)
+
+Elegimos Hibernate
+
+![](http://snag.gy/MB5EI.jpg)
+
+
+
 ```java
 
 package com.tutorialspoint.entity;
