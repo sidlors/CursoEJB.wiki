@@ -12,6 +12,32 @@
 * bd: postgres
 
 
+Vamos a crear las tablas con las que trabajaremos esta practica, ve a eclipse en la pestaña de Data Sources Explore
+
+![](http://snag.gy/ULHN6.jpg)
+
+
+Elegimos Postgres
+
+![](http://snag.gy/XnIqa.jpg)
+
+Elegimos el driver correcto de la siguiente forma:
+
+![](http://snag.gy/pniv1.jpg)
+
+
+Localizamos el driver [postgresql-8.1-404.jdbc2.jar]http://pkgs.fedoraproject.org/repo/pkgs/postgresql/postgresql-8.1-404.jdbc2.jar/441d73f6f3a56c1abf8970ed79f51d28/postgresql-8.1-404.jdbc2.jar)
+
+![](http://snag.gy/0hzvE.jpg)
+
+Y finalmente finish
+
+![]()
+
+
+
+
+
 ###0.3 Bajamos el Arquetipo 2 
 
 
