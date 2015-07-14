@@ -28,17 +28,24 @@ los frameworks dan soporte transversales en términos de un ciclo de vida métod
 
 * Una vez teniendo nuestro interceptor, el EJB lo puede implementar con la anotación @Interceptors(Clase.class)
 * En donde «Clase.class» es la clase con el método @AroundInvoke
+* @Interceptors puede estar a nivel de clase o de método
+* Una clase puede implementar mas de un interceptor @Interceptors({Inter.class,Inter2.class})
+* El EJB puede implementar su propio @AroundInvoke
+
+
 
 ![](http://snag.gy/BrKQI.jpg)
 
-
+* El parámetro InvocationContext, sirve para manipular los parámetros y obtener información sobre la invocación
 
 ###InvocationContext
 
-• Los interceptores se ejecutan dentro InvocationContext.
-• InvocationContext se pasa a un interceptor automáticamente como parte de la ejecución del interceptor.
-• InvocationContext permite que el interceptor para determinar si el método de destino debe ser invocada por interrogar contexto de ejecución del método de llamada, incluyendo
+* Los interceptores se ejecutan dentro InvocationContext.
+* InvocationContext se pasa a un interceptor automáticamente como parte de la ejecución del interceptor.
+* InvocationContext permite que el interceptor para determinar si el método de destino debe ser invocada por interrogar contexto de ejecución del método de llamada, incluyendo
 su nombre, parámetros y valor de retorno
+
+
 
 ```java
 public interface InvocationContext {
@@ -56,7 +63,8 @@ public interface InvocationContext {
 ###Reglas
 
 Interceptores EJB
-* EJB interceptores son compatibles con los beans de sesión y beans controlados por mensajes.
+* EJB interceptores son compatibles con los beans de sesión y MDB.
 * Los interceptores EJB se pueden aplicar a un EJB a nivel de método o el nivel de clase.
-* Múltiples interceptores EJB se pueden aplicar para crear un escenario interceptor de encadenamiento.
+* Múltiples interceptores EJB se pueden aplicar para crear un escenario de encadenamiento de interceptores.
 * Los  interceptores predeterminados, que se aplican a todos los componentes EJB dentro de un módulo EJB, se pueden crear a través del descriptor de despliegue
+
