@@ -30,3 +30,33 @@ los frameworks dan soporte transversales en términos de un ciclo de vida métod
 * En donde «Clase.class» es la clase con el método @AroundInvoke
 
 ![](http://snag.gy/BrKQI.jpg)
+
+
+
+###InvocationContext
+
+• Los interceptores se ejecutan dentro InvocationContext.
+• InvocationContext se pasa a un interceptor automáticamente como parte de la ejecución del interceptor.
+• InvocationContext permite que el interceptor para determinar si el método de destino debe ser invocada por interrogar contexto de ejecución del método de llamada, incluyendo
+su nombre, parámetros y valor de retorno
+
+```java
+public interface InvocationContext {
+  public Object getTarget();
+  public Method getMethod();
+  public Object[] getParameters();
+  public void setParameters(Object[] params);
+  public Map<String, Object> getContextData();
+  public Object proceed() throws Exception;
+}
+```
+
+
+
+###Reglas
+
+Interceptores EJB
+* EJB interceptores son compatibles con los beans de sesión y beans controlados por mensajes.
+* Los interceptores EJB se pueden aplicar a un EJB a nivel de método o el nivel de clase.
+* Múltiples interceptores EJB se pueden aplicar para crear un escenario interceptor de encadenamiento.
+* Los  interceptores predeterminados, que se aplican a todos los componentes EJB dentro de un módulo EJB, se pueden crear a través del descriptor de despliegue
