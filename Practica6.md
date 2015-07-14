@@ -274,6 +274,10 @@ Vamos pues a ver los detalles de como funciona todo en conjunto.
 4) En un escenario típico es necesario crear una capa de acceso a los datos, también conocido como DAO's (Vease el patrón de diseño DAOS) 
 
 
+Da clic derecho al proyecto jee-jpa new archivo
+
+![](http://snag.gy/6uf8X.jpg)
+
 Hibernate con el uso de Jboss Tools que instalamos en la practica 2, tiene incorporado una utileria que facilita esta labor, ve a Window -> Open Perspective -> Other...
 
 ![](http://snag.gy/K0Jez.jpg)
