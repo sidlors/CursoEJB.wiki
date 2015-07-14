@@ -112,7 +112,12 @@
 
 ###Lección 10 Implementando Clases Interceptor  y Métodos
 
- [Practica 8](Practica8)
+[AOP en JEE  6](Lesson10) 
+
+[Practica 8](Practica8)
+
+
+
 
 [Bibliografía](bibliografía)
 
