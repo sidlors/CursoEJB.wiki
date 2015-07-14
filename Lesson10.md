@@ -14,3 +14,19 @@ los frameworks dan soporte transversales en términos de un ciclo de vida métod
 - Sus métodos son invocados en respuesta a las invocaciones y eventos del ciclo de vida de la clase de destino
 
 ![](http://snag.gy/2gz2v.jpg)
+
+###Receta para implementar AOP
+
+##@AroundInvoke
+
+* El método a ejecutar se anota con @AroundInvoke
+* La clase no puede tener mas de un @AroundInvoke
+* No «estatic» o «final», debe regresar Object 
+* @AroundInvoke se invoca con el contexto transaccional y de seguridad
+
+##@Interceptors
+
+* Una vez teniendo nuestro interceptor, el EJB lo puede implementar con la anotación @Interceptors(Clase.class)
+* En donde «Clase.class» es la clase con el método @AroundInvoke
+
+![](http://snag.gy/BrKQI.jpg)
