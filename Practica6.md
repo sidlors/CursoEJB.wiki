@@ -282,6 +282,12 @@ Hibernate con el uso de Jboss Tools que instalamos en la practica 2, tiene incor
 
 ![](http://snag.gy/K0Jez.jpg)
 
+
+Quedando asi:
+
+![](http://snag.gy/m30no.jpg)
+
+
 Elegimos Hibernate
 
 ![](http://snag.gy/MB5EI.jpg)
