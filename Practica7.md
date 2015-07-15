@@ -51,9 +51,10 @@ public class Employee implements java.io.Serializable {
   }
 }
 ```
-```java 
+
 File: EmployeeBean.java
 
+```java 
 import javax.annotation.Resource;
 import javax.ejb.SessionContext;
 import javax.ejb.Stateless;
@@ -100,8 +101,12 @@ public interface EmployeeServiceLocal {
 
 
 }
+
+```
+
 File: EmployeeServiceRemote.java
 
+```java 
 import javax.ejb.Remote;
 
 
