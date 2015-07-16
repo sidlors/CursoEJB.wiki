@@ -444,4 +444,6 @@ Tenga en cuenta que la referencia gestor de la entidad se inyecta por el contene
 </persistence>
 ```
 
-###Conclusión
+###Momentos especiales que se agregan al ciclo de vida de un stateful
+
+![](http://snag.gy/vMmsG.jpg)
