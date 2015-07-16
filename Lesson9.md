@@ -17,9 +17,12 @@ Existen varias aplicaciones que tienen requerimientos guiados por el tiempo. Por
 
 * Para implementar un «Time Service» se utiliza Steless Bean, Singleton, o MDB.
 
-* Se puede crear un «Time Service» implementando la interfaz **TimedObject** o utilizando las anotación
+* Se puede crear un «Time Service» implementando la interfaz **TimedObject** o utilizando las anotación @Timeout y @Schedule
 
-![](http://snag.gy/n81YK.jpg)
+
+![](http://snag.gy/y9r7d.jpg)
+
+
 
 ##Tipos de Time Services
 
@@ -49,7 +52,7 @@ createTimer (Date caducidad,Serializable info)
 ![](http://snag.gy/2vFGt.jpg)
 
 
-@Timeout y @Schedule
+
 
 Con EJB 3.1 la situación cambia para mejor. Hay dos formas de crear timers:
 
@@ -315,3 +318,4 @@ Aquí unos Ejemplos de la sintaxis:
 @Schedule(minute = "*/5", hour = "15/1")
 ```
 
+![](http://snag.gy/n81YK.jpg)
