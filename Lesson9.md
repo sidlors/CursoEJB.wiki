@@ -15,9 +15,8 @@ Existen varias aplicaciones que tienen requerimientos guiados por el tiempo. Por
 
 * Es un método que ejecuta una tarea cada cierto tiempo
 
-* Para implementar un «Time Service» se utiliza Steless Bean, Singleton, o MDB.
-
-* Se puede crear un «Time Service» implementando la interfaz **TimedObject** o utilizando las anotación @Timeout y @Schedule
+* Para implementar un «Time Service» se debe utiliza **SOBRE** un Steless Bean, o un  Singleton, o un MDB.
+ya sea implementando la interfaz **TimedObject** o utilizando las anotación @Timeout y @Schedule, en el metodo del bean antes mencionado.
 
 
 ![](http://snag.gy/y9r7d.jpg)
