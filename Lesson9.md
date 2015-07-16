@@ -52,13 +52,10 @@ createTimer (Date caducidad,Serializable info)
 ![](http://snag.gy/2vFGt.jpg)
 
 
+La interface Timer tiene los siguientes metodos
 
 
-Con EJB 3.1 la situación cambia para mejor. Hay dos formas de crear timers:
-
-  1. Programáticamente, usando la interfaz TimerService ya existente. La interfaz fue mejorado desde la versión 2.1 para brindar más flexibilidad al crear timers.
-  
-  2. Declarativamente, usando anotaciones o en el descriptor de despliegue. De esta manera se puede definir un timer de manera estática para que sea creado automáticamente durante el inicio de la aplicación.
+![](http://snag.gy/kb1Et.jpg)
 
 
 La anotación @Schedule se utiliza para crear un timer de forma automática, y toma como parámetro el timeout correspondiente a la ejecución. Esta anotación se aplica al método que será utilizado como callback del timeout. En el siguiente ejemplo se definen dos timers, uno que expira cada lunes a la medianoche y el otro que expira el último día de cada mes.
