@@ -447,3 +447,18 @@ Tenga en cuenta que la referencia gestor de la entidad se inyecta por el contene
 ###Momentos especiales que se agregan al ciclo de vida de un stateful
 
 ![](http://snag.gy/vMmsG.jpg)
+
+
+* void afterBegin(): Notifica a un session bean cuando una transacción va a comenzar.
+* void afterCompletion( boolean committed): Notifica que una transacción ha finalizado y te informa si se hizo  commit o rollback
+* void beforeCompletion(): Antes de que termine la transacción.
+
+
+###CMT -  setRollbackOnly()
+
+
+* Cuando estamos en una transacción CMT, podemos hacer uso del método del EJBContext setRollbackOnly()
+* Esto significa que desde el momento que se llama al método setRollbackOnly() y al termino de la transacción con comit no se guardaran los cambios
+
+![](http://snag.gy/w0ABd.jpg)
+
