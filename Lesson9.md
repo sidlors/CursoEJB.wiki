@@ -15,9 +15,9 @@ Existen varias aplicaciones que tienen requerimientos guiados por el tiempo. Por
 
 * Es un método que ejecuta una tarea cada cierto tiempo
 
-* Para implementar un «Time Service» se pueden utilizar en los beans: Steless Bean , Singleton, o MDB
+* Para implementar un «Time Service» se utiliza Steless Bean, Singleton, o MDB.
 
-* Se puede crear un «Time Service» con implementando la interfaz **TimedObject** o utilizando las anotación
+* Se puede crear un «Time Service» implementando la interfaz **TimedObject** o utilizando las anotación
 
 ![](http://snag.gy/n81YK.jpg)
 
@@ -31,7 +31,6 @@ Existen varias aplicaciones que tienen requerimientos guiados por el tiempo. Por
 
 ###Non-Interval
 
-El timer Non-Interval se pueden representar mediante el uso de un tiempo absoluto en el futuro (utilizando un objeto java.util.Date) o un intervalo de retardo. Contadores de tiempo de intervalo para no resultan en una sola notificación del método de devolución de llamada del temporizador. Contadores de tiempo de notificación para no intervalo son temporizadores de eventos individuales. Después de que expire un temporizador de eventos, que ya no se considera un contador de tiempo válido en el contexto de un TimerService. Esto significa que después de que expire un temporizador de eventos, no puede ser cambiada o cancelada
 
 ###Interval timer notification
 
