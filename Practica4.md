@@ -112,12 +112,12 @@ public class SistemaDeLog {
 
 
 
-2) Vamos a crear un cliente remoto para probar este servicio
+###3) Vamos a crear un cliente remoto para probar este servicio
 
 ![](http://snag.gy/rR7nZ.jpg)
 
 
-3) Creamos la clase con el código siguiente
+###4) Creamos la clase con el código siguiente
 
 
 ![](http://snag.gy/7f8ht.jpg)
@@ -188,18 +188,18 @@ public class ClientSistemaDeLog {
 ```
 
 
-###4) No olvides agregar la librería de Glassfish **gf-clien.jar**
+###5) No olvides agregar la librería de Glassfish **gf-clien.jar**
 
 ![](http://snag.gy/5mWmk.jpg)
 
 
-###5) Corre el cliente 
+###6) Corre el cliente 
 
 Los hilos estan en concurrencia, por lo tanto cada salida sera diferente
 
 ![](http://snag.gy/0Wia9.jpg)
 
-###6) Debes de parar el server 
+###7) Debes de parar el server 
 
 El log lo puedes encontrar en *C:\glassfish3\glassfish\bin* una vez que el server recibe la señal de que debe hacer shutdown el método @Predestroy  es ejecutado, este es el que hace flush y close del flujo para que sea vaciado al archivo físico en el filesystem que cada hilo0 escribio.
 
