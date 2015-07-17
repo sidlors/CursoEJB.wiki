@@ -103,3 +103,18 @@ public class SistemaDeLog {
     } 
 }
 ```
+
+2) Vamos a crear un cliente remoto para probar este servicio
+
+![](http://snag.gy/rR7nZ.jpg)
+
+
+3) Creamos la clase con el codigo siguiente
+
+
+![](http://snag.gy/7f8ht.jpg)
+
+```java
+
+
+```
