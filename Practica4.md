@@ -36,7 +36,7 @@ package: mx.certificatic.practicas
 Ahora el código de este singleton:
 
 ```java
-package com.certificatic.practica2.singleton;
+package com.certificatic.practica4.singleton;
 import java.io.FileWriter; 
 import java.io.IOException; 
 import java.text.SimpleDateFormat; 
