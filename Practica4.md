@@ -104,6 +104,12 @@ public class SistemaDeLog {
 }
 ```
 
+
+Haz Deploy de este servicio
+
+
+
+
 2) Vamos a crear un cliente remoto para probar este servicio
 
 ![](http://snag.gy/rR7nZ.jpg)
@@ -158,3 +164,11 @@ public class ClientSistemaDeLog {
 
 }
 ```
+
+
+4) No olvides agragar la libreria de Glassfish gf-clien.jar
+
+![](http://snag.gy/5mWmk.jpg)
+
+
+5) corre el cliente 
