@@ -116,5 +116,45 @@ public class SistemaDeLog {
 
 ```java
 
+/**
+ * 
+ */
+package mx.certificatic.practica4.singleton.client;
 
+import java.util.Properties;
+
+import javax.naming.InitialContext;
+import javax.naming.NamingException;
+
+import mx.certificatic.practica4.singleton.SistemaDeLogRemote;
+
+/**
+ * @author jhernandezn
+ *
+ */
+public class ClientSistemaDeLog {
+
+	/**
+	 * @param args
+	 */
+	public static void main(String[] args) {
+		    Properties prop = new Properties();
+	        InitialContext ctx= null;
+	        prop.put("org.omg.CORBA.ORBInitialHost","localhost");
+	        prop.put("org.omg.CORBA.ORBInitialPort","3700");
+	        prop.put("java.naming.factory.initial","com.sun.enterprise.naming.SerialInitContextFactory");
+	        prop.put("java.naming.factory.url.pkgs","com.sun.enterprise.naming");
+	        prop.put("java.naming.factory.state","com.sun.corba.ee.impl.presentation.rmi.JNDIStateFactoryImpl");
+	        try {
+	            ctx = new InitialContext(prop);
+	            SistemaDeLogRemote singletonWritter=(SistemaDeLogRemote)ctx.lookup("java:global/jee-ear-1.0-SNAPSHOT/jee-ejb-1.0-SNAPSHOT/SistemaDeLog!mx.certificatic.practica4.singleton.SistemaDeLogRemote");
+	            singletonWritter.info("Mesaje de Informacion");
+	            
+	        } catch (NamingException e) {
+	            System.err.println(e.getMessage());
+	        }
+
+	}
+
+}
 ```
