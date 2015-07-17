@@ -3,7 +3,33 @@
 
 ### Creacion de un Singleton Java Bean
 
-vamos a crear una nueva clase, nota el paquete que vamos a crearle tambien.
+
+0.1 Create un proyecto desde nuestro arquetipo 1 :+1: 
+
+USER_HOME\06-Singleton
+
+
+>mvn archetype:generate -DarchetypeCatalog=local
+
+```
+1: local -> mx.certificatic.practicas:archetype-certificatic-archetype (archetype-certificatic-archetype)
+2: local -> mx.certificatic.practicas:archetype-certificatic-final-archetype (archetype-certificatic-final-archetype)
+Choose a number or apply filter (format: [groupId:]artifactId, case sensitive contains): : 1
+Define value for property 'groupId': : mx.certificatic.practicas
+Define value for property 'artifactId': : practica-4
+Define value for property 'version':  1.0-SNAPSHOT: :
+Define value for property 'package':  mx.certificatic.practicas: :
+Confirm properties configuration:
+groupId: mx.certificatic.practicas
+artifactId: practica-4
+version: 1.0-SNAPSHOT
+package: mx.certificatic.practicas
+ Y: :
+
+```
+
+
+1) Ahora vamos a crear una nueva clase, nota el paquete que vamos a crearle también.
 
 ![](http://snag.gy/JsN0M.jpg)
 
