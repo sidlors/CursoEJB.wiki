@@ -77,8 +77,3 @@ public class SistemaDeLog {
     } 
 }
 ```
-
-Como nos marca un error por la librería de Log4J, lo resolvemos desde eclipse, 
-![](http://snag.gy/VWPrM.jpg)
-
-
