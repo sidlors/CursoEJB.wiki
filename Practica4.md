@@ -195,12 +195,16 @@ public class ClientSistemaDeLog {
 
 ###5) Corre el cliente 
 
+Los hilos estan en concurrencia, por lo tanto cada salida sera diferente
 
-###6) El log lo puedes encontrar en *C:\glassfish3\glassfish\bin*
+![](http://snag.gy/0Wia9.jpg)
 
-Debes de parar el server para que el archivo ya tenga los logs escritos que cada hilo escribio
+###6) Debes de parar el server 
+
+El log lo puedes encontrar en *C:\glassfish3\glassfish\bin* una vez que el server recibe la señal de que debe hacer shutdown el método @Predestroy  es ejecutado, este es el que hace flush y close del flujo para que sea vaciado al archivo físico en el filesystem que cada hilo0 escribio.
 
 ![](http://snag.gy/h7XaM.jpg)
+
 
 
 Fin!!
