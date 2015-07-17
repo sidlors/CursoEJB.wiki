@@ -4,7 +4,7 @@
 ### Creacion de un Singleton Java Bean
 
 
-0.1 Create un proyecto desde nuestro arquetipo 1 :+1: 
+###0.1 Create un proyecto desde nuestro arquetipo 1 :+1: 
 
 USER_HOME\06-Singleton
 
@@ -29,7 +29,7 @@ package: mx.certificatic.practicas
 ```
 
 
-1) Ahora vamos a crear una nueva clase, nota el paquete que vamos a crearle también.
+###1) Ahora vamos a crear una nueva clase, nota el paquete que vamos a crearle también.
 
 ![](http://snag.gy/JsN0M.jpg)
 
@@ -105,7 +105,9 @@ public class SistemaDeLog {
 ```
 
 
-Haz Deploy de este servicio
+###2) Haz Deploy de este servicio
+
+![](http://snag.gy/UOPlH.jpg)
 
 
 
@@ -115,13 +117,12 @@ Haz Deploy de este servicio
 ![](http://snag.gy/rR7nZ.jpg)
 
 
-3) Creamos la clase con el codigo siguiente
+3) Creamos la clase con el código siguiente
 
 
 ![](http://snag.gy/7f8ht.jpg)
 
 ```java
-
 /**
  * 
  */
@@ -140,25 +141,46 @@ import mx.certificatic.practica4.singleton.SistemaDeLogRemote;
  */
 public class ClientSistemaDeLog {
 
+	private SistemaDeLogRemote singletonWritter;
+
 	/**
 	 * @param args
 	 */
 	public static void main(String[] args) {
-		    Properties prop = new Properties();
-	        InitialContext ctx= null;
-	        prop.put("org.omg.CORBA.ORBInitialHost","localhost");
-	        prop.put("org.omg.CORBA.ORBInitialPort","3700");
-	        prop.put("java.naming.factory.initial","com.sun.enterprise.naming.SerialInitContextFactory");
-	        prop.put("java.naming.factory.url.pkgs","com.sun.enterprise.naming");
-	        prop.put("java.naming.factory.state","com.sun.corba.ee.impl.presentation.rmi.JNDIStateFactoryImpl");
-	        try {
-	            ctx = new InitialContext(prop);
-	            SistemaDeLogRemote singletonWritter=(SistemaDeLogRemote)ctx.lookup("java:global/jee-ear-1.0-SNAPSHOT/jee-ejb-1.0-SNAPSHOT/SistemaDeLog!mx.certificatic.practica4.singleton.SistemaDeLogRemote");
-	            singletonWritter.info("Mesaje de Informacion");
-	            
-	        } catch (NamingException e) {
-	            System.err.println(e.getMessage());
-	        }
+		Properties prop = new Properties();
+		InitialContext ctx = null;
+		prop.put("org.omg.CORBA.ORBInitialHost", "localhost");
+		prop.put("org.omg.CORBA.ORBInitialPort", "3700");
+		prop.put("java.naming.factory.initial",
+				"com.sun.enterprise.naming.SerialInitContextFactory");
+		prop.put("java.naming.factory.url.pkgs", "com.sun.enterprise.naming");
+		prop.put("java.naming.factory.state",
+				"com.sun.corba.ee.impl.presentation.rmi.JNDIStateFactoryImpl");
+
+		ClientSistemaDeLog app = new ClientSistemaDeLog();
+		try {
+			ctx = new InitialContext(prop);
+			app.singletonWritter = (SistemaDeLogRemote) ctx
+					.lookup("java:global/jee-ear-1.0-SNAPSHOT/jee-ejb-1.0-SNAPSHOT/SistemaDeLog!mx.certificatic.practica4.singleton.SistemaDeLogRemote");
+			app.escribeEnLog();
+		} catch (NamingException e) {
+			System.err.println(e.getMessage());
+		}
+
+	}
+
+	public void escribeEnLog() {
+
+		System.out.println(Thread.currentThread().getName());
+		for (int i = 0; i < 10; i++) {
+			new Thread("" + i) {
+				public void run() {
+					System.out.println("Thread: " + getName() + " running");
+					singletonWritter.info("Mesaje de Informacion de "
+							+ getName());
+				}
+			}.start();
+		}
 
 	}
 
@@ -166,9 +188,19 @@ public class ClientSistemaDeLog {
 ```
 
 
-4) No olvides agragar la libreria de Glassfish gf-clien.jar
+###4) No olvides agregar la librería de Glassfish **gf-clien.jar**
 
 ![](http://snag.gy/5mWmk.jpg)
 
 
-5) corre el cliente 
+###5) Corre el cliente 
+
+
+###6) El log lo puedes encontrar en *C:\glassfish3\glassfish\bin*
+
+Debes de parar el server para que el archivo ya tenga los logs escritos que cada hilo escribio
+
+![](http://snag.gy/h7XaM.jpg)
+
+
+Fin!!
