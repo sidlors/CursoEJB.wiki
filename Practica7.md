@@ -280,6 +280,10 @@ public class ServletTimer extends HttpServlet {
 }
 ```
 
+Construye tu proyecto
+
+![](http://snag.gy/u8FON.jpg)
+
 Haz el deploy y tira la siguiente url
 
 
