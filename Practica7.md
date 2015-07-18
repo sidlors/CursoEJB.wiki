@@ -164,13 +164,15 @@ public interface EjbTimerSessionBeanRemote {
 **SessionBeanTimeOutRemote.java**
 ```java
 package mx.certificatic.practicas.api.timers;
+
+import javax.ejb.Timeout;
 import javax.ejb.Timer;
 
-public interface EjbTimerSessionBeanRemote {
+public interface SessionBeanTimeOutRemote {
 
-	//persistent significa que toda tarea que no se ejecuto se encolaria e iniciaria su proceso
-	//en cuanto el ejb se recupere (default: false)
-	public abstract void tareaProgramada(Timer timer);
+	public abstract void iniciarTimer();
+
+	public abstract void tareaProgramadaTimeOut(Timer timer);
 
 }
 ```
