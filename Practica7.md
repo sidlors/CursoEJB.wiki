@@ -280,11 +280,18 @@ public class ServletTimer extends HttpServlet {
 }
 ```
 
-Construye tu proyecto
+3) Construye tu proyecto
 
 ![](http://snag.gy/u8FON.jpg)
 
-Haz el deploy y tira la siguiente url
+4) Haz el deploy  y Analiza el log de la salida:
 
 
+5) Ahora y tira la siguiente url 
 
+[localhost:8080/web/ServletTimer](localhost:8080/web/ServletTimer) 
+
+De dispara el timer programado
+
+
+Cual es la conclusion??
