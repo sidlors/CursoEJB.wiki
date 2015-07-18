@@ -28,3 +28,14 @@ public class StatefulSession2Bean{
 }
 ```
 
+###Sus implementaciones
+
+![](http://snag.gy/Z5Bpc.jpg)
+
+
+###Su uso
+
+![](http://snag.gy/lRxga.jpg)
+
+
+![](http://snag.gy/A8M0K.jpg)
