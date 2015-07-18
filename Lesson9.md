@@ -13,15 +13,18 @@ Existen varias aplicaciones que tienen requerimientos guiados por el tiempo. Por
 
 ### Timer-Service
 
-* Es un método que ejecuta una tarea cada cierto tiempo
+* Es un método (Tambien llamado Timeout Callback Methods) que ejecuta una tarea cada cierto tiempo
+   + Pueden ser public, protected, private y default
+   + No deben de ser final o static
+   + La firma del método puede no recibir parámetros o el objeto Timer: 
+       void someMethodName(Timer inTimer)
+   + No lanza excepciones checadas
+   + No hay contexto de seguridad
+   + Solo un método anotado con @Timeout por bean
 
-* Para implementar un «Time Service» se debe utiliza **SOBRE** un Steless Bean, o un  Singleton, o un MDB.
-ya sea implementando la interfaz **TimedObject** o utilizando las anotación @Timeout y @Schedule, en el metodo del bean antes mencionado.
-
+* Para implementar un «Time Service» se debe utiliza **SOBRE** un Steless Bean, o un  Singleton, o un MDB ya sea implementando la interfaz **TimedObject** o utilizando las anotación @Timeout y @Schedule, en el metodo del bean antes mencionado.
 
 ![](http://snag.gy/y9r7d.jpg)
-
-
 
 ##Tipos de Time Services
 
