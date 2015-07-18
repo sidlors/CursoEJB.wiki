@@ -7,6 +7,7 @@ EJBContext es una interfaz implementada por el contenedor. Es una parte del cont
 
 * Entity Contexto: Esta es una subclase de EJBContext que utilizan beans de entidad. 
 * SessionContext: Los beans de sesión utilizan esta subclase. 
+* MessageDrivenContext: Es usado en los MDB.
 
 En sintesis: EJBContext: es un objeto que el contenedor nos proporciona información del contenedor, del cliente que  usa el bean y el mismo bean.
 
