@@ -56,14 +56,14 @@ E importamos a Eclipse
 
 3) Construye tu proyecto
 
-![](http://snag.gy/u8FON.jpg)
+![](http://snag.gy/ter1P.jpg)
 
 4) Haz el deploy  y Analiza el log de la salida:
 
 
 5) Ahora y tira la siguiente url 
 
-[localhost:8080/web/ServletTimer](localhost:8080/web/ServletTimer) 
+[http://localhost:8080/web/ServletInterceptor](http://localhost:8080/web/ServletInterceptor) 
 
 De dispara el timer programado
 
