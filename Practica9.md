@@ -12,3 +12,8 @@ Practica 1
 * Accesar al servlet por el método GET
 * Jugar con @DeclareRoles y @RolesAllowed  
 
+Parte 2
+
+
+![](http://snag.gy/qdtrm.jpg)
+
