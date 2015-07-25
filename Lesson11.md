@@ -94,12 +94,49 @@ public String saludoEjb() throw new UnsupportedOpera{
 * Mapear los roles en glassfish-web.xml 
 * Este archivo se encuentra en la WAR
 
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE glassfish-web-app PUBLIC "-//GlassFish.org//DTD GlassFish Application Server 3.1 Servlet 3.0//EN" "http://glassfish.org/dtds/glassfish-web-app_3_0-1.dtd">
+<glassfish-web-app error-url="">
+  <security-role-mapping>
+    <role-name>oro</role-name>
+    <principal-name>admin</principal-name>
+  </security-role-mapping>
+...
+</glassfish-web-app>
+```
 
-![](http://snag.gy/Do0aQ.jpg)
-![](http://snag.gy/4o1cP.jpg)
-![](http://snag.gy/nRkHf.jpg)
+###@RunAs
 
-![](http://snag.gy/mBAYc.jpg)
-![](http://snag.gy/b1j5f.jpg)
-![](http://snag.gy/W9hKJ.jpg)
-![](http://snag.gy/aVuRS.jpg)
+* ¿ Se pueden llamar EJB con roles desde otro EJB sin pasar por autenticación?
+* La anotación @RunAs nos permite inicializar la propagación de los «roles» con un «rol» especifico
+
+![](http://snag.gy/R5g3j.jpg)
+
+###@PermitAll & @DenyAll
+
+* @PermitAll se puede usar a nivel de clase o método, permite que el método o ejb pueda ser accesado por  cualquier rol, PermitAll > RolesAllowed 
+* @DenyAll, no se pude accesar por ningún rol a los métodos marcador por esta anotación
+* Un método normal de ejb sin seguridad se dice que es un «uncheked method» que se comporta como un PermitAll 
+
+
+###EJB –  Seguridad «Programática» 
+
+* El programador puede utilizar el modo programático para saber si ejecutar algo o no
+* Para esto se utiliza el SessionContext
+* Los métodos que nos sirven son getCallerPrincipal() y isCallerInRole()
+* getCallerPrincipal : Nos trae el usuario principal que esta ejecutando el método
+* isCallerInRole: le podemos preguntar al SessionContext cual es el rol que se esta propagando
+
+```java
+...
+Principal principal = context.getCallerPrincipal():
+
+System.out.println("principal.getName(): "+principal.getName());
+System.out.println(context.isCalerInRole("bronce"));
+
+...
+```
+
+De tal forma que la administracion de seguridad seria:
+![](http://snag.gy/9ZP3W.jpg)
