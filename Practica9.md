@@ -239,13 +239,163 @@ public class SeguridadServlet extends HttpServlet {
 [http://localhost:8080/web/SeguridadServlet](http://localhost:8080/web/SeguridadServlet)
 * Jugar con @DeclareRoles y @RolesAllowed  
 
-Parte 2
 
 
-![](http://snag.gy/qdtrm.jpg)
+##Parte 2
 
+quitando la seguridad en el servlet y generar un nuevo EJB ¿Si se comenta la anotación @RunAs del primer ejb, nos 
+permite ejecutar el método del segundo ejb?
 
+![](http://snag.gy/Ae4uO.jpg)
 
+Vamos a crear otro servlet:
+
+```java
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+package mx.certificatic.practicas.seguridad.servlet;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import javax.ejb.EJB;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import mx.certificatic.practicas.seguridad.ejb.SessionBeanRunAs;
+
+/**
+ *
+ * @author sanborn
+ */
+@WebServlet(name = "SeguridadServletRunAs", urlPatterns = {"/SeguridadServletRunAs"})
+public class SeguridadServletRunAs extends HttpServlet {
+    @EJB
+    SessionBeanRunAs ejbRunAs;
+
+    /**
+     * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
+     * methods.
+     *
+     * @param request servlet request
+     * @param response servlet response
+     * @throws ServletException if a servlet-specific error occurs
+     * @throws IOException if an I/O error occurs
+     */
+    protected void processRequest(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html;charset=UTF-8");
+        try (PrintWriter out = response.getWriter()) {
+            /* TODO output your page here. You may use following sample code. */
+            out.println("<!DOCTYPE html>");
+            out.println("<html>");
+            out.println("<head>");
+            out.println("<title>Servlet SeguridadServletRunAs</title>");            
+            out.println("</head>");
+            out.println("<body>");
+            out.println("<h1>Servlet SeguridadServletRunAs at " + request.getContextPath()+ "</h1>");
+            out.println("<h3>"+ejbRunAs.Saludo()+"</h3>");
+            out.println("</body>");
+            out.println("</html>");
+        }
+    }
+
+    // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
+    /**
+     * Handles the HTTP <code>GET</code> method.
+     *
+     * @param request servlet request
+     * @param response servlet response
+     * @throws ServletException if a servlet-specific error occurs
+     * @throws IOException if an I/O error occurs
+     */
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        processRequest(request, response);
+    }
+
+    /**
+     * Handles the HTTP <code>POST</code> method.
+     *
+     * @param request servlet request
+     * @param response servlet response
+     * @throws ServletException if a servlet-specific error occurs
+     * @throws IOException if an I/O error occurs
+     */
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        processRequest(request, response);
+    }
+
+    /**
+     * Returns a short description of the servlet.
+     *
+     * @return a String containing servlet description
+     */
+    @Override
+    public String getServletInfo() {
+        return "Short description";
+    }// </editor-fold>
+
+}
+```
+
+Y creamos un nuevo Bean SessionBeanRunAs que invoca al metodo
+
+```java
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+package mx.certificatic.practicas.seguridad.ejb;
+
+import java.security.Principal;
+import javax.annotation.Resource;
+import javax.annotation.security.RunAs;
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.ejb.LocalBean;
+import javax.ejb.SessionContext;
+
+/**
+ *
+ * @author sanborn
+ */
+@Stateless
+@LocalBean
+@RunAs("oro")
+public class SessionBeanRunAs {
+    @EJB
+    SessionBeanSeguridad ejbSeguridad;
+    @Resource
+    protected SessionContext sc;
+
+    public String Saludo(){
+     Principal principal=sc.getCallerPrincipal();
+        System.out.println("El rol que me llamo fue: "+principal.getName());
+        try{
+                System.out.println(sc.isCallerInRole("bronce"));
+                System.out.println(sc.isCallerInRole("plata"));
+                System.out.println(sc.isCallerInRole("oro"));
+        }catch(Exception e){
+        }
+        //return "Hola soy ejb metodo Saludo llamado por: "+principal.getName();
+       return ejbSeguridad.Saludo();
+    }
+}
+
+```
 
 Parte3
 
