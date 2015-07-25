@@ -397,6 +397,8 @@ public class SessionBeanRunAs {
 
 ```
 
-Parte3
+##Parte3
 
-![](http://snag.gy/i3wfY.jpg)
+* Agregar otro usuario en la consola de GlassFish
+* Probar los métodos getCallerPrincipal y isCallerInRole
+
