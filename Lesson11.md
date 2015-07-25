@@ -187,6 +187,3 @@ System.out.println(context.isCalerInRole("bronce"));
 
 ...
 ```
-
-De tal forma que la administracion de seguridad seria:
-![](http://snag.gy/9ZP3W.jpg)
