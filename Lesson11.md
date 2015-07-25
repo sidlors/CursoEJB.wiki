@@ -86,6 +86,10 @@ El proceso de autenticación tiene dos fases:
 * Se usan «Roles» para poder decir «QUIEN» puede llamar «QUE»
 * **@DeclareRoles** , **@RolesAllowed**, **@RunAs**, **@PermitAll**, **@DenyAll**.
 
+
+
+##EJB – Seguridad Declarativa
+
 ###@DeclareRoles 
 
 * Solo se puede usar a nivel de clase
@@ -166,7 +170,7 @@ public String saludoEjb() throw new UnsupportedOpera{
 * Un método normal de ejb sin seguridad se dice que es un «uncheked method» que se comporta como un PermitAll 
 
 
-###EJB –  Seguridad «Programática» 
+##EJB –  Seguridad «Programática» 
 
 * El programador puede utilizar el modo programático para saber si ejecutar algo o no
 * Para esto se utiliza el SessionContext
