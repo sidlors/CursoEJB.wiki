@@ -33,12 +33,19 @@ y la aplicación servlet llama beans enterprise, todos los componentes (servlets
 * Principal
   - Es un usuario autenticado en el dominio de seguridad de Java EE
   - Es una entidad identificada por el uso de un nombre principal y autenticado por un protocolo de autenticación
+![](http://snag.gy/JqmiK.jpg)
 * Roles
   - Son un grupo de Principal que comparten un conjunto común de permisos
   - Han predefinido requisitos de credenciales asociadas con ellos
   - Son administrados con el uso de herramientas suministrados por el vendor del *application Server*
+![](http://snag.gy/Lnlj7.jpg)
 
-![](http://snag.gy/JqmiK.jpg)
+Metodos de Autenticacion:
+
+![](http://snag.gy/07Vau.jpg)
+
+* [Por formuladio](https://gishak.wordpress.com/2012/03/24/java-series-autenticacion-y-autorizacion-en-j2ee-con-glassfish/)
+
 
 ###Arquitectura
 
