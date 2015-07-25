@@ -44,7 +44,7 @@ Metodos de Autenticacion:
 
 ![](http://snag.gy/07Vau.jpg)
 
-* [Por formuladio](https://gishak.wordpress.com/2012/03/24/java-series-autenticacion-y-autorizacion-en-j2ee-con-glassfish/)
+* [Por formulario](https://gishak.wordpress.com/2012/03/24/java-series-autenticacion-y-autorizacion-en-j2ee-con-glassfish/)
 
 
 ###Arquitectura
