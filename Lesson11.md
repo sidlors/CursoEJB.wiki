@@ -15,6 +15,7 @@ En la EE 6 los conceptos de seguridad son los siguientes
   - La autorización es el proceso de asignación de permisos para usuarios autenticados
 
 
+###Caracteristicas
 
 La siguiente lista resume las características de seguridad de Java EE:
 
@@ -27,6 +28,18 @@ y la aplicación servlet llama beans enterprise, todos los componentes (servlets
 
 ![](http://snag.gy/W1Tef.jpg)
 
+###Identidades en JEE
+
+* Principal
+  - Es un usuario autenticado en el dominio de seguridad de Java EE
+  - Es una entidad identificada por el uso de un nombre principal y autenticado por un protocolo de autenticación
+* Roles
+  - Son un grupo de Principal que comparten un conjunto común de permisos
+  - Han predefinido requisitos de credenciales asociadas con ellos
+  - Son administrados con el uso de herramientas suministrados por el vendor del *application Server*
+
+![](http://snag.gy/JqmiK.jpg)
+
 ###Arquitectura
 
 * Hay muchas capas de seguridad que se pueden implementar en una aplicación JEE
@@ -34,7 +47,7 @@ y la aplicación servlet llama beans enterprise, todos los componentes (servlets
 
 ![](http://snag.gy/bTU15.jpg)
 
-![](http://snag.gy/XvpYf.jpg)
+
 
 ###JSE/JEE-   Security
 
@@ -43,16 +56,14 @@ y la aplicación servlet llama beans enterprise, todos los componentes (servlets
 * JACC: Es el estándar para la seguridad en aplicaciones JEE, donde podemos encontrar los permisos por roles 
 que utilizan los EJB desde la versión JEE 1.3 
 
-
-
 ###El esquema general en las capas de JEE 6
 
 El proceso de autenticación tiene dos fases:
 
 * El establecimiento de identidades de usuario
   - Requiere que los usuarios de una aplicación sean conocidos de antemano para el sistema de seguridad(Dentro del Reino)
-* Autenticación de un llamador Contra la Identidad Establecido
-  - Se realiza utilizando los datos de entrada suministrados por el que llama(caller) en contra de las credenciales del correspondiente principal almacenados en la infraestructura de seguridad.
+* Autenticación de un *caller* contra la identidad establecida
+  - Se realiza utilizando los datos de entrada suministrados por *el que llama* (**caller**) en contra de las credenciales del correspondiente principal almacenados en la infraestructura de seguridad.
 
 ![](http://snag.gy/yjTAv.jpg)
 
