@@ -8,11 +8,24 @@ En la EE 6 los conceptos de seguridad son los siguientes
 
 * Identificación de llamada y autenticación
   - Es el proceso de verificación de la identidad de los usuarios y asegurándose de que son quienes dicen que son.
-  - La mayoría de los sistemas utilizan desafíos de contraseñas, certificados de cliente, o digiere para realizar esta tarea.
+  - La mayoría de los sistemas utilizan intercambios de contraseñas, certificados de cliente, o compendios para esta tarea.
 
 * Acceso Implementación de Control de Recursos
   - Se determina quién puede hacer qué.
   - La autorización es el proceso de asignación de permisos para usuarios autenticados
+
+
+
+La siguiente lista resume las características de seguridad de Java EE:
+
+* No contiene referencia a la infraestructura de seguridad real. Esto hace que la aplicación sea portátil.
+* Puede utilizar los controles de autorización declarativos o programáticos
+* Asigna la política de seguridad para el dominio de seguridad de destino. Esto se realiza en una aplicación de manera específica del servidor.
+* Proporciona seguridad de extremo a extremo. De extremo a extremo la seguridad significa que si las credenciales de seguridad son reunido en una parte de la aplicación, que estén disponibles para las otras partes. por
+ejemplo, si un usuario está utilizando un navegador web para interactuar con una aplicación basada en servlet
+y la aplicación servlet llama beans enterprise, todos los componentes (servlets y enterprise beans) que se invocan en una interacción con el usuario particular, ven el mismo usuario
+
+![](http://snag.gy/W1Tef.jpg)
 
 ###Arquitectura
 
@@ -30,7 +43,16 @@ En la EE 6 los conceptos de seguridad son los siguientes
 * JACC: Es el estándar para la seguridad en aplicaciones JEE, donde podemos encontrar los permisos por roles 
 que utilizan los EJB desde la versión JEE 1.3 
 
-El esquema general en las capas de JEE 6 
+
+
+###El esquema general en las capas de JEE 6
+
+El proceso de autenticación tiene dos fases:
+
+* El establecimiento de identidades de usuario
+  - Requiere que los usuarios de una aplicación sean conocidos de antemano para el sistema de seguridad(Dentro del Reino)
+* Autenticación de un llamador Contra la Identidad Establecido
+  - Se realiza utilizando los datos de entrada suministrados por el que llama(caller) en contra de las credenciales del correspondiente principal almacenados en la infraestructura de seguridad.
 
 ![](http://snag.gy/yjTAv.jpg)
 
