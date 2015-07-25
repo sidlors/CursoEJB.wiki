@@ -222,7 +222,7 @@ public class SeguridadServlet extends HttpServlet {
 <glassfish-web-app error-url="">
   <security-role-mapping>
     <role-name>oro</role-name>
-    <principal-name>sidlors</principal-name>
+    <principal-name>admin</principal-name>
   </security-role-mapping>
   <class-loader delegate="true"/>
   <jsp-config>
