@@ -47,6 +47,8 @@ Metodos de Autenticacion:
 * [Por formulario](https://gishak.wordpress.com/2012/03/24/java-series-autenticacion-y-autorizacion-en-j2ee-con-glassfish/)
 
 
+![](http://snag.gy/7y2L6.jpg)
+
 ###Arquitectura
 
 * Hay muchas capas de seguridad que se pueden implementar en una aplicación JEE
@@ -75,8 +77,12 @@ El proceso de autenticación tiene dos fases:
 ![](http://snag.gy/yjTAv.jpg)
 
 * Hay de 2 tipos: declarativa y programática
+![](http://snag.gy/5mSei.jpg)
+
 * La seguridad en la capa de EJB no autentica solo autoriza
+
 * Se pueden utilizar anotaciones o el descriptor de despliegue
+
 * Se usan «Roles» para poder decir «QUIEN» puede llamar «QUE»
 * **@DeclareRoles** , **@RolesAllowed**, **@RunAs**, **@PermitAll**, **@DenyAll**.
 
