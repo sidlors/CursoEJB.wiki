@@ -95,10 +95,6 @@ public String saludoEjb() throw new UnsupportedOpera{
 * Este archivo se encuentra en la WAR
 
 
-![](http://snag.gy/q6FGl.jpg)
-![](http://snag.gy/BTIoN.jpg)
-![](http://snag.gy/kG1Y0.jpg)
-![](http://snag.gy/c0t3d.jpg)
 ![](http://snag.gy/Do0aQ.jpg)
 ![](http://snag.gy/4o1cP.jpg)
 ![](http://snag.gy/nRkHf.jpg)
