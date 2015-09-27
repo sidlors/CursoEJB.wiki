@@ -125,7 +125,7 @@
 
 [Bibliografía](bibliografía)
 
-[Apéndice A](ApendiceA)
+[Herramientas/Utilerias](ApendiceA)
 
 [Apéndice B ejemplo ejb-jar.xml](ApendiceB)
 
