@@ -219,7 +219,7 @@ si el usuario actual tiene un rol específico utilizando el método isCallerInRo
 
 Por ejemplo:
 
-```
+```java
 @Stateless 
 public class EmployeeServiceBean 
 { 
