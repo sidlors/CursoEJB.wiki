@@ -55,11 +55,11 @@ El contenedor web funje como la puerta al contenedor EJB, esta puerta realiza la
 
 Cuando se accede al contenedor EJB por un cliente no web, el contenedor EJB sí realiza la autenticación y autorización de las credenciales recogidos y proporcionados por el CAC. Contenedores Web y EJB albergan diferentes conjuntos de recursos y por lo tanto cada uno de ellos tiene su mecanismo de autorización por separado adecuado para sus componentes desplegados
 
-![Security.pdf Dzone]()
+![](http://snag.gy/bTU15.jpg)
 
 Cada aplicación Java EE pueden consistir de múltiples módulos como se muestra  Cada uno de estos módulos puede tener cero o más descriptores de despliegue que puede contener diferente tipos de configuración para los componentes de la aplicación (JSP, Servlets, EJB, Etc.) incluyendo pero no limitado a sus descripciones de seguridad.
 
-![Security.pdf Dzone]()
+![Security.pdf Dzone](http://snag.gy/uerIP.jpg)
 
 Se muestra estos archivos y su ubicación. Aunque todos el vendedor implementación específica descriptores están en formato XML que no es un requisito.
 
@@ -69,7 +69,7 @@ Se muestra estos archivos y su ubicación. Aunque todos el vendedor implementaci
 * Hay muchas capas de seguridad que se pueden implementar en una aplicación JEE
 * Para entender como se maneja la seguridad en EJB 3.1 debemos tener contexto de la seguridad en todas las capas de JEE 
 
-![](http://snag.gy/bTU15.jpg)
+
 
 Como contenedor web y el módulo Web podemos reforzar la seguridad de EJB módulos.
 En un módulo EJB podemos reforzar la seguridad (autenticación y Autorización) en Beans de Entidad y beans de sesión. Sin seguridad cumplimiento de los bancos multilaterales de desarrollo.
