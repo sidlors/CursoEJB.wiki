@@ -44,7 +44,7 @@ Cada aplicación Java EE pueden consistir de múltiples módulos como se muestra
 
 Se muestra estos archivos y su ubicación. Aunque todos el vendedor implementación específica descriptores están en formato XML que no es un requisito.
 
-![Security.pdf Dzone]()
+![Security.pdf Dzone](http://snag.gy/575iR.jpg)
 
 
 * Hay muchas capas de seguridad que se pueden implementar en una aplicación JEE
