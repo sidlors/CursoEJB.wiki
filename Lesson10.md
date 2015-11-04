@@ -1,7 +1,7 @@
 Ventajas de AOP: 
 
-  - Reutilización: Por la externalización de código, que puede ser utilizado a través de múltiples objetos sin implementaciones redundantes. 
-  - Separación de preocupación: Externalizar código crea más separación de preocupación, lo que le permite cambiar el comportamiento de ejecución de código aspecto sin tener que cambiar la implementación del objeto. 
+  - Reutilización: Por que estan por fuera del código de negocio, que puede ser utilizado a través de múltiples objetos sin implementaciones redundantes. 
+  - Bajo acoplamiento: Externalizar código nos permite cambiar el comportamiento de ejecución de código aspecto sin tener que cambiar la implementación del objeto. 
   - Consistencia: AOP se puede utilizar para crear la consistencia dentro de una aplicación.
 
 los frameworks dan soporte transversales en términos de un ciclo de vida método de invocación:
@@ -67,4 +67,4 @@ Interceptores EJB
 * Los interceptores EJB se pueden aplicar a un EJB a nivel de método o el nivel de clase.
 * Múltiples interceptores EJB se pueden aplicar para crear un escenario de encadenamiento de interceptores.
 * Los  interceptores predeterminados, que se aplican a todos los componentes EJB dentro de un módulo EJB, se pueden crear a través del descriptor de despliegue
-
+* Mediante el uso de _**@ExcludeClassInterceptor**_ y _**@ExcludeDefaultInterceptor**_ se excluyen los  interceptores de clase y por defecto, respectivamente.
