@@ -79,7 +79,7 @@ Observemos que en el método createEmployee(), se espera que sea creado antes de
 
 ![](http://snag.gy/T3IUw.jpg)
 
-El atributo transaccional ‘Requires New’** empezara una nueva transacción (independientemente de alguna preexistente)**. Este atributo puede ser aplicado a aquellos métodos de negocio cuyo resultado es independiente del método anotado con ‘Requires New’
+El atributo transaccional ‘Requires New’ **empezara una nueva transacción (independientemente de alguna preexistente)**. Este atributo puede ser aplicado a aquellos métodos de negocio cuyo resultado es independiente del método anotado con ‘Requires New’
 
 ```java
 package net.javabeat.articles.ejb.txnmgmt.container.requiresnew;
