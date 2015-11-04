@@ -130,7 +130,7 @@ Este tipo de manejo de transacción **se le puede ver como un comodín**, si la 
 ###Not Supported
 ![](http://snag.gy/YwDAm.jpg)
 
-Este tipo de transacción puede ser usado para escenarios donde una parte de las operaciones del negocio no deben ser ejecutadas en absoluto en un contexto transaccional, **si el código invocador es parte de una transacción entonces la transacción queda suspendida** y continua una vez que la ejecución del método que esta anotado con  _‘Not Supports’_ es completado.** en caso de que el código invocador no sea parte de alguna transacción, entonces los métodos serian ejecutados fuera del contexto transaccional**
+Este tipo de transacción puede ser usado para escenarios donde una parte de las operaciones del negocio no deben ser ejecutadas en absoluto en un contexto transaccional, **si el código invocador es parte de una transacción entonces la transacción queda suspendida** y continua una vez que la ejecución del método que esta anotado con  _‘Not Supports’_ es completado. **en caso de que el código invocador no sea parte de alguna transacción, entonces los métodos serian ejecutados fuera del contexto transaccional**
 
 
 ```java
