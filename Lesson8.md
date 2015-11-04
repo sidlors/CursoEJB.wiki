@@ -180,7 +180,7 @@ public class UserRegistrationBean implements UserRegistrationLocal {
 
 ![](http://snag.gy/QeGRI.jpg)
 
-Es usada cuando nos queremos asegurar que algunos métodos de negocio deban ser ejecutados como parte de una transacción.** Si el código que llama no es parte de una transacción entonces una excepción sera lanzada**. Echemos un vistazo al código
+Es usada cuando nos queremos asegurar que algunos métodos de negocio deban ser ejecutados como parte de una transacción. **Si el código que llama no es parte de una transacción entonces una excepción sera lanzada**. Echemos un vistazo al código
 
 ```java
 package net.javabeat.articles.ejb.txnmgmt.container.mandatory;
