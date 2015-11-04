@@ -52,7 +52,7 @@ El manejo de transacciones son soportadas a través de 7 atributos:
 
 ![](http://snag.gy/ZwUxq.jpg)
 
-Es el atributo por default en caso de no tener atributo de transacción especificada le indica al contenedor que  tiene que ejecutarse con una transacción. Si ya tiene una transacción activa y se solicita un método con esta etiqueta se considera parte de la transacción, es decir se adjunta a dicha transacción pre iniciada, en caso de no existir una transacción por parte del solicitante entonces una nueva transacción sera empezada. Es otras palabras, si resulta exitoso o falla la transacción se propagara a esta transacción
+**Es el atributo por default** en caso de no tener atributo de transacción especificada le indica al contenedor que  tiene que ejecutarse con una transacción. **Si ya tiene una transacción** activa y se solicita un método con esta etiqueta se le considera parte de la transacción, es decir** se adjunta a dicha transacción pre iniciada**, **en caso de no existir una transacción por parte del solicitante entonces una nueva transacción sera empezada**. Es otras palabras, si resulta exitoso o falla la transacción se propagara a esta transacción
 
 ```java
 package net.javabeat.articles.ejb.txnmgmt.container.required;
@@ -79,7 +79,7 @@ Observemos que en el método createEmployee(), se espera que sea creado antes de
 
 ![](http://snag.gy/T3IUw.jpg)
 
-El atributo transaccional ‘Requires New’ empezara una nueva transacción (independientemente de alguna preexistente). Este atributo puede ser aplicado a aquellos métodos de negocio cuyo resultado es independiente del método anotado con ‘Requires New’
+El atributo transaccional ‘Requires New’** empezara una nueva transacción (independientemente de alguna preexistente)**. Este atributo puede ser aplicado a aquellos métodos de negocio cuyo resultado es independiente del método anotado con ‘Requires New’
 
 ```java
 package net.javabeat.articles.ejb.txnmgmt.container.requiresnew;
@@ -125,12 +125,12 @@ Aquí tenemos el método con la lógica de creación de un empleado,  notese que
 ###Supports
 ![](http://snag.gy/siYzs.jpg)
 
-Este tipo de manejo de transacción se le puede ver como un comodín, si la transacción existe se adjunta a ella, en caso de no existir previamente continua su operación sin contexto sin arrojar excepción.
+Este tipo de manejo de transacción **se le puede ver como un comodín**, si la transacción existe se adjunta a ella, en caso de no existir previamente continua su operación sin contexto sin arrojar excepción.
 
 ###Not Supported
 ![](http://snag.gy/YwDAm.jpg)
 
-Este tipo de transacción puede ser usado para escenarios donde una parte de las operaciones del negocio no deben ser ejecutadas en absoluto en un contexto transaccional, si el código invocador es parte de una transacción entonces la transacción queda suspendida y continua una vez que la ejecución del método que esta anotado con  _‘Not Supports’_ es completado. en caso de que el código invocador no sea parte de alguna transacción, entonces los métodos serian ejecutados fuera del contexto transaccional
+Este tipo de transacción puede ser usado para escenarios donde una parte de las operaciones del negocio no deben ser ejecutadas en absoluto en un contexto transaccional, **si el código invocador es parte de una transacción entonces la transacción queda suspendida** y continua una vez que la ejecución del método que esta anotado con  _‘Not Supports’_ es completado.** en caso de que el código invocador no sea parte de alguna transacción, entonces los métodos serian ejecutados fuera del contexto transaccional**
 
 
 ```java
@@ -180,7 +180,7 @@ public class UserRegistrationBean implements UserRegistrationLocal {
 
 ![](http://snag.gy/QeGRI.jpg)
 
-Es usada cuando nos queremos asegurar que algunos métodos de negocio deban ser ejecutados como parte de una transacción. Si el código que llama no es parte de una transacción entonces una excepción sera lanzada. Echemos un vistazo al código
+Es usada cuando nos queremos asegurar que algunos métodos de negocio deban ser ejecutados como parte de una transacción.** Si el código que llama no es parte de una transacción entonces una excepción sera lanzada**. Echemos un vistazo al código
 
 ```java
 package net.javabeat.articles.ejb.txnmgmt.container.mandatory;
@@ -218,7 +218,7 @@ Tenemos definidos 3 métodos de negocio ‘transferMoney’, ‘deductMoneyFromS
 
 ![](http://snag.gy/oHcw0.jpg)
 
-Es rara vez usada este tipo de atributo transaccional arrogaría una excepción al código invocante si como parte de una transacción activa llama a un método anotado con ‘Never’.
+Es rara vez usada este tipo de atributo transaccional **arrogaría una excepción al código invocante si como parte de una transacción activa llama a un método anotado con ‘Never’.**
 
 ```java
 package net.javabeat.articles.ejb.txnmgmt.container.never;
