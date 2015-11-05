@@ -150,25 +150,7 @@ Aqui estan algunos DD de Vendedors específicos para el módulo EJB a continuaci
 
 ![](http://snag.gy/nCYqt.jpg)
 
-Para nuestras practicas vamos a tener las siguientes consideraciones en GlassFish
-
-* Mapear los roles en glassfish-web.xml 
-* Este archivo se encuentra en la WAR
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE glassfish-web-app PUBLIC "-//GlassFish.org//DTD GlassFish Application Server 3.1 Servlet 3.0//EN" "http://glassfish.org/dtds/glassfish-web-app_3_0-1.dtd">
-<glassfish-web-app error-url="">
-  <security-role-mapping>
-    <role-name>oro</role-name>
-    <principal-name>admin</principal-name>
-  </security-role-mapping>
-...
-</glassfish-web-app>
-```
-
-
-Si no se ocupa un modulo web entonces se definen en el archivo de Despliegue del modulo ejb, denro de la carpeta META-INF el archivo ***sun-ejb-jar.xml*** para nuestro GlassFish, con el resto de los siguientes pasos:
+Entonces Si no se ocupa un modulo web se definen en el archivo de Despliegue del modulo ejb, dentro de la carpeta META-INF el archivo ***sun-ejb-jar.xml*** para nuestro GlassFish, con el resto de los siguientes pasos:
 
 (1) Definir el mapeo del rol utilizando la misma sintaxis que en el archivo sun-web.xml
 
@@ -185,9 +167,24 @@ Si no se ocupa un modulo web entonces se definen en el archivo de Despliegue del
   </as-context>
 </ior-security-context>
 ```
+En caso de si tener un modulo web en la aplicacion vamos a tener las siguientes consideraciones en GlassFish
+
+* Mapear los roles en glassfish-web.xml y no en el sun-ejb-jar.xml
+
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE glassfish-web-app PUBLIC "-//GlassFish.org//DTD GlassFish Application Server 3.1 Servlet 3.0//EN" "http://glassfish.org/dtds/glassfish-web-app_3_0-1.dtd">
+<glassfish-web-app error-url="">
+  <security-role-mapping>
+    <role-name>oro</role-name>
+    <principal-name>admin</principal-name>
+  </security-role-mapping>
+...
+</glassfish-web-app>
+```
 
 Si necesitamos mapear los roles de nuestra aplicación en el servidor esto significaría que por medio de la consola de administración del application server dicho mapeo crearía los roles a nivel global y todo los ear's, war's deployados en él tendrían acceso a los mismos roles.
-
 
 ![](http://snag.gy/qPpPM.jpg)
 
