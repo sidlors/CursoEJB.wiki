@@ -40,19 +40,21 @@ que utilizan los EJB desde la versión JEE 1.3
 
 El contenedor web funge como la puerta al contenedor EJB, esta puerta realiza la autenticación y propaga el sujeto autenticado a contenedor EJB. El contenedor EJB a continuación realiza la autorización previa para permitir que la invocación EJB pase (Autorizacion).
 
-Cuando se accede al contenedor EJB por un cliente no web, el contenedor EJB sí realiza la autenticación y autorización de las credenciales recogidos y proporcionados por el CAC. Contenedores Web y EJB albergan diferentes conjuntos de recursos y por lo tanto cada uno de ellos tiene su mecanismo de autorización por separado adecuado para sus componentes desplegados
+Cuando se accede al contenedor EJB por un cliente no web, el contenedor EJB sí realiza la autenticación y autorización de las credenciales recogidos y proporcionados por el *Application Conteiner Client(ACC)*. 
+
+Contenedores Web y EJB albergan diferentes conjuntos de recursos y por lo tanto cada uno de ellos tiene su mecanismo de autorización por separado adecuado para sus componentes desplegados
 
 ![](http://snag.gy/bTU15.jpg)
 
 ###EJB MODULE SECURITY
 
-Tal como coen los contenedores web y podemos reforzar la seguridad en los módulos EJB también.
+Tal como con los contenedores web también podemos reforzar la seguridad en los módulos EJBs,
 
 En un módulo EJB podemos reforzar la seguridad (autenticación y autorización) en Entities Beans y Session beans. 
 
-En la imagen anterior se puede ver que o bien acceder a los EJB a través de contenedores Web o por medio del *Application Conteiner Client(ACC)*. 
+En la imagen anterior se puede ver que o bien acceder a los EJB a través de contenedores Web o por medio del ACC. 
 
-En el primer método, el contenedor Web lleva a cabo la autenticación y propagar el llado al objeto de contenedor EJB. En el segundo método, el ACC realiza la autenticación y pasar sobre el durante la inicialización del contexto al contenedor EJB de autorización
+En el primer método, el contenedor Web lleva a cabo la autenticación y propagar el llamado al objeto de contenedor EJB. En el segundo método, el ACC realiza la autenticación y pasar sobre el durante la inicialización del contexto al contenedor EJB de autorización
 
 Cada aplicación Java EE pueden consistir de múltiples módulos como se muestra  Cada uno de estos módulos puede tener cero o más descriptores de despliegue que puede contener diferente tipos de configuración para los componentes de la aplicación (JSP, Servlets, EJB, Etc.) incluyendo pero no limitado a sus descripciones de seguridad.
 
@@ -126,9 +128,9 @@ Ahora en el descriptor de despliegue puede tener algo como el siguiente fragment
 </method-permission> 
 ```
 
-Este fragmento se debe colocar dentro de la declaración de EJB (ejb-jar.xml) para invocar cualquier método del EJB bajo los roless dados.
+Este fragmento se debe colocar dentro de la declaración de EJB (ejb-jar.xml) para invocar cualquier método del EJB bajo los roles dados.
 
-El fragmento está instruyendo al contenedor EJB para permitir que cualquier sujeto con rol manager pueda invocar el metodo getName y sólo la sobrecarga de metodo getEvaluationRecords que toma un intervalo de fechas. 
+El fragmento está instruyendo al contenedor EJB para permitir que cualquier sujeto con rol manager pueda invocar el metodo getName y sólo la sobrecarga de método getEvaluationRecords que toma un intervalo de fechas. 
 
 y finalmente se permite que cualquier sujeto con rol hr_manager invocaque **todos** los métodos del ejb Employee
 
@@ -136,85 +138,20 @@ Como en el web.xml tendremos que incluir definiciones de roles en el despliegue 
 
 Dijimos que el módulo EJB realiza la autenticación sólo cuando se accede desde el ACC y todas las configuraciones de la autenticación son proporcionadas por los descriptores de despliegue específicos del proveedor.
 
-Aqui estan algunos DD de Vendedors específicos para el módulo EJB a continuacion:
-
-![](http://snag.gy/nCYqt.jpg)
-
-Para nuestras practicas vamos a tener las siguientes consideracciones en GlassFish
-
-GlassFish (sun-ejb-jar.xml)
-
-(1) Definir el mapeo del rol utilizando la misma sintaxis que en el archivo sun-web.xml
-
-(2) agregar transporte de la seguridad del en los EJB utilizando el subelemento *ior-security-config* del elemento ejb.
-
-(3) agregar ademas de Servicios Web declaraciones de seguridad que utilizan el *endpoint* del servicio  web subelemento del elemento ejb.
-
-(4) Especificación del reino de autenticación para los EJB cuando se accede a ellos por el ACC usando:
-
-
-###Security Annotation of EJB modules in Java EE 6
-
-Java EE ofrece un rico conjunto de anotaciones relacionadas con la seguridad para los módulos EJB. Cada una de estas anotaciones se puede aplicar sobre uno o más tipos.
-
-![](http://snag.gy/WKYSA.jpg)
-
-* Se usan «Roles» para poder decir «QUIEN» puede llamar «QUE»
-* **@DeclareRoles** , **@RolesAllowed**, **@RunAs**, **@PermitAll**, **@DenyAll**.
-
-
-###@DeclareRoles 
-
-* Solo se puede usar a nivel de clase
-* Declara los roles permitidos en la aplicación
-
-```java
-@Stateless
-@DeclareRoles({"A","B","C"})
-public class EjemploSessionBean
-```
-
-###@RolesAllowed
-
-* Se puede utilizar a nivel de clase o método
-* Define y declara los roles que pueden utilizarse para ejecutar un método
-* RolesAllowed y DeclareRoles  pueden convivir
-* «Deployment Descriptor» > RolesAllowed 
-
-A nivel de clase:
-
-```java
-@RolesAllowed({"A","B","C"})
-public class EjemploSessionBean{
-...
-}
-
-A nivel de método:
-
-...java
-@RolesAllowed({"A","B"})
-public String saludoEjb() throw new UnsupportedOpera{
-}
-```
-
-![](http://snag.gy/jHBl5.jpg)
-
 ###Desventajas
 
 * Desgraciadamente la configuración de la seguridad a nivel del contenedor depende totalmente del proveedor de servidor de aplicaciones
 
-* Esto significa que aunque nosotros declaremos los roles con **@DeclareRoles**  o **@RolesAllowed**, necesitamos  mapearlos en el servidor, ya sea por consola lo cual hara que dicho mapeo sea a nivel de JEE Application server y todo los ear,war deployados en el o na nivel de aplicacion.
+* Esto significa que aunque nosotros declaremos los roles con **@DeclareRoles**  o **@RolesAllowed**, necesitamos  mapearlos en el servidor, ya sea por consola lo cual hará que dicho mapeo sea a nivel de JEE Application server y todo los ear's, war's deployados en  o nivel de aplicación por medio del Deployment Descriptor.
 
 
 ![](http://snag.gy/qPpPM.jpg)
 
+Aqui estan algunos DD de Vendedors específicos para el módulo EJB a continuacion:
 
-* Para poder iniciar los llamados a métodos por roles se necesita de un cliente que se autentique y propague los roles de seguridad
-* Esta parte le compete por completo a JEE no a la capa de EJB
-* Esta seguridad esta basada en JNDI con credenciales o un cliente web(servlet) con los roles mapeados y credenciales
-* Por lo que configurar un cliente también depende totalmente del proveedor de servidor de aplicaciones
+![](http://snag.gy/nCYqt.jpg)
 
-![](http://snag.gy/ADt8x.jpg)
+Para nuestras practicas vamos a tener las siguientes consideraciones en GlassFish
 
 * Mapear los roles en glassfish-web.xml 
 * Este archivo se encuentra en la WAR
@@ -231,19 +168,91 @@ public String saludoEjb() throw new UnsupportedOpera{
 </glassfish-web-app>
 ```
 
+
+Si no se ocupa un modulo web entonces se definen en el archivo de Despliegue del modulo ejb, denro de la carpeta META-INF el archivo ***sun-ejb-jar.xml*** para nuestro GlassFish, con el resto de los siguientes pasos:
+
+(1) Definir el mapeo del rol utilizando la misma sintaxis que en el archivo sun-web.xml
+
+(2) Agregar seguridad al transporte en los EJB utilizando el subelemento *ior-security-config* del elemento ejb.
+
+(3) Agregar declaración de seguridad de webservices utilizando el subelemento *webservices-endpoint*  del elemento ejb.
+
+(4) Especificación del reino de autenticación para los EJB cuando se accede a ellos por el ACC usando:
+
+```xml
+<ior-security-context>
+  <as-context>
+     <realm>myrealm</realm> 
+  </as-context>
+</ior-security-context>
+```
+
+###Security Annotation of EJB modules in Java EE 6
+
+Java EE ofrece un rico conjunto de anotaciones relacionadas con la seguridad para los módulos EJB. Cada una de estas anotaciones se puede aplicar sobre uno o más tipos.
+
+![](http://snag.gy/WKYSA.jpg)
+
+* Se usan «Roles» para poder decir «QUIEN» puede llamar «QUE»
+* **@DeclareRoles** , **@RolesAllowed**, **@RunAs**, **@PermitAll**, **@DenyAll**.
+
+
+###@DeclareRoles 
+
+* Declara los roles permitidos en la aplicación(Solo se puede usar a nivel de clase)
+
+```java
+@Stateless
+@DeclareRoles({"A","B","C"})
+public class EjemploSessionBean
+```
+
+###@RolesAllowed
+
+* Define y declara los roles que pueden utilizarse para ejecutar un método(Se puede utilizar a nivel de clase o método)
+* RolesAllowed y DeclareRoles  pueden convivir
+* «Deployment Descriptor» sobre escribe a @RolesAllowed 
+
+A nivel de clase:
+
+```java
+@RolesAllowed({"A","B","C"})
+public class EjemploSessionBean{
+...
+}
+
+A nivel de método:
+
+...java
+@RolesAllowed({"A","B"})
+public String saludoEjb() throw new UnsupportedOperation{
+}
+```
+
+![](http://snag.gy/jHBl5.jpg)
+
+
+* Para poder iniciar los llamados a métodos por roles se necesita de un cliente que se autentique y propague los roles de seguridad
+* Esta parte le compete por completo a JEE no a la capa de EJB
+* Esta seguridad esta basada en JNDI con credenciales o un cliente web (servlet,ejbs, jsfs. etc) con los roles mapeados y credenciales
+* Por lo que configurar un cliente también depende totalmente del proveedor de servidor de aplicaciones
+
+![](http://snag.gy/ADt8x.jpg)
+
+
 ###@RunAs
 
-* ¿ Se pueden llamar a un EJB con roles desde otro EJB sin pasar por autenticación?
-* La anotación @RunAs nos permite inicializar la propagación de los «roles» con un «rol» especifico
+¿Se pueden llamar a un EJB con roles desde otro EJB sin pasar por autenticación?
 
 ![](http://snag.gy/R5g3j.jpg)
 
+* La anotación @RunAs nos permite inicializar la propagación de los «roles» con un «rol» especifico
+
 ###@PermitAll & @DenyAll
 
-* @PermitAll se puede usar a nivel de clase o método, permite que el método o ejb pueda ser accesado por  cualquier rol, PermitAll > RolesAllowed 
+* @PermitAll se puede usar a nivel de clase o método, permite que el método o ejb pueda ser accesado por  cualquier rol, @PermitAll > @RolesAllowed 
 * @DenyAll, no se pude accesar por ningún rol a los métodos marcador por esta anotación
-* Un método normal de ejb sin seguridad se dice que es un «uncheked method» que se comporta como un PermitAll 
-
+* Un método normal de ejb sin seguridad se dice que es un «uncheked method» que se comporta como un @PermitAll 
 
 ##EJB –  Seguridad «Programática» 
 
@@ -377,5 +386,4 @@ public class EmployeeServiceBean {
 Los Interceptors se puede usar a nivel clase, métodos o ambos. Para excluir un método desde un interceptor de nivel de clase podemos utilizar la anotacion @ExcludeClassInterceptors para ese método.
 
 Podemos utilizar el elemento interceptor de ejb-jar.xml descriptor de despliegue para especificar interceptores si se prefiere.
-
 
