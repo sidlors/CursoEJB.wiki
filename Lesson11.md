@@ -138,7 +138,30 @@ El fragmento está instruyendo al contenedor EJB para permitir que cualquier suj
 
 y finalmente se permite que cualquier sujeto con rol hr_manager invocaque **todos** los métodos del ejb Employee
 
-Como en el web.xml tendremos que incluir definiciones de roles en el despliegue descriptor. Así que tendremos que añadir tres elementos *<security-role>* en el archivo ejb-jar.xml para definir los roles que estamos utilizando. La sintaxis es la mismo que en el web.xml que se describio antes.
+Como en el web.xml tendremos que incluir definiciones de roles en el despliegue descriptor. Así que tendremos que añadir tres elementos *\<security-role\>* en el archivo ejb-jar.xml para definir los roles que estamos utilizando. La sintaxis es la mismo que en el web.xml es decir:
+
+```xml
+<security-constraint>
+<display-name>mgr resources</display-name>
+<web-resource-collection>
+<web-resource-name>managers</web-resource-name>
+<description/>
+<url-pattern>/mgr/*</url-pattern>
+<http-method>GET</http-method>
+<http-method>PUT</http-method>
+<http-method>POST</http-method>
+</web-resource-collection>
+<auth-constraint>
+<description/>
+<role-name>manager</role-name>
+</auth-constraint>
+</security-constraint>
+<!--Estos mismos roles deberan ir en nuestro ejb-jar.xml-->
+<security-role> 
+<description>All Manager </description> 
+<role-name>manager</role-name> 
+</security-role>
+```
 
 
 ![](http://snag.gy/qPpPM.jpg)
@@ -382,4 +405,3 @@ public class EmployeeServiceBean {
 Los Interceptors se puede usar a nivel clase, métodos o ambos. Para excluir un método desde un interceptor de nivel de clase podemos utilizar la anotacion @ExcludeClassInterceptors para ese método.
 
 Podemos utilizar el elemento interceptor de ejb-jar.xml descriptor de despliegue para especificar interceptores si se prefiere.
-
