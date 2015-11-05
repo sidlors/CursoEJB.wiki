@@ -188,7 +188,7 @@ Si necesitamos mapear los roles de nuestra aplicación en el servidor esto signi
 
 ![](http://snag.gy/qPpPM.jpg)
 
-##Security Annotation of EJB modules in Java EE 6
+##Security Annotation of EJB modules in Java EE
 
 Java EE ofrece un rico conjunto de anotaciones relacionadas con la seguridad para los módulos EJB. Cada una de estas anotaciones se puede aplicar sobre uno o más tipos.
 
