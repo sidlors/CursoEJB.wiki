@@ -262,3 +262,7 @@ Los MDB **NO**
 3. Cuando un mensaje llega a un destino de mensaje, el contenedor escoge la siguiente instancia disponible asociado a ese destino al servicio del mensaje
 
 _________________
+##Reglas y consideraciones generales
+
+* El metodo del MDB (onMessage) no puede lanzar Excepciones Checadas(Exception y derivados)
+
