@@ -145,8 +145,11 @@ Para nuestras practicas vamos a tener las siguientes consideracciones en GlassFi
 GlassFish (sun-ejb-jar.xml)
 
 (1) Definir el mapeo del rol utilizando la misma sintaxis que en el archivo sun-web.xml
+
 (2) agregar transporte de la seguridad del en los EJB utilizando el subelemento *ior-security-config* del elemento ejb.
+
 (3) agregar ademas de Servicios Web declaraciones de seguridad que utilizan el *endpoint* del servicio  web subelemento del elemento ejb.
+
 (4) Especificación del reino de autenticación para los EJB cuando se accede a ellos por el ACC usando:
 
 
