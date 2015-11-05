@@ -159,7 +159,109 @@ Java EE ofrece un rico conjunto de anotaciones relacionadas con la seguridad par
 
 ![](http://snag.gy/WKYSA.jpg)
 
+* Se usan «Roles» para poder decir «QUIEN» puede llamar «QUE»
+* **@DeclareRoles** , **@RolesAllowed**, **@RunAs**, **@PermitAll**, **@DenyAll**.
+
+
+###@DeclareRoles 
+
+* Solo se puede usar a nivel de clase
+* Declara los roles permitidos en la aplicación
+
+```java
+@Stateless
+@DeclareRoles({"A","B","C"})
+public class EjemploSessionBean
+```
+
+###@RolesAllowed
+
+* Se puede utilizar a nivel de clase o método
+* Define y declara los roles que pueden utilizarse para ejecutar un método
+* RolesAllowed y DeclareRoles  pueden convivir
+* «Deployment Descriptor» > RolesAllowed 
+
+A nivel de clase:
+
+```java
+@RolesAllowed({"A","B","C"})
+public class EjemploSessionBean{
+...
+}
+
+A nivel de método:
+
+...java
+@RolesAllowed({"A","B"})
+public String saludoEjb() throw new UnsupportedOpera{
+}
+```
+
 ![](http://snag.gy/jHBl5.jpg)
+
+###Desventajas
+
+* Desgraciadamente la configuración de la seguridad a nivel del contenedor depende totalmente del proveedor de servidor de aplicaciones
+
+* Esto significa que aunque nosotros declaremos los roles con **@DeclareRoles**  o **@RolesAllowed**, necesitamos  mapearlos en el servidor, ya sea por consola lo cual hara que dicho mapeo sea a nivel de JEE Application server y todo los ear,war deployados en el o na nivel de aplicacion.
+
+
+![](http://snag.gy/qPpPM.jpg)
+
+
+* Para poder iniciar los llamados a métodos por roles se necesita de un cliente que se autentique y propague los roles de seguridad
+* Esta parte le compete por completo a JEE no a la capa de EJB
+* Esta seguridad esta basada en JNDI con credenciales o un cliente web(servlet) con los roles mapeados y credenciales
+* Por lo que configurar un cliente también depende totalmente del proveedor de servidor de aplicaciones
+
+![](http://snag.gy/ADt8x.jpg)
+
+* Mapear los roles en glassfish-web.xml 
+* Este archivo se encuentra en la WAR
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE glassfish-web-app PUBLIC "-//GlassFish.org//DTD GlassFish Application Server 3.1 Servlet 3.0//EN" "http://glassfish.org/dtds/glassfish-web-app_3_0-1.dtd">
+<glassfish-web-app error-url="">
+  <security-role-mapping>
+    <role-name>oro</role-name>
+    <principal-name>admin</principal-name>
+  </security-role-mapping>
+...
+</glassfish-web-app>
+```
+
+###@RunAs
+
+* ¿ Se pueden llamar a un EJB con roles desde otro EJB sin pasar por autenticación?
+* La anotación @RunAs nos permite inicializar la propagación de los «roles» con un «rol» especifico
+
+![](http://snag.gy/R5g3j.jpg)
+
+###@PermitAll & @DenyAll
+
+* @PermitAll se puede usar a nivel de clase o método, permite que el método o ejb pueda ser accesado por  cualquier rol, PermitAll > RolesAllowed 
+* @DenyAll, no se pude accesar por ningún rol a los métodos marcador por esta anotación
+* Un método normal de ejb sin seguridad se dice que es un «uncheked method» que se comporta como un PermitAll 
+
+
+##EJB –  Seguridad «Programática» 
+
+* El programador puede utilizar el modo programático para saber si ejecutar algo o no
+* Para esto se utiliza el SessionContext
+* Los métodos que nos sirven son getCallerPrincipal() y isCallerInRole()
+* getCallerPrincipal : Nos trae el usuario principal que esta ejecutando el método
+* isCallerInRole: le podemos preguntar al SessionContext cual es el rol que se esta propagando
+
+```java
+...
+Principal principal = context.getCallerPrincipal():
+
+System.out.println("principal.getName(): "+principal.getName());
+System.out.println(context.isCalerInRole("bronce"));
+
+...
+```
 
 El siguiente fragmento muestra cómo podemos usar estas anotaciones para aplicar las mismas restricciones de seguridad que declararon en el descriptor de despliegue se muestra en la lista 4 en el código fuente se muestra en la entidad
 
@@ -208,15 +310,14 @@ Similar al módulo web que tenía una carrera como elemento de la norma descript
 
 ```xml
 <security-identity>
-<run-as>
-<description/>
-<role-name>internal_role</role-name>
-</run-as>
+   <run-as>
+       <description/>
+       <role-name>internal_role</role-name>
+   </run-as>
 </security-identity>
 ```
 
 Este fragmento de código debe ser colocado en el interior del elemento de la declaración de EJB el descriptor de despliegue
-
 
 
 ####Seguridad de Módulos EJB programaticamente
@@ -277,123 +378,4 @@ Los Interceptors se puede usar a nivel clase, métodos o ambos. Para excluir un 
 
 Podemos utilizar el elemento interceptor de ejb-jar.xml descriptor de despliegue para especificar interceptores si se prefiere.
 
-El proceso de autenticación tiene dos fases:
 
-* El establecimiento de identidades de usuario
-  - Requiere que los usuarios de una aplicación sean conocidos de antemano para el sistema de seguridad(Dentro del Reino)
-* Autenticación de un *caller* contra la identidad establecida
-  - Se realiza utilizando los datos de entrada suministrados por *el que llama* (**caller**) en contra de las credenciales del correspondiente principal almacenados en la infraestructura de seguridad.
-
-![](http://snag.gy/yjTAv.jpg)
-
-* Hay de 2 tipos: declarativa y programática
-![](http://snag.gy/5mSei.jpg)
-
-* La seguridad en la capa de EJB no autentica solo autoriza
-
-* Se pueden utilizar anotaciones o el descriptor de despliegue
-
-* Se usan «Roles» para poder decir «QUIEN» puede llamar «QUE»
-* **@DeclareRoles** , **@RolesAllowed**, **@RunAs**, **@PermitAll**, **@DenyAll**.
-
-
-
-##EJB – Seguridad Declarativa
-
-###@DeclareRoles 
-
-* Solo se puede usar a nivel de clase
-* Declara los roles permitidos en la aplicación
-
-```java
-@Stateless
-@DeclareRoles({"A","B","C"})
-public class EjemploSessionBean
-```
-
-###@RolesAllowed
-
-* Se puede utilizar a nivel de clase o método
-* Define y declara los roles que pueden utilizarse para ejecutar un método
-* RolesAllowed y DeclareRoles  pueden convivir
-* «Deployment Descriptor» > RolesAllowed 
-
-A nivel de clase:
-
-```java
-@RolesAllowed({"A","B","C"})
-public class EjemploSessionBean{
-...
-}
-
-A nivel de método:
-
-...java
-@RolesAllowed({"A","B"})
-public String saludoEjb() throw new UnsupportedOpera{
-}
-```
-
-###Desventajas
-
-* Desgraciadamente la configuración de la seguridad a nivel del contenedor depende totalmente del proveedor de servidor de aplicaciones
-
-* Esto significa que aunque nosotros declaremos los roles con **@DeclareRoles**  o **@RolesAllowed**, necesitamos  mapearlos en el servidor. 
-
-
-![](http://snag.gy/qPpPM.jpg)
-
-
-* Para poder iniciar los llamados a métodos por roles se necesita de un cliente que se autentique y propague los roles de seguridad
-* Esta parte le compete por completo a JEE no a la capa de EJB
-* Esta seguridad esta basada en JNDI con credenciales o un cliente web(servlet) con los roles mapeados y credenciales
-* Por lo que configurar un cliente también depende totalmente del proveedor de servidor de aplicaciones
-
-![](http://snag.gy/ADt8x.jpg)
-
-* Mapear los roles en glassfish-web.xml 
-* Este archivo se encuentra en la WAR
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE glassfish-web-app PUBLIC "-//GlassFish.org//DTD GlassFish Application Server 3.1 Servlet 3.0//EN" "http://glassfish.org/dtds/glassfish-web-app_3_0-1.dtd">
-<glassfish-web-app error-url="">
-  <security-role-mapping>
-    <role-name>oro</role-name>
-    <principal-name>admin</principal-name>
-  </security-role-mapping>
-...
-</glassfish-web-app>
-```
-
-###@RunAs
-
-* ¿ Se pueden llamar EJB con roles desde otro EJB sin pasar por autenticación?
-* La anotación @RunAs nos permite inicializar la propagación de los «roles» con un «rol» especifico
-
-![](http://snag.gy/R5g3j.jpg)
-
-###@PermitAll & @DenyAll
-
-* @PermitAll se puede usar a nivel de clase o método, permite que el método o ejb pueda ser accesado por  cualquier rol, PermitAll > RolesAllowed 
-* @DenyAll, no se pude accesar por ningún rol a los métodos marcador por esta anotación
-* Un método normal de ejb sin seguridad se dice que es un «uncheked method» que se comporta como un PermitAll 
-
-
-##EJB –  Seguridad «Programática» 
-
-* El programador puede utilizar el modo programático para saber si ejecutar algo o no
-* Para esto se utiliza el SessionContext
-* Los métodos que nos sirven son getCallerPrincipal() y isCallerInRole()
-* getCallerPrincipal : Nos trae el usuario principal que esta ejecutando el método
-* isCallerInRole: le podemos preguntar al SessionContext cual es el rol que se esta propagando
-
-```java
-...
-Principal principal = context.getCallerPrincipal():
-
-System.out.println("principal.getName(): "+principal.getName());
-System.out.println(context.isCalerInRole("bronce"));
-
-...
-```
