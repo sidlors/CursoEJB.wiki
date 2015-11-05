@@ -38,6 +38,14 @@ Cuando se accede al contenedor EJB por un cliente no web, el contenedor EJB sí 
 
 ![](http://snag.gy/bTU15.jpg)
 
+###
+
+Como contenedor web y el módulo Web podemos reforzar la seguridad en los módulos EJB también.
+
+En un módulo EJB podemos reforzar la seguridad (autenticación y autorización) en Beans de Entidad y beans de sesión. Sin la aplicación de seguridad para los bancos multilaterales de desarrollo.
+
+En la imagen anterior se puede ver que o bien acceder a los EJB a través de contenedores Web o por medio del ACC. En el primer método, el contenedor Web lleva a cabo la autenticación y propagar el objeto de contenedor EJB cuando se usa EJBs. En el segundo método, el ACC realiza la autenticación y pasar sobre el sujeto durante la inicialización del contexto al contenedor EJB de autorización
+
 Cada aplicación Java EE pueden consistir de múltiples módulos como se muestra  Cada uno de estos módulos puede tener cero o más descriptores de despliegue que puede contener diferente tipos de configuración para los componentes de la aplicación (JSP, Servlets, EJB, Etc.) incluyendo pero no limitado a sus descripciones de seguridad.
 
 ![Security.pdf Dzone](http://snag.gy/uerIP.jpg)
@@ -46,6 +54,39 @@ Se muestra estos archivos y su ubicación. Aunque todos el vendedor implementaci
 
 ![Security.pdf Dzone](http://snag.gy/575iR.jpg)
 
+
+Imaginemos que tenemos el siguiente *entity bean*
+
+```java
+@Entity 
+public class Employee implements Serializable { 
+    public String getName() { 
+        return “name”; 
+    } 
+    public void promote(Position toPosition) { 
+          //promote the emplyee 
+    } 
+    public List<EvaluationRecords> getEvaluationRecords() { 
+       List<EvaluationRecords> evalRecord; 
+       //return a list containing all 
+       // EvaluationRecords of 
+      //this employee 
+      return evalRecord; 
+    } 
+    public List<EvaluationRecords> getEvaluationRecords(Date from, Date to) 
+{ 
+List<EvaluationRecords> evalRecord; 
+//return a list containin all 
+//productivity evaluation of 
+//this employee in the given time range 
+return evalRecord; 
+} 
+@Id 
+private Integer id; 
+public Employee() { 
+} 
+}
+```
 
 * Hay muchas capas de seguridad que se pueden implementar en una aplicación JEE
 * Para entender como se maneja la seguridad en EJB 3.1 debemos tener contexto de la seguridad en todas las capas de JEE 
