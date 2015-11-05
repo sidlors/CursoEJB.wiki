@@ -276,7 +276,7 @@ System.out.println(context.isCalerInRole("bronce"));
 ...
 ```
 
-El siguiente fragmento muestra cómo podemos usar estas anotaciones para aplicar las mismas restricciones de seguridad que declararon en el descriptor de despliegue se muestra en la lista 4 en el código fuente se muestra en la entidad
+El siguiente fragmento muestra cómo podemos usar estas anotaciones para aplicar las mismas restricciones de seguridad que declararon en el descriptor de despliegue se muestra [el el Ejemplo](Lesson11#ejemplo) del código fuente se muestra en la entityBean Employee
 
 ```java
 @Entity 
@@ -319,7 +319,8 @@ public class Employee implements Serializable {
 
 Usando sólo dos anotaciones @RolesAllowed y @DeclareRoles, nos libera de la agregar todos los elementos al descriptor de despliegue.
 
-Similar al módulo web que tenía una carrera como elemento de la norma descriptor de despliegue, aquí en el módulo EJB tenemos el mismo elemento. Este elemento permitirá llamadas salientes desde el EJB de utilizar una función específica incluido en el elemento *role-name*
+Así como se tenia en el módulo web un *run-as* en el descriptor de despliegue, aquí en el módulo EJB tenemos el mismo elemento. Este elemento permitirá llamadas salientes desde el EJB para utilizar un rol específico incluido en el elemento *role-name*
+
 
 ```xml
 <security-identity>
