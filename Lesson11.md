@@ -94,7 +94,7 @@ public class Employee implements Serializable {
 }
 ```
 
-Ahora en el descriptor de despliegue puede tener algo como el siguiente fragmento de restrinja la ejecución de método(s) del bean Empleado sobre ciertos roles:
+Ahora en el descriptor de despliegue puede tener algo como el siguiente fragmento de restrinja la ejecución de método(s) del Entitybean Empleado sobre ciertos roles:
 
 ```xml
 <method-permission> 
@@ -111,11 +111,12 @@ Ahora en el descriptor de despliegue puede tener algo como el siguiente fragment
       <ejb-name>employee</ejb-name> 
       <method-name>getEvaluationRecords</method-name> 
       <method-params> 
-      <method-param>from</method-param> 
-      <method-param>to</method-param> 
+         <method-param>from</method-param> 
+         <method-param>to</method-param> 
       </method-params> 
     </method> 
 </method-permission>
+
 <method-permission> 
     <role-name>hr_manager</role-name> 
    <method> 
@@ -125,24 +126,37 @@ Ahora en el descriptor de despliegue puede tener algo como el siguiente fragment
 </method-permission> 
 ```
 
-Este fragmento se debe colocar dentro de la declaración de EJB para invocar cualquier método del EJB bajo el rol dado.
+Este fragmento se debe colocar dentro de la declaración de EJB (ejb-jar.xml) para invocar cualquier método del EJB bajo los roless dados.
 
-El fragmento está instruyendo al contenedor EJB para permitir que cualquier sujeto con rol manager que invoque el metodo getName, y sólo los getEvaluationRecords sobrecargas que toma un intervalo de fechas. Entonces se permite que cualquier sujeto con rol hr_manager invocaque todos los métodos del ejb Employee
+El fragmento está instruyendo al contenedor EJB para permitir que cualquier sujeto con rol manager pueda invocar el metodo getName y sólo la sobrecarga de metodo getEvaluationRecords que toma un intervalo de fechas. 
+
+y finalmente se permite que cualquier sujeto con rol hr_manager invocaque **todos** los métodos del ejb Employee
 
 Como en el web.xml tendremos que incluir definiciones de roles en el despliegue descriptor. Así que tendremos que añadir tres elementos *<security-role>* en el archivo ejb-jar.xml para definir los roles que estamos utilizando. La sintaxis es la mismo que en el web.xml que se describio antes.
 
 Dijimos que el módulo EJB realiza la autenticación sólo cuando se accede desde el ACC y todas las configuraciones de la autenticación son proporcionadas por los descriptores de despliegue específicos del proveedor.
 
-Vendedor descriptor de despliegue específico para el módulo EJB están a continuacion:
+Aqui estan algunos DD de Vendedors específicos para el módulo EJB a continuacion:
 
 ![](http://snag.gy/nCYqt.jpg)
+
+Para nuestras practicas vamos a tener las siguientes consideracciones en GlassFish
+
+GlassFish (sun-ejb-jar.xml)
+
+(1) Definir el mapeo del rol utilizando la misma sintaxis que en el archivo sun-web.xml
+(2) agregar transporte de la seguridad del en los EJB utilizando el subelemento *ior-security-config* del elemento ejb.
+(3) agregar ademas de Servicios Web declaraciones de seguridad que utilizan el *endpoint* del servicio  web subelemento del elemento ejb.
+(4) Especificación del reino de autenticación para los EJB cuando se accede a ellos por el ACC usando:
+
 
 ###Security Annotation of EJB modules in Java EE 6
 
 Java EE ofrece un rico conjunto de anotaciones relacionadas con la seguridad para los módulos EJB. Cada una de estas anotaciones se puede aplicar sobre uno o más tipos.
 
+![](http://snag.gy/WKYSA.jpg)
 
-El siguiente fragmento muestra cómo podemos usar estas anotaciones a aplicar las mismas restricciones de seguridad que declaramos en el descriptor de despliegue se muestra en la  en el código fuente de la entidad que se muestran en el Listado 3
+![](http://snag.gy/jHBl5.jpg)
 
 El siguiente fragmento muestra cómo podemos usar estas anotaciones para aplicar las mismas restricciones de seguridad que declararon en el descriptor de despliegue se muestra en la lista 4 en el código fuente se muestra en la entidad
 
@@ -150,38 +164,42 @@ El siguiente fragmento muestra cómo podemos usar estas anotaciones para aplicar
 @Entity 
 @DeclareRoles({“manager”,”hr_manager”})
 public class Employee implements Serializable { 
-@RolesAllowed({“manager”,”hr_manager”})
-public String getName() { 
-return “name”; 
-} 
-@RolesAllowed(”hr_manager”)
-public void promote(Position toPosition) { 
-//promote the emplyee 
-} 
-@RolesAllowed({“manager”,”hr_manager”})
-public List<EvaluationRecords> getEvaluationRecords() { 
-List<EvaluationRecords> evalRecord; 
-//return a list containing all 
-// EvaluationRecords of 
-//this employee 
-return evalRecord; 
-} 
-@RolesAllowed(”hr_manager”)
-public List<EvaluationRecords> getEvaluationRecords(Date from, Date to) { 
-List<EvaluationRecords> evalRecord; 
-//return a list containin all 
-//productivity evaluation of 
-//this employee in the given time range 
-return evalRecord; 
-} 
-@Id 
-private Integer id; 
-public Employee() { 
-} 
+    @RolesAllowed({“manager”,”hr_manager”})
+    public String getName() { 
+      return “name”; 
+    } 
+    
+    @RolesAllowed(”hr_manager”)
+    public void promote(Position toPosition) { 
+       //promote the emplyee 
+    } 
+
+    @RolesAllowed({“manager”,”hr_manager”})
+    public List<EvaluationRecords> getEvaluationRecords() { 
+       List<EvaluationRecords> evalRecord; 
+       //return a list containing all 
+       // EvaluationRecords of 
+       //this employee 
+       return evalRecord; 
+    } 
+
+    @RolesAllowed(”hr_manager”)
+    public List<EvaluationRecords> getEvaluationRecords(Date from, Date to) { 
+       List<EvaluationRecords> evalRecord; 
+       //return a list containin all 
+       //productivity evaluation of 
+       //this employee in the given time range 
+       return evalRecord; 
+    } 
+
+    @Id 
+    private Integer id; 
+    public Employee() { 
+    } 
 }
 ```
 
-Usando sólo dos anotaciones @RolesAllowed y @DeclareRoles, nos libera de la adición de todos los elementos del descriptor de despliegue.
+Usando sólo dos anotaciones @RolesAllowed y @DeclareRoles, nos libera de la agregar todos los elementos al descriptor de despliegue.
 
 Similar al módulo web que tenía una carrera como elemento de la norma descriptor de despliegue, aquí en el módulo EJB tenemos el mismo elemento. Este elemento permitirá llamadas salientes desde el EJB de utilizar una función específica incluido en el elemento *role-name*
 
@@ -197,54 +215,48 @@ Similar al módulo web que tenía una carrera como elemento de la norma descript
 Este fragmento de código debe ser colocado en el interior del elemento de la declaración de EJB el descriptor de despliegue
 
 
-GlassFish (sun-ejb-jar.xml)
 
-(1) Definir el mapeo del rol utilizando la misma sintaxis que en el archivo sun-web.xml
-(2) agregar transporte de la seguridad del en los EJB utilizando el subelemento *ior-security-config* del elemento ejb.
-(3) agregar ademas de Servicios Web declaraciones de seguridad que utilizan el *endpoint* del servicio  web subelemento del elemento ejb.
-(4) Especificación del reino de autenticación para los EJB cuando se accede a ellos por el ACC usando:
+####Seguridad de Módulos EJB programaticamente
 
-####Asegurar Módulos EJB mediante programación 
-
-Podemos usar el contexto EJB, javax.ejb.EJBContext, para comprobar
-si el usuario actual tiene un rol específico utilizando el método isCallerInRole  o podemos extraer el nombre principal del sujeto utilizando el método getCallerPrincipal. 
+Podemos usar el javax.ejb.EJBContext para comprobar si el usuario actual tiene un rol específico utilizando el método isCallerInRole  o podemos extraer el nombre principal del sujeto utilizando el método getCallerPrincipal. 
 
 Por ejemplo:
 
 ```java
 @Stateless 
-public class EmployeeServiceBean 
-{ 
-@Resource 
-SessionContext ctx; 
-public void raiseEmployeePaygrade(int amount, long empID){ 
-Employee employee = null; 
-//find the employee 
-String raisedBy =ctx.getCallerPrincipal().getName(); 
-employee.raisePayGrade(850000, raisedBy); 
-//persist the employee 
-} 
+public class EmployeeServiceBean{ 
+  @Resource 
+  SessionContext ctx; 
+  
+  public void raiseEmployeePaygrade(int amount, long empID){ 
+     Employee employee = null; 
+     //find the employee 
+     String raisedBy =ctx.getCallerPrincipal().getName(); 
+     employee.raisePayGrade(850000, raisedBy); 
+     //persist the employee 
+  } 
 }
 ```
 
-En el código del ejemplo anterior inyectamos el contexto y luego utilizamos para obtener el nombre principal. Entonces lo usamos para mantener registro de quién cambiado el salario de los empleados.
+En el código del ejemplo anterior inyectamos el contexto y luego lo utilizamos para obtener el nombre principal. Entonces lo usamos para mantener registro de quién cambiado el salario de los empleados.
 
-Podemos utilizar el interceptor *around Invoke* para interceptar un métodos negocio EJB . Interceptar la llamada nos permite acceder al nombre del método, sus parámetros, el contexto EJB (y por lo tanto a los  métodos isCallerInRole y getCallerPrincipal). Podemos realizar tareas como la seguridad comprobar, chequeo y la auditoría o para cambiar los valores de los parámetros de métodos usando interceptores.
+Podemos utilizar el interceptor *around Invoke* para interceptar un métodos negocio EJB . Interceptar la llamada nos permite acceder al nombre del método, sus parámetros, al contexto EJB (y por lo tanto a los  métodos isCallerInRole y getCallerPrincipal). Podemos realizar tareas como la comprobacion de seguridad , chequeo y la auditoría o para cambiar los valores de los parámetros de métodos usando interceptores.
 
 ```java
 public class SampleInterceptor { 
-@Resource 
-private EJBContext context; 
-@AroundInvoke 
-protected Object audit(InvocationContext ctx) throws Exception { 
-Principal p = context.getCallerPrincipal(); 
-if (userIsValid(p)) { 
-//do some logging... 
-}else{ 
-//logging and raising exception.. 
-} 
-return ctx.proceed(); 
-} 
+  @Resource 
+  private EJBContext context; 
+  
+  @AroundInvoke 
+  protected Object audit(InvocationContext ctx) throws Exception { 
+     Principal p = context.getCallerPrincipal(); 
+     if (userIsValid(p)) { 
+           //do some logging... 
+     }else{ 
+           //logging and raising exception.. 
+     }
+     return ctx.proceed(); 
+  } 
 }
 ```
 
@@ -258,10 +270,9 @@ public class EmployeeServiceBean {
 }
 ```
 
-Los Interceptors puede esar a nivel clases, métodos o ambos. Para excluir un método desde un interceptor de nivel de clase podemos utilizar la anotacion @ExcludeClassInterceptors para ese método.
+Los Interceptors se puede usar a nivel clase, métodos o ambos. Para excluir un método desde un interceptor de nivel de clase podemos utilizar la anotacion @ExcludeClassInterceptors para ese método.
 
 Podemos utilizar el elemento interceptor de ejb-jar.xml descriptor de despliegue para especificar interceptores si se prefiere.
-
 
 El proceso de autenticación tiene dos fases:
 
