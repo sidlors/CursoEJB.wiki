@@ -371,7 +371,7 @@ public class SampleInterceptor {
 
 Para utilizar este interceptor sólo tenemos que colocar una anotación a un EJB, por ejemplo para interceptar cualquier llamada al método de *EmployeeServiceBean* podemos hacer lo siguiente.
 
-```
+```java
 @Interceptors(SampleInterceptor.class)
 @Stateless 
 public class EmployeeServiceBean {
