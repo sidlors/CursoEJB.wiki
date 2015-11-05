@@ -52,10 +52,7 @@ Cada aplicación Java EE pueden consistir de múltiples módulos como se muestra
 
 ![Security.pdf Dzone](http://snag.gy/uerIP.jpg)
 
-Se muestra estos archivos y su ubicación. Aunque todos el vendedor implementación específica descriptores están en formato XML que no es un requisito.
-
-![Security.pdf Dzone](http://snag.gy/575iR.jpg)
-
+Ejemplo: 
 
 Imaginemos que tenemos el siguiente *entity bean*
 
