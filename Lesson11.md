@@ -203,6 +203,9 @@ Consideraciones:
 * Para poder iniciar los llamados a métodos por roles se necesita de un cliente que se autentique y propague los roles de seguridad y esta parte le compete por completo a JEE y no a la capa de EJB
 * Esta seguridad esta basada en JNDI con credenciales o un cliente web (servlet,ejbs, jsfs. etc) con los roles mapeados y credenciales Por lo que configurar un cliente ya se mensiono, depende totalmente del proveedor de servidor de aplicaciones
 
+![](http://snag.gy/ADt8x.jpg)
+
+
 ![](http://snag.gy/WKYSA.jpg)
 
 ###@DeclareRoles 
@@ -237,7 +240,7 @@ public String saludoEjb() throw new UnsupportedOperation{
 }
 ```
 
-![](http://snag.gy/jHBl5.jpg)
+
 
 ###@RunAs
 
@@ -253,11 +256,9 @@ public String saludoEjb() throw new UnsupportedOperation{
 * @DenyAll, no se pude acceder por ningún rol a los métodos marcador por esta anotación
 * Un método normal de ejb sin seguridad se dice que es un «uncheked method» que se comporta como un @PermitAll 
 
-
 En resumen, las anotaciones puede aplicarse de la siguiente forma
 
-![](http://snag.gy/ADt8x.jpg)
-
+![](http://snag.gy/jHBl5.jpg)
 
 
 ##EJB –  Seguridad «Programática» 
