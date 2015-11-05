@@ -54,7 +54,7 @@ En un módulo EJB podemos reforzar la seguridad (autenticación y autorización)
 
 En la imagen anterior se puede ver que o bien acceder a los EJB a través de contenedores Web o por medio del ACC. 
 
-En el primer método, el contenedor Web lleva a cabo la autenticación y propagar el llamado al objeto de contenedor EJB. En el segundo método, el ACC realiza la autenticación y pasar sobre el durante la inicialización del contexto al contenedor EJB de autorización
+En el primer método, el contenedor Web lleva a cabo la autenticación y propagar el llamado al objeto de contenedor EJB. En el segundo método, el ACC realiza la autenticación del sujeto y pasa durante la inicialización del contexto la autorización al contenedor EJB 
 
 Cada aplicación Java EE pueden consistir de múltiples módulos como se muestra  Cada uno de estos módulos puede tener cero o más descriptores de despliegue que puede contener diferente tipos de configuración para los componentes de la aplicación (JSP, Servlets, EJB, Etc.) incluyendo pero no limitado a sus descripciones de seguridad.
 
@@ -96,11 +96,7 @@ public class Employee implements Serializable {
 }
 ```
 
-Dijimos que el módulo EJB realiza la autenticación sólo cuando se accede desde el ACC y todas las configuraciones de la autenticación son proporcionadas por los descriptores de despliegue específicos del proveedor. 
-
-Esto significa que aunque nosotros declaremos los roles con **@DeclareRoles**  o **@RolesAllowed**, necesitamos  mapearlos en el servidor, ya sea por consola lo cual hará que dicho mapeo sea a nivel de JEE Application server y todo los ear's, war's deployados tendrian acceso a los mismos roles, ó nivel de aplicación por medio del Deployment Descriptor.
-
-Continuando con el ejemplo entonces ahora en el descriptor de despliegue puede tener algo como el siguiente fragmento que restrinja la ejecución de método(s) del EntityBean Employee sobre ciertos roles:
+Ahora en el descriptor de despliegue puede tener algo como el siguiente fragmento que restrinja la ejecución de método(s) del EntityBean Employee sobre ciertos roles:
 
 ```xml
 <method-permission> 
@@ -138,30 +134,17 @@ El fragmento está instruyendo al contenedor EJB para permitir que cualquier suj
 
 y finalmente se permite que cualquier sujeto con rol hr_manager invocaque **todos** los métodos del ejb Employee
 
-Como en el web.xml tendremos que incluir definiciones de roles en el despliegue descriptor. Así que tendremos que añadir tres elementos *\<security-role\>* en el archivo ejb-jar.xml para definir los roles que estamos utilizando. La sintaxis es la mismo que en el web.xml es decir:
+Finalmente tenemos (Como en el web.xml) que incluir las definiciones de roles en el descriptor de despliegue, así que tendremos que añadir 2 elementos *\<security-role\>* en el archivo ejb-jar.xml para definir los roles que estamos utilizando. La sintaxis es la mismo que en el web.xml es decir:
 
 ```xml
-<security-constraint>
-<display-name>mgr resources</display-name>
-<web-resource-collection>
-<web-resource-name>managers</web-resource-name>
-<description/>
-<url-pattern>/mgr/*</url-pattern>
-<http-method>GET</http-method>
-<http-method>PUT</http-method>
-<http-method>POST</http-method>
-</web-resource-collection>
-<auth-constraint>
-<description/>
-<role-name>manager</role-name>
-</auth-constraint>
-</security-constraint>
-<!--Estos mismos roles deberan ir en nuestro ejb-jar.xml-->
+<!--Estos roles deberan ir en nuestro ejb-jar.xml-->
 <security-role> 
 <description>All Manager </description> 
 <role-name>manager</role-name> 
 </security-role>
 ```
+
+Dijimos que el módulo EJB realiza la autenticación sólo cuando se accede desde el ACC y todas las configuraciones de la autenticación son proporcionadas por los descriptores de despliegue específicos del proveedor. 
 
 
 ![](http://snag.gy/qPpPM.jpg)
@@ -169,6 +152,8 @@ Como en el web.xml tendremos que incluir definiciones de roles en el despliegue 
 Aqui estan algunos DD de Vendedors específicos para el módulo EJB a continuacion:
 
 ![](http://snag.gy/nCYqt.jpg)
+
+Esto significa que aunque nosotros declaremos los roles con **@DeclareRoles**  o **@RolesAllowed**, necesitamos  mapearlos en el servidor, ya sea por consola lo cual hará que dicho mapeo sea a nivel de JEE Application server y todo los ear's, war's deployados tendrian acceso a los mismos roles, ó nivel de aplicación por medio del Deployment Descriptor.
 
 Para nuestras practicas vamos a tener las siguientes consideraciones en GlassFish
 
