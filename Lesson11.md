@@ -192,15 +192,22 @@ Si necesitamos mapear los roles de nuestra aplicación en el servidor esto signi
 
 Java EE ofrece un rico conjunto de anotaciones relacionadas con la seguridad para los módulos EJB. Cada una de estas anotaciones se puede aplicar sobre uno o más tipos.
 
-![](http://snag.gy/WKYSA.jpg)
+Consideraciones:
 
 * Se usan «Roles» para poder decir «QUIEN» puede llamar «QUE»
-* **@DeclareRoles** , **@RolesAllowed**, **@RunAs**, **@PermitAll**, **@DenyAll**.
+ + **@DeclareRoles** 
+ + **@RolesAllowed**
+ + **@RunAs**
+ + **@PermitAll**
+ + **@DenyAll**.
+* Para poder iniciar los llamados a métodos por roles se necesita de un cliente que se autentique y propague los roles de seguridad y esta parte le compete por completo a JEE y no a la capa de EJB
+* Esta seguridad esta basada en JNDI con credenciales o un cliente web (servlet,ejbs, jsfs. etc) con los roles mapeados y credenciales Por lo que configurar un cliente ya se mensiono, depende totalmente del proveedor de servidor de aplicaciones
 
+![](http://snag.gy/WKYSA.jpg)
 
 ###@DeclareRoles 
 
-* Declara los roles permitidos en la aplicación(Solo se puede usar a nivel de clase)
+* Declara los roles permitidos en la aplicación (Solo se puede usar a nivel de clase)
 
 ```java
 @Stateless
@@ -212,7 +219,7 @@ public class EjemploSessionBean
 
 * Define y declara los roles que pueden utilizarse para ejecutar un método(Se puede utilizar a nivel de clase o método)
 * RolesAllowed y DeclareRoles  pueden convivir
-* «Deployment Descriptor» sobre escribe a @RolesAllowed 
+* «Deployment Descriptor» sobreescribe a @RolesAllowed 
 
 A nivel de clase:
 
@@ -232,15 +239,6 @@ public String saludoEjb() throw new UnsupportedOperation{
 
 ![](http://snag.gy/jHBl5.jpg)
 
-
-* Para poder iniciar los llamados a métodos por roles se necesita de un cliente que se autentique y propague los roles de seguridad
-* Esta parte le compete por completo a JEE no a la capa de EJB
-* Esta seguridad esta basada en JNDI con credenciales o un cliente web (servlet,ejbs, jsfs. etc) con los roles mapeados y credenciales
-* Por lo que configurar un cliente también depende totalmente del proveedor de servidor de aplicaciones
-
-![](http://snag.gy/ADt8x.jpg)
-
-
 ###@RunAs
 
 ¿Se pueden llamar a un EJB con roles desde otro EJB sin pasar por autenticación?
@@ -252,8 +250,15 @@ public String saludoEjb() throw new UnsupportedOperation{
 ###@PermitAll & @DenyAll
 
 * @PermitAll se puede usar a nivel de clase o método, permite que el método o ejb pueda ser accesado por  cualquier rol, @PermitAll > @RolesAllowed 
-* @DenyAll, no se pude accesar por ningún rol a los métodos marcador por esta anotación
+* @DenyAll, no se pude acceder por ningún rol a los métodos marcador por esta anotación
 * Un método normal de ejb sin seguridad se dice que es un «uncheked method» que se comporta como un @PermitAll 
+
+
+En resumen, las anotaciones puede aplicarse de la siguiente forma
+
+![](http://snag.gy/ADt8x.jpg)
+
+
 
 ##EJB –  Seguridad «Programática» 
 
