@@ -38,13 +38,15 @@ Cuando se accede al contenedor EJB por un cliente no web, el contenedor EJB sí 
 
 ![](http://snag.gy/bTU15.jpg)
 
-###
+###EJB MODULE SECURITY
 
-Como contenedor web y el módulo Web podemos reforzar la seguridad en los módulos EJB también.
+Tal como coen los contenedores web y podemos reforzar la seguridad en los módulos EJB también.
 
-En un módulo EJB podemos reforzar la seguridad (autenticación y autorización) en Beans de Entidad y beans de sesión. Sin la aplicación de seguridad para los bancos multilaterales de desarrollo.
+En un módulo EJB podemos reforzar la seguridad (autenticación y autorización) en Entities Beans y Session beans. 
 
-En la imagen anterior se puede ver que o bien acceder a los EJB a través de contenedores Web o por medio del ACC. En el primer método, el contenedor Web lleva a cabo la autenticación y propagar el objeto de contenedor EJB cuando se usa EJBs. En el segundo método, el ACC realiza la autenticación y pasar sobre el sujeto durante la inicialización del contexto al contenedor EJB de autorización
+En la imagen anterior se puede ver que o bien acceder a los EJB a través de contenedores Web o por medio del *Application Conteiner Client(ACC)*. 
+
+En el primer método, el contenedor Web lleva a cabo la autenticación y propagar el llado al objeto de contenedor EJB. En el segundo método, el ACC realiza la autenticación y pasar sobre el durante la inicialización del contexto al contenedor EJB de autorización
 
 Cada aplicación Java EE pueden consistir de múltiples módulos como se muestra  Cada uno de estos módulos puede tener cero o más descriptores de despliegue que puede contener diferente tipos de configuración para los componentes de la aplicación (JSP, Servlets, EJB, Etc.) incluyendo pero no limitado a sus descripciones de seguridad.
 
@@ -87,6 +89,57 @@ public Employee() {
 } 
 }
 ```
+Ahora en el descriptor de despliegue estándar tenemos puede tener algo como el siguiente fragmento de restrinja la ejecución del un(os) método(s) del bean Empleado sobre ciertos roles:
+
+```xml
+<method-permission> 
+   <role-name>manager</role-name> 
+   <method> 
+     <ejb-name>Employee</ejb-name> 
+     <method-name>getName</method-name> 
+   </method> 
+</method-permission> 
+
+<method-permission> 
+    <role-name>manager</role-name> 
+    <method> 
+      <ejb-name>employee</ejb-name> 
+      <method-name>getEvaluationRecords</method-name> 
+      <method-params> 
+      <method-param>from</method-param> 
+      <method-param>to</method-param> 
+      </method-params> 
+    </method> 
+</method-permission>
+<method-permission> 
+    <role-name>hr_manager</role-name> 
+   <method> 
+      <ejb-name>Employee</ejb-name> 
+      <method-name>*</method-name> 
+   </method> 
+</method-permission> 
+```
+
+Este fragmento se debe colocar dentro de la declaración de EJB para invocar cualquier método del EJB bajo el rol dado.
+
+El fragmento está instruyendo al contenedor EJB para permitir que cualquier sujeto con rol manager que invoque el metodo getName, y sólo los getEvaluationRecords sobrecargas que toma un intervalo de fechas. Entonces se permite que cualquier sujeto con rol hr_manager invocaque todos los métodos del ejb Employee
+
+Como web.xml tendremos que incluir definiciones de roles en el descriptor de despliegue . Así que tendremos que añadir tres elementos de seguridad en funciones en el ejb-jar.xml para definir los roles que estamos utilizando. La sintaxis es la mismo que el elemento web.xml
+
+Dijimos que el módulo EJB realiza la autenticación sólo cuando se accede desde el ACC y todas las configuraciones de la autenticación son proporcionadas por los descriptores de despliegue específicos del proveedor.
+
+Vendedor descriptor de despliegue específico para el módulo EJB están a continuacion:
+
+![](http://snag.gy/nCYqt.jpg)
+
+###Security Annotation of EJB modules in Java EE 6
+
+Java EE ofrece un rico conjunto de anotaciones relacionadas con la seguridad para los módulos EJB. Cada una de estas anotaciones se puede aplicar sobre uno o más tipos.
+
+
+El siguiente fragmento muestra cómo podemos usar estas anotaciones a aplicar las mismas restricciones de seguridad que declaramos en el descriptor de despliegue se muestra en la lista 4 en el código fuente de la entidad que se muestran en el Listado 3
+
+
 
 * Hay muchas capas de seguridad que se pueden implementar en una aplicación JEE
 * Para entender como se maneja la seguridad en EJB 3.1 debemos tener contexto de la seguridad en todas las capas de JEE 
