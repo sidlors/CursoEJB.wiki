@@ -3,6 +3,8 @@
 
 ###Lección 1 Presentación de Curso
 
+* [Hola Curso!](wiki#hola-curso)
+
 ###Lección 2 Presentación de Java EE 6
 
 * [Historia de JAVA EE](./lession2#historia)
