@@ -276,7 +276,31 @@ System.out.println(context.isCalerInRole("bronce"));
 ...
 ```
 
-El siguiente fragmento muestra cómo podemos usar estas anotaciones para aplicar las mismas restricciones de seguridad que declararon en el descriptor de despliegue se muestra [el el Ejemplo](Lesson11#ejemplo) del código fuente se muestra en la entityBean Employee
+Podemos usar el javax.ejb.EJBContext para comprobar si el usuario actual tiene un rol específico utilizando el método isCallerInRole  o podemos extraer el nombre principal del sujeto utilizando el método getCallerPrincipal. 
+
+Por ejemplo:
+
+```java
+@Stateless 
+public class EmployeeServiceBean{ 
+  @Resource 
+  SessionContext ctx; 
+  
+  public void raiseEmployeePaygrade(int amount, long empID){ 
+     Employee employee = null; 
+     //find the employee 
+     String raisedBy =ctx.getCallerPrincipal().getName(); 
+     employee.raisePayGrade(850000, raisedBy); 
+     //persist the employee 
+  } 
+}
+```
+
+En el código del ejemplo anterior inyectamos el contexto y luego lo utilizamos para obtener el nombre principal. Entonces lo usamos para mantener registro de quién cambiado el salario de los empleados.
+
+
+
+El siguiente fragmento muestra cómo podemos usar estas anotaciones para aplicar las mismas restricciones de seguridad que declararon en el descriptor de despliegue se muestra [en el Ejemplo](Lesson11#ejemplo) del código fuente se muestra en la entityBean Employee
 
 ```java
 @Entity 
@@ -333,30 +357,7 @@ Así como se tenia en el módulo web un *run-as* en el descriptor de despliegue,
 
 Este fragmento de código debe ser colocado en el interior del elemento de la declaración de EJB el descriptor de despliegue
 
-
-####Seguridad de Módulos EJB programaticamente
-
-Podemos usar el javax.ejb.EJBContext para comprobar si el usuario actual tiene un rol específico utilizando el método isCallerInRole  o podemos extraer el nombre principal del sujeto utilizando el método getCallerPrincipal. 
-
-Por ejemplo:
-
-```java
-@Stateless 
-public class EmployeeServiceBean{ 
-  @Resource 
-  SessionContext ctx; 
-  
-  public void raiseEmployeePaygrade(int amount, long empID){ 
-     Employee employee = null; 
-     //find the employee 
-     String raisedBy =ctx.getCallerPrincipal().getName(); 
-     employee.raisePayGrade(850000, raisedBy); 
-     //persist the employee 
-  } 
-}
-```
-
-En el código del ejemplo anterior inyectamos el contexto y luego lo utilizamos para obtener el nombre principal. Entonces lo usamos para mantener registro de quién cambiado el salario de los empleados.
+###Uso de Interceptores para la seguridad
 
 Podemos utilizar el interceptor *around Invoke* para interceptar un métodos negocio EJB . Interceptar la llamada nos permite acceder al nombre del método, sus parámetros, al contexto EJB (y por lo tanto a los  métodos isCallerInRole y getCallerPrincipal). Podemos realizar tareas como la comprobacion de seguridad , chequeo y la auditoría o para cambiar los valores de los parámetros de métodos usando interceptores.
 
