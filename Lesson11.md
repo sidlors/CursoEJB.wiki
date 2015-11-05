@@ -60,7 +60,7 @@ Cada aplicación Java EE pueden consistir de múltiples módulos como se muestra
 
 ![Security.pdf Dzone](http://snag.gy/uerIP.jpg)
 
-Ejemplo: 
+###Ejemplo
 
 Imaginemos que tenemos el siguiente *entity bean*
 
