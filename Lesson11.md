@@ -188,7 +188,7 @@ Si necesitamos mapear los roles de nuestra aplicación en el servidor esto signi
 
 ![](http://snag.gy/qPpPM.jpg)
 
-###Security Annotation of EJB modules in Java EE 6
+##Security Annotation of EJB modules in Java EE 6
 
 Java EE ofrece un rico conjunto de anotaciones relacionadas con la seguridad para los módulos EJB. Cada una de estas anotaciones se puede aplicar sobre uno o más tipos.
 
@@ -201,9 +201,8 @@ Consideraciones:
  + **@PermitAll**
  + **@DenyAll**.
 * Para poder iniciar los llamados a métodos por roles se necesita de un cliente que se autentique y propague los roles de seguridad y esta parte le compete por completo a JEE y no a la capa de EJB
-* Esta seguridad esta basada en JNDI con credenciales o un cliente web (servlet,ejbs, jsfs. etc) con los roles mapeados y credenciales Por lo que configurar un cliente ya se mensiono, depende totalmente del proveedor de servidor de aplicaciones
-
 ![](http://snag.gy/ADt8x.jpg)
+* Esta seguridad esta basada en JNDI con credenciales o un cliente web (servlet,ejbs, jsfs. etc) con los roles mapeados y credenciales Por lo que configurar un cliente ya se mensiono, depende totalmente del proveedor de servidor de aplicaciones
 
 
 ![](http://snag.gy/WKYSA.jpg)
@@ -239,8 +238,6 @@ A nivel de método:
 public String saludoEjb() throw new UnsupportedOperation{
 }
 ```
-
-
 
 ###@RunAs
 
