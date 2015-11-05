@@ -200,12 +200,15 @@ Consideraciones:
  + **@RunAs**
  + **@PermitAll**
  + **@DenyAll**.
-* Para poder iniciar los llamados a métodos por roles se necesita de un cliente que se autentique y propague los roles de seguridad y esta parte le compete por completo a JEE y no a la capa de EJB
-![](http://snag.gy/ADt8x.jpg)
-* Esta seguridad esta basada en JNDI con credenciales o un cliente web (servlet,ejbs, jsfs. etc) con los roles mapeados y credenciales Por lo que configurar un cliente ya se mensiono, depende totalmente del proveedor de servidor de aplicaciones
-
 
 ![](http://snag.gy/WKYSA.jpg)
+
+
+* Para poder iniciar los llamados a métodos por roles se necesita de un cliente que se autentique y propague los roles de seguridad y esta parte le compete por completo a JEE y no a la capa de EJB
+
+![](http://snag.gy/ADt8x.jpg)
+
+* Esta seguridad esta basada en JNDI con credenciales o un cliente web (servlet,ejbs, jsfs. etc) con los roles mapeados y credenciales Por lo que configurar un cliente, ya se mencionó antes, depende totalmente del proveedor de servidor de aplicaciones
 
 ###@DeclareRoles 
 
@@ -220,8 +223,8 @@ public class EjemploSessionBean
 ###@RolesAllowed
 
 * Define y declara los roles que pueden utilizarse para ejecutar un método(Se puede utilizar a nivel de clase o método)
-* RolesAllowed y DeclareRoles  pueden convivir
-* «Deployment Descriptor» sobreescribe a @RolesAllowed 
+* RolesAllowed y DeclareRoles  pueden ir juntas
+* «ejb-jar.xml» sobreescribe a @RolesAllowed 
 
 A nivel de clase:
 
@@ -230,10 +233,10 @@ A nivel de clase:
 public class EjemploSessionBean{
 ...
 }
-
+```
 A nivel de método:
 
-...java
+```java
 @RolesAllowed({"A","B"})
 public String saludoEjb() throw new UnsupportedOperation{
 }
@@ -241,11 +244,11 @@ public String saludoEjb() throw new UnsupportedOperation{
 
 ###@RunAs
 
-¿Se pueden llamar a un EJB con roles desde otro EJB sin pasar por autenticación?
+¿Se pueden llamar a un EJB con roles desde otro EJB sin pasar por autenticación? , si se puede
 
 ![](http://snag.gy/R5g3j.jpg)
 
-* La anotación @RunAs nos permite inicializar la propagación de los «roles» con un «rol» especifico
+* La anotación @RunAs nos permite iniciar la propagación de los «roles» con un «rol» especifico
 
 ###@PermitAll & @DenyAll
 
@@ -261,10 +264,10 @@ En resumen, las anotaciones puede aplicarse de la siguiente forma
 ##EJB –  Seguridad «Programática» 
 
 * El programador puede utilizar el modo programático para saber si ejecutar algo o no
-* Para esto se utiliza el SessionContext
-* Los métodos que nos sirven son getCallerPrincipal() y isCallerInRole()
-* getCallerPrincipal : Nos trae el usuario principal que esta ejecutando el método
-* isCallerInRole: le podemos preguntar al SessionContext cual es el rol que se esta propagando
+
+* Podemos usar el javax.ejb.EJBContext para comprobar si el usuario actual tiene un rol específico utilizando el método isCallerInRole()  o podemos extraer el nombre principal del sujeto utilizando el método getCallerPrincipal() 
+
+Ejemplo:
 
 ```java
 ...
@@ -276,9 +279,10 @@ System.out.println(context.isCalerInRole("bronce"));
 ...
 ```
 
-Podemos usar el javax.ejb.EJBContext para comprobar si el usuario actual tiene un rol específico utilizando el método isCallerInRole  o podemos extraer el nombre principal del sujeto utilizando el método getCallerPrincipal. 
+* getCallerPrincipal : Nos trae el usuario principal que esta ejecutando el método
+* isCallerInRole: le podemos preguntar al SessionContext cual es el rol que se esta propagando
 
-Por ejemplo:
+Ejemplo:
 
 ```java
 @Stateless 
@@ -295,10 +299,9 @@ public class EmployeeServiceBean{
   } 
 }
 ```
+En este ejemplo inyectamos el contexto con la anotacion @Resource y luego lo utilizamos para obtener el nombre principal. Entonces lo usamos para mantener registro de quién cambiado el salario de los empleados.
 
-En el código del ejemplo anterior inyectamos el contexto y luego lo utilizamos para obtener el nombre principal. Entonces lo usamos para mantener registro de quién cambiado el salario de los empleados.
-
-
+###Ejemplo con anotaciones del EntityBean Employee
 
 El siguiente fragmento muestra cómo podemos usar estas anotaciones para aplicar las mismas restricciones de seguridad que declararon en el descriptor de despliegue se muestra [en el Ejemplo](Lesson11#ejemplo) del código fuente se muestra en la entityBean Employee
 
