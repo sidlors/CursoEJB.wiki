@@ -146,14 +146,9 @@ Finalmente tenemos (Como en el web.xml) que incluir las definiciones de roles en
 
 Dijimos que el módulo EJB realiza la autenticación sólo cuando se accede desde el ACC y todas las configuraciones de la autenticación son proporcionadas por los descriptores de despliegue específicos del proveedor. 
 
-
-![](http://snag.gy/qPpPM.jpg)
-
 Aqui estan algunos DD de Vendedors específicos para el módulo EJB a continuacion:
 
 ![](http://snag.gy/nCYqt.jpg)
-
-Esto significa que aunque nosotros declaremos los roles con **@DeclareRoles**  o **@RolesAllowed**, necesitamos  mapearlos en el servidor, ya sea por consola lo cual hará que dicho mapeo sea a nivel de JEE Application server y todo los ear's, war's deployados tendrian acceso a los mismos roles, ó nivel de aplicación por medio del Deployment Descriptor.
 
 Para nuestras practicas vamos a tener las siguientes consideraciones en GlassFish
 
@@ -190,6 +185,11 @@ Si no se ocupa un modulo web entonces se definen en el archivo de Despliegue del
   </as-context>
 </ior-security-context>
 ```
+
+Si necesitamos mapear los roles de nuestra aplicación en el servidor esto significaría que por medio de la consola de administración del application server dicho mapeo crearía los roles a nivel global y todo los ear's, war's deployados en él tendrían acceso a los mismos roles.
+
+
+![](http://snag.gy/qPpPM.jpg)
 
 ###Security Annotation of EJB modules in Java EE 6
 
