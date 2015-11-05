@@ -96,7 +96,11 @@ public class Employee implements Serializable {
 }
 ```
 
-Ahora en el descriptor de despliegue puede tener algo como el siguiente fragmento de restrinja la ejecución de método(s) del Entitybean Empleado sobre ciertos roles:
+Dijimos que el módulo EJB realiza la autenticación sólo cuando se accede desde el ACC y todas las configuraciones de la autenticación son proporcionadas por los descriptores de despliegue específicos del proveedor. 
+
+Esto significa que aunque nosotros declaremos los roles con **@DeclareRoles**  o **@RolesAllowed**, necesitamos  mapearlos en el servidor, ya sea por consola lo cual hará que dicho mapeo sea a nivel de JEE Application server y todo los ear's, war's deployados tendrian acceso a los mismos roles, ó nivel de aplicación por medio del Deployment Descriptor.
+
+Continuando con el ejemplo entonces ahora en el descriptor de despliegue puede tener algo como el siguiente fragmento que restrinja la ejecución de método(s) del EntityBean Employee sobre ciertos roles:
 
 ```xml
 <method-permission> 
@@ -135,14 +139,6 @@ El fragmento está instruyendo al contenedor EJB para permitir que cualquier suj
 y finalmente se permite que cualquier sujeto con rol hr_manager invocaque **todos** los métodos del ejb Employee
 
 Como en el web.xml tendremos que incluir definiciones de roles en el despliegue descriptor. Así que tendremos que añadir tres elementos *<security-role>* en el archivo ejb-jar.xml para definir los roles que estamos utilizando. La sintaxis es la mismo que en el web.xml que se describio antes.
-
-Dijimos que el módulo EJB realiza la autenticación sólo cuando se accede desde el ACC y todas las configuraciones de la autenticación son proporcionadas por los descriptores de despliegue específicos del proveedor.
-
-###Desventajas
-
-* Desgraciadamente la configuración de la seguridad a nivel del contenedor depende totalmente del proveedor de servidor de aplicaciones
-
-* Esto significa que aunque nosotros declaremos los roles con **@DeclareRoles**  o **@RolesAllowed**, necesitamos  mapearlos en el servidor, ya sea por consola lo cual hará que dicho mapeo sea a nivel de JEE Application server y todo los ear's, war's deployados en  o nivel de aplicación por medio del Deployment Descriptor.
 
 
 ![](http://snag.gy/qPpPM.jpg)
