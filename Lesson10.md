@@ -68,3 +68,9 @@ Interceptores EJB
 * Múltiples interceptores EJB se pueden aplicar para crear un escenario de encadenamiento de interceptores.
 * Los  interceptores predeterminados, que se aplican a todos los componentes EJB dentro de un módulo EJB, se pueden crear a través del descriptor de despliegue
 * Mediante el uso de _**@ExcludeClassInterceptor**_ y _**@ExcludeDefaultInterceptor**_ se excluyen los  interceptores de clase y por defecto, respectivamente.
+* Interceptores predeterminados se pueden definir para aplicar a todos los componentes dentro de un archivo ejb-jar.xml o archivo .war
+
+El ciclo de vida de una instancia interceptor es el mismo que el de la instancia del bean con el que está asociado. En el caso de los interceptores asociados a los SFSB los interceptores son pasivados cuando la instancia del bean es pasivada y se activan cuando se activa la instancia del bean.
+
+
+
