@@ -48,6 +48,15 @@ ________________________________________________________________________________
 
 ![](http://snag.gy/AjLtb.jpg)
 
+_________________________________________________
+
+###EJB Roles
+
+La arquitectura Enterprise JavaBeans define siete roles distintos en el desarrollo de aplicaciones y ciclo de vida del despliegue. Cada Rol EJB puede ser realizada por una persona diferente. La arquitectura EJB especifica los contratos que aseguren que el producto de cada rol EJB es compatible con el producto de la Otros roles EJB. La especificación EJB se centra en aquellos contratos que se requieran para apoyar el
+desarrollo y despliegue de beans enterprise.
+
+En algunos casos, un solo persona puede realizar varios roles EJB. Por ejemplo, el contenedor Proveedor y el Proveedor de EJB Server puede ser el mismo vendedor. O un solo programador puede realizar los dos roles EJB del Proveedor Enterprise Bean y la Aplicación Essambler. En las siguientes secciones definen los siete Roles EJB.
+
 
 
 
