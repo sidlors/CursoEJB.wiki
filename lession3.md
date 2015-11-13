@@ -108,3 +108,11 @@ Quedando así el directorio de la aplicación JEE 6:
 * No deben tener métodos __static__ ni __final__
 * No es buena practica utilizar hilos dentro  de un EJB
 * Recuerda que las reglas de sobre escritura de métodos se debe respetar con respeto a la especificación JAVA SE
+
+###Reglas y concideraciones para un Stateless Session Beans(SLSB)
+
+Un contenedor puede utilizar la misma instancia para todos invocación de los clientes, La única garantía es que el contenedor no invocar un método en la misma instancia de múltiples hilos simultáneamente.
+
+Un contenedor puede crear un pool de beans de SLSB y se consideranrian equivalentes, se puede recurrir a cualquier método de petición procedente de cualquier cliente en cualquiera de las instancias del pool.
+
+Si bien **no se recomienda tener variables de instancia** de un SLSB no está prohibido hacerlo.
