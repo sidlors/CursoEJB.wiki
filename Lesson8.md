@@ -30,10 +30,11 @@ ___________________________________________
 _____________________________________
 ##Transacciones
 
-Una Transacción representa un grupo de actividades que deberán ser realizadas como una sola unidad de trabajo, esto da a la transacción un "_valor binario_" ; exitoso si y solo si todos las actividades miembro del grupo son exitosas y si una de dichas operaciones miembro del grupo falla entonces la transacción completa sera fallida también. 
+_Las transacciones son una técnica probada para la simplificación de programación de aplicaciones.las transacciones liberan al programador de aplicación el tratar con los complejos problemas de recuperación de errores y la programación multi-usuario. Si el programador de una plicación utiliza transacciones, el programador divide el trabajo de la aplicación en unidades llamadas transacciones. El sistema transaccional asegura que una unidad de trabajo, ya sea completado totalmente o se deshace  totalmente. Además, las transacciones hacen posible que el programador diseñe la aplicación como si funcionara en un entorno que ejecuta unidades de trabajo en serie._
+
+Por lo tanto una transacción representa un grupo de actividades que deberán ser realizadas como una sola unidad de trabajo, esto da a la transacción un "_valor binario_" ; exitoso si y solo si todos las actividades miembro del grupo son exitosas. 
 
 ###Container managed transactions in EJB 3.0 (CMT)
-
 
 Es posible que las aplicaciones (.ear) indiquen que las transacciones serán manejadas por el contenedor, la responsabilidad del desarrollador es especificar en anotaciones(o en archivo de configuración) el comportamiento de las transacciones
 
@@ -461,4 +462,3 @@ Tenga en cuenta que la referencia gestor de la entidad se inyecta por el contene
 * Esto significa que desde el momento que se llama al método setRollbackOnly() y al termino de la transacción con comit no se guardaran los cambios
 
 ![](http://snag.gy/w0ABd.jpg)
-
