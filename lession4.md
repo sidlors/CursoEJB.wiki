@@ -203,3 +203,8 @@ Para inyectar dependencias el contenedor EJB usa registro en JNDI para localizar
 __@EJB__ es la forma mas comun y facil para inyectar EJB's ([ejemplo](practica1#inyecci%C3%B3n-por-anotaci%C3%B3n))
 
 __@Resource__ es usada tipícamente para inyectar recursos _singleton_ como sessionContext, Datasource o timerServices, pero tambien puede inyectar ejb's :disappointed_relieved:
+
+
+###Reglas y concideraciones Generales
+
+En ausencia de cualquier descriptor de despliegue, la inyección Resource para no estará disponible en el contexto de nomenclatura. Por lo tanto, la llamada búsqueda arrojará un NamingException diciendo Nombre no encontrado.
