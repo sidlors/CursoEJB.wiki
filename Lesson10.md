@@ -115,7 +115,6 @@ El descriptor de despliegue se puede utilizar como una alternativa a las anotaci
 
 Los métodos de prepasivate y postactivate se especifican mediante los elementos \<pre-pasivado\> y elementos de \<post-activate\>.
 
-En el elemento de unión interceptor-, el elemento objetivo-nombre debe ser el nombre de una de
-los beans enterprise contenidos en el ejb-jar o el valor de comodín "*".
+En el elemento \<interceptor-binding\> el elemento \<target-name\> debe ser el nombre de un bean en el ejb-jar o el valor de comodín "*".
 
-Interceptores por default pueden ser declarados en el archivo ejb-jar.xml. Interceptores default se aplican a todos los beans enterprise en el módulo que contiene.
+Los interceptores por default pueden ser declarados en el archivo ejb-jar.xml. Interceptores default se aplican a todos los beans enterprise en el módulo que contiene.
