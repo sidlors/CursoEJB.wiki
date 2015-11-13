@@ -264,5 +264,11 @@ Los MDB **NO**
 _________________
 ##Reglas y consideraciones generales
 
-* El metodo del MDB (onMessage) no puede lanzar Excepciones Checadas(Exception y derivados)
-
+* Cuando creamos una session al destimo JMS le especificamos si es transaccional o no
+* El metodo Listener no puede arrojar RuntimeExceptions
+* En un interceptor callback de postContruct no tiene una contexto de seguridad ni transaccionalidad especifico, ademas el postconstruct ocurre antes de ejecutarse el Metodo Listener
+* El metodo del MDB (onMessage) no puede lanzar Excepciones(Exception y derivados)
+* La instancia MDB que atiende el recibo de un mensaje es desacartado cuando
+   + El metodo Listener Lanza una Excepcion de Sistema
+   + En general cuando un metodo, de negocio o callback o timeCallback lanza una RuntimeException que no es de aplicacion
+   + Cuando se usa la demarcacion BMT y se inicia una transaccion, llegando al return del metodo sin haber dado commit o rollback a la transaccion.
