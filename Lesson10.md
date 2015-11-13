@@ -84,3 +84,4 @@ Dentro de un método AroundTimeout, el método InvocationContext.getTimer() devu
 
 Los metodos Lifecycle callback del interceptor son invocados sin un contexto de seguridad espeficico, se invocan en un contexto de transacción no especificado, a excepción de los metodos Métodos **PostConstruct/PreDestroy** en el SingletonBean, cuyo contexto de transacción se basa en su atributo tx asociado.
 
+El objeto **InvocationContext** proporciona metadatos que permite métodos interceptores para controlar el comportamiento de la cadena de invocación
