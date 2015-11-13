@@ -102,9 +102,20 @@ public interface InvocationContext {
 }
 ```
 
-### Excepciones en Callbacks del ciclo de vida de un Bean
+###Excepciones en Callbacks del ciclo de vida de un Bean
 
 
 Los métodos interceptores pueden lanzar system runtime exceptions, pero no excepciones de aplicación. Una system runtime exceptions lanzado por cualquier método Callback del ciclo de vida interceptor hace que la instancia del bean y **sus interceptores** sean desechados después los desenrollo la cadena de interceptores.
 
 Los metodos PreDestroycallbacks no son invocados cuando el bean y los interceptores se descartan como resultado de tales excepciones: los métodos del ciclo de vida del interceptor en la cadena deben realizar las operaciones de limpieza necesarias como las desenrolla cadena interceptor.
+
+###Descriptor de Despliegue
+
+El descriptor de despliegue se puede utilizar como una alternativa a las anotaciones para especificar interceptores y su unión a los beans enterprise o para anular la orden de invocación de interceptores como se especifica en las anotaciones. Ver la especificación interceptores para la definición de los elementos del descriptor de despliegue de interceptores.
+
+Los métodos de prepasivate y postactivate se especifican mediante los elementos \<pre-pasivado\> y elementos de \<post-activate\>.
+
+En el elemento de unión interceptor-, el elemento objetivo-nombre debe ser el nombre de una de
+los beans enterprise contenidos en el ejb-jar o el valor de comodín "*".
+
+Interceptores por default pueden ser declarados en el archivo ejb-jar.xml. Interceptores default se aplican a todos los beans enterprise en el módulo que contiene.
