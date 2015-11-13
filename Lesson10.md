@@ -1,4 +1,4 @@
-Ventajas de AOP: 
+###Ventajas de AOP: 
 
   - Reutilización: Por que estan por fuera del código de negocio, que puede ser utilizado a través de múltiples objetos sin implementaciones redundantes. 
   - Bajo acoplamiento: Externalizar código nos permite cambiar el comportamiento de ejecución de código aspecto sin tener que cambiar la implementación del objeto. 
@@ -70,18 +70,43 @@ Interceptores EJB
 * Mediante el uso de _**@ExcludeClassInterceptor**_ y _**@ExcludeDefaultInterceptor**_ se excluyen los  interceptores de clase y por defecto, respectivamente.
 * Interceptores predeterminados se pueden definir para aplicar a todos los componentes dentro de un archivo ejb-jar.xml o archivo .war
 
+
+###Interceptor Life Cycle
+
 El ciclo de vida de una instancia interceptor es el mismo que el de la instancia del bean con el que está asociado. En el caso de los interceptores asociados a los SFSB los interceptores son pasivados cuando la instancia del bean es pasivada y se activan cuando se activa la instancia del bean.
 
 Para Stateful bean que utilizan las notificaciones sincronas de sesiones, afterBegin se produce antes de que cualquier método AroundInvoke y beforeCompletion después de todas las invocaciones AroundInvoke que terminaron.
+
+###Exceptions in Business Method Interceptors 
 
 Pueden los metodos Aroundinvoke de Interceptor lanzar RuntimeExcepcion y ApplicationExceptions que se son permitidos con la clausula Throws del metodo de negocio.
 
 El método AroundInvoke pueden marcar la transacción para deshacer Rollback lanzando una excepción Runtime o llamando al método EJBContext.setRollbackOnly().
 
+
+###Timer Timeout Method Interceptors
+
 Métodos interceptores pueden ser definidos para métodos anotados con @Timeout ya sea en SBs o en MDBs. Estos se conocen como _métodos AroundTimeout_.
 
-Dentro de un método AroundTimeout, el método InvocationContext.getTimer() devuelve el objeto javax.ejb.Timer asociado con el tiempo de espera siendo interceptada, un _métodos AroundTimeout_ puede lanzar una excepción del sistema, pero no excepciones de aplicación.
+Dentro de un método AroundTimeout, el método InvocationContext.getTimer() devuelve el objeto javax.ejb.Timer asociado con el tiempo de espera siendo interceptada.
+
+###Exceptions en Timer Timeout Method Interceptors
+
+Un _métodos AroundTimeout_ puede lanzar una excepción del sistema, pero no excepciones de aplicación.
+
+###Interceptors for LifeCycle Event Callbacks
+
 
 Los metodos Lifecycle callback del interceptor son invocados sin un contexto de seguridad espeficico, se invocan en un contexto de transacción no especificado, a excepción de los metodos Métodos **PostConstruct/PreDestroy** en el SingletonBean, cuyo contexto de transacción se basa en su atributo tx asociado.
 
 El objeto **InvocationContext** proporciona metadatos que permite métodos interceptores para controlar el comportamiento de la cadena de invocación
+
+### Excepciones en Callbacks LifeCycle
+
+Lifecycle callback interceptor methods may throw system runtime exceptions, but not application 
+exceptions. 
+A runtime exception thrown by any lifecycle interceptor callback method causes the bean instance and 
+its interceptors to be discarded after the interceptor chain unwinds.
+
+The PreDestroycallbacks are not invoked when the bean and the interceptors are discarded as a result of such exceptions: the lifecycle callback interceptor methods in the chain should perform any necessary clean-up operations as the interceptor chain unwinds.
+
