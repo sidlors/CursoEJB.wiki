@@ -78,6 +78,9 @@ Pueden los metodos Aroundinvoke de Interceptor lanzar RuntimeExcepcion y Applica
 
 El método AroundInvoke pueden marcar la transacción para deshacer Rollback lanzando una excepción Runtime o llamando al método EJBContext.setRollbackOnly().
 
-Métodos interceptores pueden ser definidos para EJB métodos Timeout SB y MDB. Estos se conocen como _métodos AroundTimeout_.
+Métodos interceptores pueden ser definidos para métodos anotados con @Timeout ya sea en SBs o en MDBs. Estos se conocen como _métodos AroundTimeout_.
 
-Dentro de un método AroundTimeout, el método InvocationContext.getTimer() devuelve el objeto javax.ejb.Timer asociado con el tiempo de espera siendo interceptada.
+Dentro de un método AroundTimeout, el método InvocationContext.getTimer() devuelve el objeto javax.ejb.Timer asociado con el tiempo de espera siendo interceptada, un _métodos AroundTimeout_ puede lanzar una excepción del sistema, pero no excepciones de aplicación.
+
+Los metodos Lifecycle callback del interceptor son invocados sin un contexto de seguridad espeficico, se invocan en un contexto de transacción no especificado, a excepción de los metodos Métodos **PostConstruct/PreDestroy** en el SingletonBean, cuyo contexto de transacción se basa en su atributo tx asociado.
+
