@@ -38,25 +38,6 @@ los frameworks dan soporte transversales en términos de un ciclo de vida métod
 
 * El parámetro InvocationContext, sirve para manipular los parámetros y obtener información sobre la invocación
 
-###InvocationContext
-
-* Los interceptores se ejecutan dentro InvocationContext.
-* InvocationContext se pasa a un interceptor automáticamente como parte de la ejecución del interceptor.
-* InvocationContext permite que el interceptor para determinar si el método de destino debe ser invocada por interrogar contexto de ejecución del método de llamada, incluyendo
-su nombre, parámetros y valor de retorno
-
-
-
-```java
-public interface InvocationContext {
-  public Object getTarget();
-  public Method getMethod();
-  public Object[] getParameters();
-  public void setParameters(Object[] params);
-  public Map<String, Object> getContextData();
-  public Object proceed() throws Exception;
-}
-```
 
 
 
@@ -99,12 +80,31 @@ Un _métodos AroundTimeout_ puede lanzar una excepción del sistema, pero no exc
 
 Los metodos Lifecycle callback del interceptor son invocados sin un contexto de seguridad espeficico, se invocan en un contexto de transacción no especificado, a excepción de los metodos Métodos **PostConstruct/PreDestroy** en el SingletonBean, cuyo contexto de transacción se basa en su atributo tx asociado.
 
-El objeto **InvocationContext** proporciona metadatos que permite métodos interceptores para controlar el comportamiento de la cadena de invocación
+El objeto **InvocationContext** proporciona metadatos que permite métodos interceptores para controlar el comportamiento de la cadena de invocación.
 
-### Excepciones en Callbacks LifeCycle
+###InvocationContext
 
-Lifecycle callback interceptor methods may throw system runtime exceptions, but not application 
-exceptions. 
+* Los interceptores se ejecutan dentro InvocationContext.
+* InvocationContext se pasa a un interceptor automáticamente como parte de la ejecución del interceptor.
+* InvocationContext permite que el interceptor para determinar si el método de destino debe ser invocada por interrogar contexto de ejecución del método de llamada, incluyendo
+su nombre, parámetros y valor de retorno
+
+
+
+```java
+public interface InvocationContext {
+  public Object getTarget();
+  public Method getMethod();
+  public Object[] getParameters();
+  public void setParameters(Object[] params);
+  public Map<String, Object> getContextData();
+  public Object proceed() throws Exception;
+}
+```
+
+### Excepciones en Callbacks del ciclo de vida de un Bean
+
+Lifecycle callback interceptor methods may throw system runtime exceptions, but not application exceptions.
 A runtime exception thrown by any lifecycle interceptor callback method causes the bean instance and 
 its interceptors to be discarded after the interceptor chain unwinds.
 
