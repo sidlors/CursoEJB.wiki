@@ -137,3 +137,31 @@ En caso de clustering, habrá una instancia del singleton por cada JVM donde la 
 Por tanto, cualquier excepción del sistema lanzado en un método de negocios o de una devolución de llamada no causa la instancia que sea destruido. 
 
 Al igual que ocurre con los stateless, los singletons se pueden exponer como servicios web.
+
+###Reglas y concideraciones 
+
+Considera el siguiente codigo
+
+```java
+@Singleton 
+@LocalBean
+@Lock(LockType.READ) 
+@TransactionAttribute(REQUIRED)
+ public class SimpleSingletonBean {
+      public SimpleSingletonBean (){
+         System.out.println("SSB created");     
+      }
+      public String doBusinessLogic(){
+       //business logic goes here     
+      } 
+}
+```
+
+Tomando en cuenta que doBusinessLogic() es llamado por dos clientes diferentes al mismo tiempo, 
+**_¿Qué el número de transacciones se crearán?_** (Suponiendo que los clientes no han iniciado ninguna transacción.)
+
+
+
+Dado que los métodos de bean utiliza LockType.READ, el contenedor le permitirá ejecutar múltiples hilos simultáneamente sobre el método oBusinessLogic(). Sin embargo, un contexto de transacción se asocia con un hilo. Por lo tanto, para cada hilo, se creará un contexto transacción separada (ya que ninguno no está asociado con el cliente ya). 
+
+¿y si se ha escribió el LockType.WRITE? el contenedor tendría serializadas las llamadas a los métodos del bean, en ese caso se habrían creado dos transacciones.
