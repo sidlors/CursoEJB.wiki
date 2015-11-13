@@ -108,6 +108,7 @@ Quedando así el directorio de la aplicación JEE 6:
 * No deben tener métodos __static__ ni __final__
 * No es buena practica utilizar hilos dentro  de un EJB
 * Recuerda que las reglas de sobre escritura de métodos se debe respetar con respeto a la especificación JAVA SE
+* Una instancia de un SFSB es destruida cuando un método produce una excepción de no aplicación.
 
 ###Reglas y concideraciones para un Stateless Session Beans(SLSB)
 
