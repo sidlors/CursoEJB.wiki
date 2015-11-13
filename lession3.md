@@ -110,7 +110,14 @@ Quedando así el directorio de la aplicación JEE 6:
 * Recuerda que las reglas de sobre escritura de métodos se debe respetar con respeto a la especificación JAVA SE
 * Una instancia de un SFSB es destruida cuando un método produce una excepción de no aplicación.
 
-###Reglas y concideraciones para un Stateless Session Beans(SLSB)
+La clase bean de sesión puede definir cero o más métodos de negocio cuyas firmas deben seguir las siguientes reglas:
+
+1. Los nombres de los métodos pueden ser arbitrarias, pero no deben comenzar con "ejb" para evitar conflictos con los métodos de devolución de llamada utilizados por la arquitectura EJB.
+1. El método de negocio debe ser declarado como público.
+1. El método no debe ser declarado como final o estática.
+1. Los argumentos y valores de retorno tipos para un método deben ser tipos legales de RMI / IIOP si el método corresponde a un método de negocio en la interfaz de negocio remota la sesión del bean o de la interfaz remota.
+1. Los argumentos y valores de retorno tipos para un método deben ser tipos legales de JAX-WS / JAX-RPC si el método es un método de servicio Web o corresponde a un método de punto final del servicio web de la sesión del bean.
+1. La lanza cláusula puede definir excepciones de aplicación arbitrarias.
 
 Un contenedor puede utilizar la misma instancia para todos invocación de los clientes, La única garantía es que el contenedor no invocar un método en la misma instancia de múltiples hilos simultáneamente.
 
