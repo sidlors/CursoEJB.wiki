@@ -104,9 +104,7 @@ public interface InvocationContext {
 
 ### Excepciones en Callbacks del ciclo de vida de un Bean
 
-Lifecycle callback interceptor methods may throw system runtime exceptions, but not application exceptions.
-A runtime exception thrown by any lifecycle interceptor callback method causes the bean instance and 
-its interceptors to be discarded after the interceptor chain unwinds.
 
-The PreDestroycallbacks are not invoked when the bean and the interceptors are discarded as a result of such exceptions: the lifecycle callback interceptor methods in the chain should perform any necessary clean-up operations as the interceptor chain unwinds.
+Los métodos interceptores pueden lanzar system runtime exceptions, pero no excepciones de aplicación. Una system runtime exceptions lanzado por cualquier método Callback del ciclo de vida interceptor hace que la instancia del bean y **sus interceptores** sean desechados después los desenrollo la cadena de interceptores.
 
+Los metodos PreDestroycallbacks no son invocados cuando el bean y los interceptores se descartan como resultado de tales excepciones: los métodos del ciclo de vida del interceptor en la cadena deben realizar las operaciones de limpieza necesarias como las desenrolla cadena interceptor.
