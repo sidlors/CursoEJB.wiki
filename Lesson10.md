@@ -72,5 +72,9 @@ Interceptores EJB
 
 El ciclo de vida de una instancia interceptor es el mismo que el de la instancia del bean con el que está asociado. En el caso de los interceptores asociados a los SFSB los interceptores son pasivados cuando la instancia del bean es pasivada y se activan cuando se activa la instancia del bean.
 
+Para Stateful bean que utilizan las notificaciones sincronas de sesiones, afterBegin se produce antes de que cualquier método AroundInvoke y beforeCompletion después de todas las invocaciones AroundInvoke que terminaron.
 
+Pueden los metodos Aroundinvoke de Interceptor lanzar RuntimeExcepcion y ApplicationExceptions que se son permitidos con la clausula Throws del metodo de negocio.
+
+El método AroundInvoke pueden marcar la transacción para deshacer Rollback lanzando una excepción Runtime o llamando al método EJBContext.setRollbackOnly().
 
