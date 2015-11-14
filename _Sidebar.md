@@ -76,7 +76,7 @@
 * [JMS](Lesson7#jms)
 * [Objetos administrados en un JEE Application Server](Lesson7#objetos-administrados)
 * [Receta para enviar mensajes](Lesson7#la-receta-para-enviar-mensajes)
-
+* [Message Drive Beans](Lesson7#mdb)
 
 ###Práctica 5
 * [Prerequisitos](Practica5)
