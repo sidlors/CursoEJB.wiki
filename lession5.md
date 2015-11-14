@@ -237,8 +237,8 @@ public class ClientEJB {
 
 Para habilitar la invocación asíncrona en un método que devuelve un valor, dos cosas deben hacerse:
 
-   1. El tipo de retorno del método debe Futuro <V> en la clase del bean, así como en la interfaz.
-   3. Future<void>  **no es** un tipo de retorno valido.
+   1. El tipo de retorno del método debe Future\<V\> en la clase del bean, así como en la interfaz.
+   3. Future\<void\>  **no es** un tipo de retorno valido.
    2. Ponga anotaciónAsynchronous en la definición del método en el código de clase del bean. No hay necesidad de aplicar esta anotación en la declaración del método en la interfaz remota.
 
 Para habilitar la invocación asíncrona en un método que devuelve void, sólo hay que poner la anotación @Asynchronous en la definición del método en el código de clase bean. Tenga en cuenta que un método de regresar vacío asíncrono **no debe lanzar ninguna excepción de aplicación**.
