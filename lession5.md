@@ -233,7 +233,7 @@ public class ClientEJB {
 }
 ``` 
 
-###Reglas y concideraciones 
+###Reglas y concideraciones de Llamadas Asincronas
 
 Para habilitar la invocación asíncrona en un método que devuelve un valor, dos cosas deben hacerse:
 
@@ -250,6 +250,31 @@ Para habilitar la invocación asíncrona en un método que devuelve void, sólo 
 * Si el método m se define con transacción SUPPORTS, entonces nunca va a ejecutarse en un contexto transaccional.
 En cuanto a la propagación de seguridad, la misma funciona igual que con métodos sincrónicos.
 
+______________________________
+Considera el siguiente ejemplo:
+
+```java
+@Asynchronous     
+public Future<Integer> asyncM1FutureInt() throws Exception {
+         if(true) throw new MyException("XXXX");
+         return new AsyncResult<Integer>(new Integer(404));
+}
+//(MyException extends Exception)
+```
+Y un cliente lo llama de la siguente forma
+
+```java
+ Future<Integer> f = beanRef.asyncM1FutureInt();   
+ System.out.println(f.get());
+```
+
+**La excepcion recibida por el invocador de este metodo es java.util.concurrent.ExecutionException**
+
+Si el método asíncrono tiene tipo de retorno Future\<V\>, una excepción encapsulada del método  es accesible para el cliente a través del método getCause() de invocación asíncrona de un método java.util.concurrent.ExecutionException lanzada desde Future.get() 
+
+Nota que  esto es diferente de lo que ocurre para el método no-asíncrono - en cuyo caso si se lanza una excepción de aplicación, el cliente recibe la misma excepción de aplicación y si se lanza una excepción del sistema, el cliente obtiene el error EJBException.
+
+______________________________
 
 ###Advanced Session Bean Configuration
 
@@ -289,9 +314,14 @@ public int someShoppingMethod(){...}
 
 * Configurar los bean usando consola administración
 
-###Resumen del Capitulo
+###Consideraciones del Capitulo
 1. Los componentes EJB  se ejecutan en un contenedor EJB. (Recuerda que hay varios tipos)
 2. La igualdad identidad de beans de sesión puede ser determinado a través del método de __equals__.
 3. Los beans de sesión pueden recibir notificación de las transiciones del ciclo de vida a través de callbacks asociadas a su ciclo de vida.
 4. Los beans de sesión apoyan el procesamiento asincrónico través de la anotaciónAsynchronous.
 5. Control fino de un EJB se puede realizar utilizando atributos o un descriptor de despliegue(ejb-.xml).
+
+* Un SFSB no podra ser passivated si esta en una transaction.
+* the following should be performed in the @PostActivate method of a session bean
+  + Restore transient fields using the information in non-transient fields.
+  + Re-acquire resources that were released in the PrePassivate method.
