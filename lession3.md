@@ -109,7 +109,8 @@ Quedando así el directorio de la aplicación JEE 6:
 * No es buena practica utilizar hilos dentro  de un EJB
 * Recuerda que las reglas de sobre escritura de métodos se debe respetar con respeto a la especificación JAVA SE
 * Una instancia de un SFSB es destruida cuando un método produce una excepción de no aplicación.
-* Un SFSB no podra ser passivated si esta en una transaction.
+
+
 La clase bean de sesión puede definir cero o más métodos de negocio cuyas firmas deben seguir las siguientes reglas:
 
 1. Los nombres de los métodos pueden ser arbitrarias, pero no deben comenzar con "ejb" para evitar conflictos con los métodos de devolución de llamada utilizados por la arquitectura EJB.
