@@ -246,9 +246,9 @@ Pasos para crear un bean controlado por mensajes:
 Los MDB **NO**
 
 * Tiene componente remoto o interfaces de componentes locales
-* Proveen componentes Java EE con una interfaz de cliente directo. Clientes de tecnología Java EE se comunican con un grano mediante el envío de un mensaje al destino (cola o tema) para el cual el grano es el objeto MessageListener.
+* Proveen componentes Java EE con una interfaz de cliente directo. Clientes de tecnología Java EE se comunican con un bean mediante el envío de un mensaje al destino (cola o topic) para el cual el bean es el implementador del MessageListener.
 * Ellos no tienen estado conversacional con el cliente. para los clientes ellos son anónima.
-* Participar en la transacción de un cliente porque no tienen ningún cliente. los contextos de transacción y seguridad del remitente del mensaje no están disponibles a un MDB. En consecuencia, los MDB deben iniciar su propia transacción y seguridad contexto.
+* No Participan en la transacción de un cliente porque no tienen ningún cliente. los contextos de transacción y seguridad del remitente del mensaje no están disponibles a un MDB. En consecuencia, **los MDB deben iniciar su propia transacción y seguridad contexto.**
 
 
 ###Ciclo de vida
