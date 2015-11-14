@@ -264,6 +264,7 @@ Los MDB **NO**
 _________________
 ##Reglas y consideraciones generales
 
+* El cliente no puede acceder a los metodos del MDB.
 * El contenedor puede crear varias instancias y puede utilizar diferentes instancias para procesar varios mensajes al mismo tiempo.
 * Cuando creamos una session al destimo JMS le especificamos si es transaccional o no
 * El metodo Listener no puede arrojar RuntimeExceptions
@@ -273,3 +274,26 @@ _________________
    + El metodo Listener Lanza una Excepcion de Sistema
    + En general cuando un metodo, de negocio o callback o timeCallback lanza una RuntimeException que no es de aplicacion
    + Cuando se usa la demarcacion BMT y se inicia una transaccion, llegando al return del metodo sin haber dado commit o rollback a la transaccion.
+* Es possible que el metodo remove() no sea llamado en todas lasintancias del bean
+
+Por ejemplo en caso de una caída del servidor o si una excepción del sistema es lanzada desde el método de instancia en el contenedor no se llamaría al método remove(). (otra nota: el método PreDestroy no se llama si tiempo de espera se produce cuando se pasiva stateful bean de sesión)
+
+Concideremos el siguiente codigo en un MDB
+
+```java
+
+public void myBeanMethod() {       
+... 
+    UserTransaction ut = ejbContext.getUserTransaction();
+    ut.begin();
+    stmt.executeUpdate(query1);
+    queueSender.send(message); //sends a message to a queue Q1. 
+    ut.rollback();       
+... 
+ }
+```
+
+Observa que el método indicado en el bean de hace rollback de la transacción. En este caso el envío del mensaje es una parte de la transacción de myBean. Por lo tanto, ya que deshace la transacción, no se enviará el mensaje.
+
+El mensaje no será entregado o re entregado al MDB porque nunca fue enviado. Los cambios de base de datos realizadas por myBean no hacen commit porque la transacción hace rollback.
+
