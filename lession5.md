@@ -1,9 +1,3 @@
-
-##Nuestro progreso
-
-![](http://snag.gy/jfV8j.jpg)
-
-______________________________________________________________
 ##Tipos de Contenedores
 
 Un contenedor EJB puede ser implementado de alguna de las siguientes formas:
