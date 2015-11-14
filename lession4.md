@@ -204,7 +204,19 @@ __@EJB__ es la forma mas comun y facil para inyectar EJB's ([ejemplo](practica1#
 
 __@Resource__ es usada tipícamente para inyectar recursos _singleton_ como sessionContext, Datasource o timerServices, pero tambien puede inyectar ejb's :disappointed_relieved:
 
+##SessionContext Interface
+
+
 
 ###Reglas y concideraciones Generales
 
-En ausencia de cualquier descriptor de despliegue, la inyección Resource para no estará disponible en el contexto de nomenclatura. Por lo tanto, la llamada búsqueda arrojará un NamingException diciendo Nombre no encontrado.
+En ausencia de un descriptor de despliegue, la inyección @Resource no estará disponible en el contexto de nomenclatura. Por lo tanto, la llamada búsqueda arrojará un NamingException diciendo "Nombre no encontrado".
+
+La siguiente información puede ser recuperada por un método de bean de sesión utilizando su SessionContext
+
+* State of the current transaction.
+  + It can use EJBContext.getRollbackOnly() for CMT or UserTransaction.getStatus() for BMT.
+* Identity of the caller. 
+  + It can use EJBContext.getCallerPrincipal().
+* References to the bean's local and remote home interfaces if available.
+  + getEJBHome() and getEJBLocalHome() methods are available in EJBContext.
