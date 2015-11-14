@@ -144,6 +144,7 @@ Now, consider the following code in another bean that uses XBean:
 ```
 
 What will LINE 10 noted above print?
+R= B A
 
 Tenga en cuenta que para SFSB cada vez que reciba una referencia al bean, se obtiene un nuevo bean. Por lo tanto, en este caso, R1 y R2 están apuntando a dos instancias diferentes de XBean.
 
