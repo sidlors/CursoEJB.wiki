@@ -124,3 +124,27 @@ Un contenedor puede utilizar la misma instancia para todos invocación de los cl
 Un contenedor puede crear un pool de beans de SLSB y se consideranrian equivalentes, se puede recurrir a cualquier método de petición procedente de cualquier cliente en cualquiera de las instancias del pool.
 
 Si bien **no se recomienda tener variables de instancia** de un SLSB no está prohibido hacerlo.
+
+Consider the following stateful session bean: 
+```java
+@Stateful public class XBean implements XRemote{
+     private String data = "A";
+       //public setter and getter for data, Assume that these are also declared in XRemote interface. 
+}  
+Now, consider the following code in another bean that uses XBean:  
+
+@Resource SessionContext sctx; public void processData(){
+    XRemote r1 = sctx.lookup("java:module/XBean");
+    XRemote r2 = sctx.lookup("java:module/XBean");
+    r1.setData("B");
+    // LINE 10 
+    System.out.println(r1.getData()+" "+r2.getData()); 
+
+}  
+```
+
+What will LINE 10 noted above print?
+
+Tenga en cuenta que para SFSB cada vez que reciba una referencia al bean, se obtiene un nuevo bean. Por lo tanto, en este caso, R1 y R2 están apuntando a dos instancias diferentes de XBean.
+
+En el caso de SLSB cada vez que se obtiene una referencia al bean, puede potencialmente obtener una referencia a diferentes instancias (si el contenedor poolea instancias) pero si lo hace ref1.equals (REF2), siempre devolverá true con independencia de que los dos están utilizando la misma instancia o no.
